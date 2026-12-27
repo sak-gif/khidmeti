@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: khidmeti 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 19:30+0000\n"
+"POT-Creation-Date: 2026-12-27 20:15+0000\n"
 "PO-Revision-Date: 2026-12-27 16:30+0000\n"
 "Last-Translator: Khidmeti Team\n"
 "Language-Team: French\n"
@@ -80,7 +80,7 @@ msgstr "Français"
 msgid "زبون"
 msgstr "Client"
 
-#: accounts/models.py:35
+#: accounts/models.py:35 templates/profiles/search.html:111
 msgid "مزوّد خدمة"
 msgstr "Prestataire"
 
@@ -135,7 +135,9 @@ msgstr "Un compte avec ce numéro existe déjà."
 
 #: accounts/services.py:56
 msgid "تم قفل الحساب مؤقتاً بسبب محاولات كثيرة. حاول لاحقاً."
-msgstr "Compte temporairement verrouillé après trop de tentatives. Réessayez plus tard."
+msgstr ""
+"Compte temporairement verrouillé après trop de tentatives. Réessayez plus "
+"tard."
 
 #: accounts/services.py:68
 #, fuzzy
@@ -178,9 +180,9 @@ msgstr ""
 msgid "الأيقونة"
 msgstr "Icônes"
 
-#: catalog/models.py:10 catalog/models.py:32
+#: catalog/models.py:10 catalog/models.py:32 templates/profiles/search.html:73
 msgid "الترتيب"
-msgstr ""
+msgstr "Tri"
 
 #: catalog/models.py:14
 msgid "تصنيف"
@@ -192,7 +194,7 @@ msgstr ""
 
 #: catalog/models.py:26
 msgid "التصنيف"
-msgstr ""
+msgstr "Catégorie"
 
 #: catalog/models.py:36
 msgid "مهنة"
@@ -212,7 +214,7 @@ msgstr "Arabe"
 
 #: catalog/models.py:50
 msgid "خط الطول"
-msgstr ""
+msgstr "Longitude"
 
 #: catalog/models.py:56
 msgid "مدينة"
@@ -223,8 +225,9 @@ msgid "المدن"
 msgstr ""
 
 #: catalog/models.py:68 profiles/models.py:39 requests_offers/models.py:33
+#: templates/profiles/search.html:25
 msgid "المدينة"
-msgstr ""
+msgstr "Ville"
 
 #: catalog/models.py:75
 msgid "مقاطعة"
@@ -232,11 +235,12 @@ msgstr ""
 
 #: catalog/models.py:76
 msgid "المقاطعات"
-msgstr ""
+msgstr "Moughataas"
 
 #: catalog/models.py:88 profiles/models.py:47 requests_offers/models.py:41
+#: templates/profiles/search.html:33
 msgid "المقاطعة"
-msgstr ""
+msgstr "Moughataa"
 
 #: catalog/models.py:95
 msgid "حي"
@@ -244,7 +248,7 @@ msgstr ""
 
 #: catalog/models.py:96
 msgid "الأحياء"
-msgstr ""
+msgstr "Quartiers"
 
 #: catalog/services.py:6
 msgid "سباكة"
@@ -288,35 +292,35 @@ msgstr ""
 "Publiez votre demande, comparez les offres, choisissez un prestataire et "
 "évaluez son travail une fois terminé."
 
-#: catalog/services.py:109 templates/style_guide.html:29
+#: catalog/services.py:110 templates/style_guide.html:29
 msgid "اختر المهنة"
 msgstr "Choisissez un métier"
 
-#: catalog/services.py:110
+#: catalog/services.py:111
 msgid "عرض كل المهن"
 msgstr "Voir tous les métiers"
 
-#: catalog/services.py:111
+#: catalog/services.py:112
 msgid "ابحث عن مهنة أو خدمة"
 msgstr "Rechercher un métier ou un service"
 
-#: catalog/services.py:112 templates/style_guide.html:36
+#: catalog/services.py:113 templates/style_guide.html:36
 msgid "انشر طلبك"
 msgstr "Publier votre demande"
 
-#: catalog/services.py:113
+#: catalog/services.py:114
 msgid "كيف تعمل خدمتي؟"
 msgstr "Comment fonctionne Khidmeti ?"
 
-#: catalog/services.py:114
+#: catalog/services.py:115
 msgid "أفضل المزوّدين"
 msgstr "Meilleurs prestataires"
 
-#: catalog/services.py:115
+#: catalog/services.py:116
 msgid "لا يوجد مزوّدون بعد"
 msgstr "Aucun prestataire pour le moment"
 
-#: catalog/services.py:116
+#: catalog/services.py:117
 msgid "سيظهر المزوّدون المعتمدون هنا قريباً."
 msgstr "Les prestataires vérifiés apparaîtront bientôt ici."
 
@@ -358,11 +362,11 @@ msgstr ""
 
 #: messaging/models.py:30
 msgid "محادثة"
-msgstr ""
+msgstr "Conversation"
 
 #: messaging/models.py:31
 msgid "المحادثات"
-msgstr ""
+msgstr "Conversations"
 
 #: messaging/models.py:47
 msgid "المحادثة"
@@ -392,7 +396,7 @@ msgstr "Date d'inscription"
 
 #: messaging/models.py:62
 msgid "رسالة"
-msgstr ""
+msgstr "Message"
 
 #: messaging/models.py:63 templates/components/bottom_bar.html:5
 #: templates/components/header.html:10
@@ -455,7 +459,7 @@ msgstr ""
 
 #: notifications/models.py:30
 msgid "إشعار"
-msgstr ""
+msgstr "Notification"
 
 #: notifications/models.py:31
 #, fuzzy
@@ -463,15 +467,18 @@ msgstr ""
 msgid "الإشعارات"
 msgstr "Badges"
 
-#: profiles/models.py:8 templates/style_guide.html:51
+#: profiles/models.py:8 templates/profiles/search.html:67
+#: templates/style_guide.html:51
 msgid "متاح"
 msgstr "Disponible"
 
-#: profiles/models.py:9 templates/style_guide.html:52
+#: profiles/models.py:9 templates/profiles/search.html:68
+#: templates/style_guide.html:52
 msgid "مشغول"
 msgstr "Occupé"
 
-#: profiles/models.py:10 templates/style_guide.html:53
+#: profiles/models.py:10 templates/profiles/search.html:69
+#: templates/style_guide.html:53
 msgid "غير متاح"
 msgstr "Indisponible"
 
@@ -485,7 +492,8 @@ msgstr "Vérifié"
 msgid "قيد المراجعة"
 msgstr ""
 
-#: profiles/models.py:15 templates/style_guide.html:50
+#: profiles/models.py:15 templates/profiles/search.html:119
+#: templates/style_guide.html:50
 msgid "موثّق"
 msgstr "Vérifié"
 
@@ -499,7 +507,7 @@ msgstr ""
 
 #: profiles/models.py:25
 msgid "نبذة"
-msgstr ""
+msgstr "Bio"
 
 #: profiles/models.py:32
 #, fuzzy
@@ -508,26 +516,27 @@ msgid "سنوات الخبرة"
 msgstr "Informations personnelles"
 
 #: profiles/models.py:55 requests_offers/models.py:49
+#: templates/profiles/search.html:42
 msgid "الحي"
-msgstr ""
+msgstr "Quartier"
 
 #: profiles/models.py:57
 msgid "منطقة العمل"
-msgstr ""
+msgstr "Zone de service"
 
 #: profiles/models.py:59
 msgid "السعر بالساعة (أوقية)"
-msgstr ""
+msgstr "Tarif horaire (MRU)"
 
 #: profiles/models.py:62
 msgid "السعر باليوم (أوقية)"
-msgstr ""
+msgstr "Tarif journalier (MRU)"
 
 #: profiles/models.py:65
 msgid "سعر ابتدائي (أوقية)"
-msgstr ""
+msgstr "Prix de départ (MRU)"
 
-#: profiles/models.py:68
+#: profiles/models.py:68 templates/profiles/search.html:64
 #, fuzzy
 #| msgid "التواريخ"
 msgid "التوفر"
@@ -541,15 +550,15 @@ msgstr "Date d'inscription"
 
 #: profiles/models.py:80
 msgid "وثيقة الهوية"
-msgstr ""
+msgstr "Pièce d'identité"
 
 #: profiles/models.py:83
 msgid "شهادة أو مؤهل"
-msgstr ""
+msgstr "Diplôme ou certificat"
 
 #: profiles/models.py:85
 msgid "ملاحظة التوثيق"
-msgstr ""
+msgstr "Note de vérification"
 
 #: profiles/models.py:86
 #, fuzzy
@@ -589,19 +598,19 @@ msgstr "Date d'inscription"
 
 #: profiles/models.py:111
 msgid "صورة معرض"
-msgstr ""
+msgstr "Photo de galerie"
 
 #: profiles/models.py:112
 msgid "صور المعرض"
-msgstr ""
+msgstr "Photos de la galerie"
 
 #: profiles/models.py:135
 msgid "مفضلة"
-msgstr ""
+msgstr "Favori"
 
 #: profiles/models.py:136
 msgid "المفضلات"
-msgstr ""
+msgstr "Favoris"
 
 #: requests_offers/models.py:8 reviews/models.py:50
 msgid "مفتوح"
@@ -621,7 +630,7 @@ msgstr ""
 msgid "ملغي"
 msgstr ""
 
-#: requests_offers/models.py:23
+#: requests_offers/models.py:23 templates/profiles/search.html:16
 #, fuzzy
 #| msgid "اختر المهنة"
 msgid "المهنة"
@@ -717,7 +726,7 @@ msgstr "Messages"
 
 #: requests_offers/models.py:134
 msgid "عرض"
-msgstr ""
+msgstr "Offre"
 
 #: requests_offers/models.py:135
 #, fuzzy
@@ -793,11 +802,11 @@ msgstr "Annuler"
 
 #: requests_offers/models.py:196
 msgid "مهمة"
-msgstr ""
+msgstr "Mission"
 
 #: requests_offers/models.py:197
 msgid "المهام"
-msgstr ""
+msgstr "Missions"
 
 #: requests_offers/models.py:208 requests_offers/models.py:251
 #: reviews/models.py:12 reviews/models.py:75
@@ -920,11 +929,11 @@ msgstr "Meilleurs prestataires"
 
 #: requests_offers/models.py:276
 msgid "دفع"
-msgstr ""
+msgstr "Paiement"
 
 #: requests_offers/models.py:277
 msgid "المدفوعات"
-msgstr ""
+msgstr "Paiements"
 
 #: reviews/models.py:18
 msgid "الكاتب"
@@ -950,11 +959,11 @@ msgstr ""
 
 #: reviews/models.py:36
 msgid "تقييم"
-msgstr ""
+msgstr "Avis"
 
 #: reviews/models.py:37
 msgid "التقييمات"
-msgstr ""
+msgstr "Avis"
 
 #: reviews/models.py:52
 msgid "تمت المعالجة"
@@ -980,11 +989,11 @@ msgstr "État vide"
 
 #: reviews/models.py:96
 msgid "بلاغ"
-msgstr ""
+msgstr "Signalement"
 
 #: reviews/models.py:97
 msgid "البلاغات"
-msgstr ""
+msgstr "Signalements"
 
 #: templates/accounts/login.html:3 templates/accounts/login.html:7
 #: templates/accounts/register.html:19 templates/components/header.html:14
@@ -1095,6 +1104,137 @@ msgstr "Passer en arabe"
 msgid "خدمتي — أي خدمة تحتاج اليوم؟"
 msgstr "خدمتي — Quel service recherchez-vous aujourd'hui ?"
 
+#: templates/home.html:29 templates/profiles/search.html:88
+#: templates/style_guide.html:37 templates/style_guide.html:81
+msgid "بحث"
+msgstr "Rechercher"
+
+#: templates/profiles/search.html:3
+#, fuzzy
+#| msgid "ابحث عن مهنة أو خدمة"
+msgid "البحث عن مزوّد"
+msgstr "Rechercher un métier ou un service"
+
+#: templates/profiles/search.html:7
+#, fuzzy
+#| msgid "ابحث عن مهنة أو خدمة"
+msgid "البحث عن مزوّد خدمة"
+msgstr "Rechercher un métier ou un service"
+
+#: templates/profiles/search.html:12
+#, fuzzy
+#| msgid "كلمة المرور"
+msgid "كلمة البحث"
+msgstr "Mot de passe"
+
+#: templates/profiles/search.html:13
+#, fuzzy
+#| msgid "تأكد من رقم الهاتف قبل المتابعة."
+msgid "مهنة، اسم، أو كلمة مفتاحية"
+msgstr "Vérifiez le numéro de téléphone avant de continuer."
+
+#: templates/profiles/search.html:18
+#, fuzzy
+#| msgid "عرض كل المهن"
+msgid "كل المهن"
+msgstr "Voir tous les métiers"
+
+#: templates/profiles/search.html:35
+#, fuzzy
+#| msgid "دليل الأنماط"
+msgid "كل المقاطعات"
+msgstr "Guide de style"
+
+#: templates/profiles/search.html:44
+#, fuzzy
+#| msgid "دليل الأنماط"
+msgid "كل الأحياء"
+msgstr "Guide de style"
+
+#: templates/profiles/search.html:51
+msgid "أقل تقييم"
+msgstr "Note minimale"
+
+#: templates/profiles/search.html:53
+msgid "أي تقييم"
+msgstr "Toute note"
+
+#: templates/profiles/search.html:60
+msgid "أقصى سعر (أوقية)"
+msgstr "Prix max (MRU)"
+
+#: templates/profiles/search.html:66
+msgid "الكل"
+msgstr "Tous"
+
+#: templates/profiles/search.html:75
+msgid "الأقرب"
+msgstr "Le plus proche"
+
+#: templates/profiles/search.html:76
+msgid "الأعلى تقييماً"
+msgstr "Mieux noté"
+
+#: templates/profiles/search.html:77
+msgid "الأكثر مهاماً"
+msgstr "Plus de missions"
+
+#: templates/profiles/search.html:78
+msgid "الأقدم خبرة"
+msgstr "Plus d'expérience"
+
+#: templates/profiles/search.html:84
+#, fuzzy
+#| msgid "موثّق"
+msgid "موثّق فقط"
+msgstr "Vérifié"
+
+#: templates/profiles/search.html:89
+#, fuzzy
+#| msgid "متاح"
+msgid "مسح"
+msgstr "Disponible"
+
+#: templates/profiles/search.html:96
+#, python-format
+msgid "لا توجد نتائج في مدينتك. عرض نتائج من %(city)s (%(distance)s كم)."
+msgstr "Aucun résultat dans votre ville. Résultats depuis %(city)s (%(distance)s km)."
+
+#: templates/profiles/search.html:100
+#, python-format
+msgid "%(count)s نتيجة"
+msgid_plural "%(count)s نتائج"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/profiles/search.html:114
+msgid "كم"
+msgstr "km"
+
+#: templates/profiles/search.html:117
+msgid "مهام"
+msgstr "Missions"
+
+#: templates/profiles/search.html:121
+msgid "ابتداءً من"
+msgstr "À partir de"
+
+#: templates/profiles/search.html:121
+msgid "أوقية"
+msgstr "MRU"
+
+#: templates/profiles/search.html:130
+msgid "محفوظ"
+msgstr "Enregistré"
+
+#: templates/profiles/search.html:130
+msgid "حفظ"
+msgstr "Enregistrer"
+
+#: templates/profiles/search.html:141
+msgid "لا توجد نتائج. جرّب تغيير المدينة أو المهنة أو الفلاتر."
+msgstr "Aucun résultat. Essayez de changer la ville, le métier ou les filtres."
+
 #: templates/style_guide.html:9
 msgid "الألوان والخطوط والمكوّنات المشتركة لواجهة خدمتي"
 msgstr "Couleurs, polices et composants communs de l'interface Khidmeti"
@@ -1114,10 +1254,6 @@ msgstr "Texte principal en IBM Plex Sans Arabic"
 #: templates/style_guide.html:35
 msgid "الأزرار"
 msgstr "Boutons"
-
-#: templates/style_guide.html:37 templates/style_guide.html:81
-msgid "بحث"
-msgstr "Rechercher"
 
 #: templates/style_guide.html:38
 msgid "إلغاء"

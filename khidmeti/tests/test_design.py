@@ -47,7 +47,8 @@ def test_home_page_arabic_layout_and_order(client):
     assert "all-professions-link" in html
     assert 'name="q"' in html
     search_section = html[html.index('id="search"'):html.index('id="post-request"')]
-    assert '<button type="submit"' not in search_section
+    assert 'name="q"' in search_section
+    assert "انشر طلبك" in html
     assert "انشر طلبك، ثم قارن العروض، ثم اختر مقدم الخدمة وقيّمه بعد انتهاء العمل." in html
     assert get_top_providers() == []
 

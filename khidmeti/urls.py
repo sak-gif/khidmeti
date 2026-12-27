@@ -10,6 +10,7 @@ urlpatterns = [
     path("", views.home, name="home"),
     path("style-guide/", views.style_guide, name="style_guide"),
     path("accounts/", include("accounts.urls")),
+    path("profiles/", include("profiles.urls")),
     path("i18n/setlang/", set_language, name="set_language"),
     path("admin/", admin.site.urls),
 ]

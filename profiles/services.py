@@ -1,0 +1,157 @@
+import math
+
+from django.db.models import Avg, Count, Q
+
+from catalog.models import City, Moughataa, Neighborhood, Profession
+from .models import Favorite, ProviderProfile
+
+
+def haversine_km(lat1, lon1, lat2, lon2):
+    if None in (lat1, lon1, lat2, lon2):
+        return None
+    r = 6371.0
+    p1, p2 = math.radians(float(lat1)), math.radians(float(lat2))
+    dphi = math.radians(float(lat2) - float(lat1))
+    dl = math.radians(float(lon2) - float(lon1))
+    a = math.sin(dphi / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return round(2 * r * math.asin(math.sqrt(a)), 1)
+
+
+def resolve_city(city_value, user=None):
+    if city_value:
+        value = str(city_value).strip()
+        city = City.objects.filter(Q(slug=value) | Q(name=value)).first()
+        if city:
+            return city
+        if value.isdigit():
+            city = City.objects.filter(pk=int(value)).first()
+            if city:
+                return city
+    if user and getattr(user, "is_authenticated", False):
+        profile = getattr(user, "provider_profile", None)
+        if profile and profile.city_id:
+            return profile.city
+    return City.objects.filter(slug="nouakchott").first() or City.objects.first()
+
+
+def _base_queryset():
+    return (
+        ProviderProfile.objects.select_related("user", "city", "moughataa", "neighborhood")
+        .prefetch_related("professions")
+        .annotate(
+            avg_rating=Avg("user__reviews_received__rating"),
+            missions_count=Count("missions", distinct=True),
+            reviews_count=Count("user__reviews_received", distinct=True),
+        )
+    )
+
+
+def _apply_filters(qs, *, profession=None, q=None, moughataa=None, neighborhood=None,
+                   min_rating=None, max_price=None, availability=None, verified=None):
+    if profession:
+        qs = qs.filter(Q(professions__slug=profession) | Q(professions__name__icontains=profession)).distinct()
+    if q:
+        qs = qs.filter(
+            Q(user__name__icontains=q)
+            | Q(bio__icontains=q)
+            | Q(service_area__icontains=q)
+            | Q(professions__name__icontains=q)
+            | Q(professions__slug__icontains=q)
+            | Q(professions__category__name__icontains=q)
+        ).distinct()
+    if moughataa:
+        qs = qs.filter(moughataa_id=moughataa)
+    if neighborhood:
+        qs = qs.filter(neighborhood_id=neighborhood)
+    if min_rating:
+        qs = qs.filter(avg_rating__gte=min_rating)
+    if max_price:
+        qs = qs.filter(
+            Q(starting_price__lte=max_price)
+            | Q(hourly_rate__lte=max_price)
+            | Q(daily_rate__lte=max_price)
+        )
+    if availability:
+        qs = qs.filter(availability=availability)
+    if verified in ("1", "true", "True", True):
+        qs = qs.filter(verification_status=ProviderProfile.VerificationStatus.VERIFIED)
+    return qs
+
+
+def _distance_for(provider, origin_city):
+    if not origin_city or not provider.city:
+        return None
+    return haversine_km(origin_city.latitude, origin_city.longitude, provider.city.latitude, provider.city.longitude)
+
+
+def _sort(items, sort):
+    if sort == "rating":
+        return sorted(items, key=lambda x: (-(x.avg_rating or 0), -(x.missions_count or 0)))
+    if sort == "missions":
+        return sorted(items, key=lambda x: (-(x.missions_count or 0), -(x.avg_rating or 0)))
+    if sort == "seniority":
+        return sorted(items, key=lambda x: (-x.experience_years, -x.created_at.timestamp()))
+    # proximity default
+    return sorted(items, key=lambda x: (x.distance_km if x.distance_km is not None else 999999, -(x.avg_rating or 0)))
+
+
+def search_providers(*, user=None, city=None, profession="", q="", moughataa="", neighborhood="",
+                     min_rating="", max_price="", availability="", verified="", sort="proximity"):
+    origin = resolve_city(city, user=user)
+    qs = _apply_filters(_base_queryset(), profession=profession, q=q, moughataa=moughataa or None,
+                        neighborhood=neighborhood or None, min_rating=min_rating or None,
+                        max_price=max_price or None, availability=availability or None, verified=verified)
+
+    all_items = list(qs)
+    for p in all_items:
+        p.distance_km = _distance_for(p, origin)
+
+    fallback_city = None
+    if origin:
+        selected_items = [p for p in all_items if p.city_id == origin.id]
+        if selected_items:
+            results = selected_items
+        else:
+            other_cities = []
+            for p in all_items:
+                if p.city_id and p.distance_km is not None:
+                    other_cities.append((p.distance_km, p.city))
+            if other_cities:
+                other_cities.sort(key=lambda x: x[0])
+                nearest_distance, fallback_city = other_cities[0]
+                results = [p for p in all_items if p.city_id == fallback_city.id]
+                for p in results:
+                    p.distance_km = nearest_distance
+            else:
+                results = [p for p in all_items if p.city_id is None]
+    else:
+        results = all_items
+
+    results = _sort(results, sort)
+
+    favorite_ids = set()
+    if user and getattr(user, "is_authenticated", False):
+        favorite_ids = set(Favorite.objects.filter(user=user, provider__in=results).values_list("provider_id", flat=True))
+    for p in results:
+        p.is_favorite = p.id in favorite_ids
+
+    return {
+        "results": results,
+        "origin_city": origin,
+        "fallback_city": fallback_city,
+        "fallback_distance_km": results[0].distance_km if (fallback_city and results) else None,
+        "professions": Profession.objects.filter(is_active=True).order_by("order", "name"),
+        "cities": City.objects.filter(is_active=True).order_by("name"),
+        "moughataas": Moughataa.objects.filter(city=origin).order_by("name") if origin else Moughataa.objects.none(),
+        "neighborhoods": Neighborhood.objects.filter(moughataa_id=moughataa).order_by("name") if moughataa else Neighborhood.objects.none(),
+    }
+
+
+def toggle_favorite(*, user, provider_id):
+    provider = ProviderProfile.objects.get(pk=provider_id)
+    fav = Favorite.objects.filter(user=user, provider=provider)
+    if fav.exists():
+        fav.delete()
+        return False
+    Favorite.objects.create(user=user, provider=provider)
+    return True

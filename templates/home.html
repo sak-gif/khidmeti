@@ -9,21 +9,26 @@
     <h2 class="section-title">{{ copy.choose_profession }}</h2>
     <div class="profession-grid">
       {% for profession in professions %}
-      <a class="profession-tile" href="#search">
+      <a class="profession-tile" href="{% url 'profiles:search' %}?profession={{ profession.key }}">
         <svg class="icon"><use href="#icon-{{ profession.icon }}"></use></svg>
         <span>{{ profession.label }}</span>
       </a>
       {% endfor %}
     </div>
     <div class="text-center">
-      <a href="#all-professions" class="all-professions-link">{{ copy.all_professions }}</a>
+      <a href="{% url 'profiles:search' %}" class="all-professions-link">{{ copy.all_professions }}</a>
     </div>
   </div>
 </section>
 
 <section id="search" class="section">
   <div class="container-khidmeti">
-    {% include "components/forms.html" with form_input_id="home-search" form_name="q" form_placeholder=copy.search_placeholder form_aria_label=copy.search_placeholder %}
+    <form action="{% url 'profiles:search' %}" method="get" class="search-panel" id="home-search-form">
+      <div class="d-flex flex-column flex-sm-row gap-2">
+        <input id="home-search" class="form-control-khidmeti" type="search" name="q" value="" placeholder="{{ copy.search_placeholder }}" aria-label="{{ copy.search_placeholder }}">
+        <button type="submit" class="btn btn-green">{% trans "بحث" %}</button>
+      </div>
+    </form>
   </div>
 </section>
 

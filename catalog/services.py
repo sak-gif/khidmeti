@@ -100,7 +100,8 @@ def get_top_providers():
     return list(
         ProviderProfile.objects.select_related("user", "city")
         .prefetch_related("professions")
-        .filter(verification_status=ProviderProfile.VerificationStatus.VERIFIED)[:6]
+        .filter(verification_status=ProviderProfile.VerificationStatus.VERIFIED)
+        .order_by("-updated_at")[:6]
     )
 
 
