@@ -1,4 +1,5 @@
 from django.template.loader import render_to_string
+import pytest
 from django.test import Client, RequestFactory
 from django.urls import reverse
 from django.utils import translation
@@ -12,6 +13,7 @@ from catalog.services import (
 from khidmeti.design_tokens import get_design_icons, get_design_tokens
 
 
+@pytest.mark.django_db
 def test_home_page_arabic_layout_and_order(client):
     response = client.get(reverse("home"))
     assert response.status_code == 200
@@ -59,6 +61,7 @@ def test_home_page_arabic_layout_and_order(client):
     assert positions == sorted(positions)
 
 
+@pytest.mark.django_db
 def test_style_guide_shows_tokens_and_components(client):
     response = client.get(reverse("style_guide"))
     assert response.status_code == 200
@@ -74,6 +77,7 @@ def test_style_guide_shows_tokens_and_components(client):
     assert len(get_design_icons()) == 20
 
 
+@pytest.mark.django_db
 def test_language_switch_to_french():
     client = Client()
     response = client.post(
@@ -100,6 +104,7 @@ def test_language_switch_to_french():
     assert "Guide de style" in style_guide.content.decode()
 
 
+@pytest.mark.django_db
 def test_services_return_translated_labels():
     with translation.override("fr"):
         assert get_home_copy()["post_request"] == "Publier votre demande"
