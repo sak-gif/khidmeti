@@ -1,0 +1,6 @@
+<div class="alert-khidmeti alert-{{ alert_type|default:'info' }}" role="alert">
+  <div class="d-flex align-items-start gap-2">
+    <svg class="icon"><use href="#icon-{{ alert_icon|default:'info' }}"></use></svg>
+    <div>{{ alert_text }}</div>
+  </div>
+</div>

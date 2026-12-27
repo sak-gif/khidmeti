@@ -1,0 +1,8 @@
+<div class="empty-state">
+  <svg class="icon"><use href="#icon-{{ empty_icon|default:'search' }}"></use></svg>
+  {% if empty_title %}<h3 class="h6 mb-0">{{ empty_title }}</h3>{% endif %}
+  {% if empty_text %}<p>{{ empty_text }}</p>{% endif %}
+  {% if empty_action_url %}
+    {% include "components/buttons.html" with button_label=empty_action_label button_url=empty_action_url button_variant="outline-green" button_icon=empty_action_icon %}
+  {% endif %}
+</div>

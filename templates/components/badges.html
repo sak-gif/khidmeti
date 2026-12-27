@@ -1,0 +1,4 @@
+<span class="badge-khidmeti badge-{{ badge_type|default:'verified' }}">
+  {% if badge_icon %}<svg class="icon" style="width:16px;height:16px"><use href="#icon-{{ badge_icon }}"></use></svg>{% endif %}
+  {{ badge_text }}
+</span>

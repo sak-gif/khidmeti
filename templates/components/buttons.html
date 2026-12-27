@@ -1,0 +1,11 @@
+{% if button_url %}
+<a class="btn btn-{{ button_variant|default:'main' }}" href="{{ button_url }}"{% if button_aria_label %} aria-label="{{ button_aria_label }}"{% endif %}>
+  {% if button_icon %}<svg class="icon"><use href="#icon-{{ button_icon }}"></use></svg>{% endif %}
+  {{ button_label }}
+</a>
+{% else %}
+<button type="{{ button_type|default:'submit' }}" class="btn btn-{{ button_variant|default:'main' }}"{% if button_aria_label %} aria-label="{{ button_aria_label }}"{% endif %}>
+  {% if button_icon %}<svg class="icon"><use href="#icon-{{ button_icon }}"></use></svg>{% endif %}
+  {{ button_label }}
+</button>
+{% endif %}

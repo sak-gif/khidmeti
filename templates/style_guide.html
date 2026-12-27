@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "دليل الأنماط" %} — {% trans "خدمتي" %}{% endblock %}
+
+{% block content %}
+<div class="container-khidmeti section">
+  <h2 class="section-title">{% trans "دليل الأنماط" %}</h2>
+  <p class="text-muted">{% trans "الألوان والخطوط والمكوّنات المشتركة لواجهة خدمتي" %}</p>
+
+  <section class="mb-5">
+    <h3 class="h6 mb-3">{% trans "الألوان" %}</h3>
+    <div class="row g-3">
+      {% for name, hex in tokens %}
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="color-swatch" style="background-color: {{ hex }}"></div>
+        <div class="token-label">{{ name }}</div>
+        <div class="token-hex">{{ hex }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="mb-5">
+    <h3 class="h6 mb-3">{% trans "الخطوط" %}</h3>
+    <div class="card-khidmeti d-grid gap-2">
+      <div style="font-family: 'Alexandria', sans-serif; font-size: 26px; font-weight: 800">{% trans "خدمتي" %} — Alexandria 800</div>
+      <h1>{% trans "أي خدمة تحتاج اليوم؟" %}</h1>
+      <h2>{% trans "اختر المهنة" %}</h2>
+      <p class="mb-0">{% trans "النص الأساسي بخط IBM Plex Sans Arabic" %}</p>
+    </div>
+  </section>
+
+  <section class="mb-5">
+    <h3 class="h6 mb-3">{% trans "الأزرار" %}</h3>
+    {% trans "انشر طلبك" as label_post %}
+    {% trans "بحث" as label_search %}
+    {% trans "إلغاء" as label_cancel %}
+    <div class="d-flex flex-wrap align-items-center gap-3">
+      <div style="max-width: 260px; width: 100%">
+        {% include "components/buttons.html" with button_label=label_post button_variant="main" button_icon="plus" %}
+      </div>
+      {% include "components/buttons.html" with button_label=label_search button_variant="green" button_icon="search" %}
+      {% include "components/buttons.html" with button_label=label_cancel button_variant="outline-green" %}
+    </div>
+  </section>
+
+  <section class="mb-5">
+    <h3 class="h6 mb-3">{% trans "الشارات" %}</h3>
+    {% trans "موثّق" as badge_verified %}
+    {% trans "متاح" as badge_available %}
+    {% trans "مشغول" as badge_busy %}
+    {% trans "غير متاح" as badge_unavailable %}
+    {% trans "عاجل" as badge_urgent %}
+    <div class="d-flex flex-wrap gap-2">
+      {% include "components/badges.html" with badge_text=badge_verified badge_type="verified" badge_icon="shield" %}
+      {% include "components/badges.html" with badge_text=badge_available badge_type="available" %}
+      {% include "components/badges.html" with badge_text=badge_busy badge_type="busy" %}
+      {% include "components/badges.html" with badge_text=badge_unavailable badge_type="unavailable" %}
+      {% include "components/badges.html" with badge_text=badge_urgent badge_type="urgent" badge_icon="alert" %}
+    </div>
+  </section>
+
+  <section class="mb-5">
+    <h3 class="h6 mb-3">{% trans "التنبيهات" %}</h3>
+    {% trans "تم استلام طلبك بنجاح." as alert_success %}
+    {% trans "تأكد من رقم الهاتف قبل المتابعة." as alert_warning %}
+    {% trans "انتهت مهلة عرض السعر." as alert_danger %}
+    {% trans "ستصلك إشعارات على الموقع عند وصول عروض جديدة." as alert_info %}
+    <div class="d-grid gap-3">
+      {% include "components/alerts.html" with alert_text=alert_success alert_type="success" alert_icon="check" %}
+      {% include "components/alerts.html" with alert_text=alert_warning alert_type="warning" %}
+      {% include "components/alerts.html" with alert_text=alert_danger alert_type="danger" alert_icon="alert" %}
+      {% include "components/alerts.html" with alert_text=alert_info alert_type="info" %}
+    </div>
+  </section>
+
+  <section class="mb-5">
+    <h3 class="h6 mb-3">{% trans "النماذج" %}</h3>
+    {% trans "ابحث عن مهنة أو خدمة..." as form_placeholder %}
+    {% trans "بحث" as form_submit %}
+    {% include "components/forms.html" with form_placeholder=form_placeholder form_submit_label=form_submit form_submit_icon="search" %}
+  </section>
+
+  <section class="mb-5">
+    <h3 class="h6 mb-3">{% trans "البطاقات وبلاط المهن" %}</h3>
+    {% trans "بطاقة مزوّد خدمة" as card_title %}
+    {% trans "مثال على بطاقة تعرض اسم المزوّد وصورته ومهنته." as card_text %}
+    <div class="row g-3 align-items-start">
+      <div class="col-12 col-md-6">
+        {% include "components/cards.html" with card_title=card_title card_text=card_text card_icon="user" %}
+      </div>
+      <div class="col-12 col-md-6">
+        <div class="profession-grid">
+          {% for profession in sample_professions %}
+          <a class="profession-tile" href="#icons">
+            <svg class="icon"><use href="#icon-{{ profession.icon }}"></use></svg>
+            <span>{{ profession.label }}</span>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-5">
+    <h3 class="h6 mb-3">{% trans "الحالة الفارغة" %}</h3>
+    {% trans "لا توجد نتائج" as empty_title %}
+    {% trans "جرّب تغيير كلمة البحث أو اختيار مهنة أخرى." as empty_text %}
+    {% trans "الرئيسية" as empty_action %}
+    {% include "components/empty_state.html" with empty_title=empty_title empty_text=empty_text empty_icon="search" empty_action_url=home_url empty_action_label=empty_action %}
+  </section>
+
+  <section id="icons" class="mb-5">
+    <h3 class="h6 mb-3">{% trans "الأيقونات" %}</h3>
+    <div class="icon-showcase">
+      {% for icon in icons %}
+      <div class="icon-showcase-item">
+        <svg class="icon"><use href="#icon-{{ icon }}"></use></svg>
+        <span>{{ icon }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

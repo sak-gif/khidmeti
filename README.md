@@ -46,4 +46,4 @@ pytest
 - `notifications` — on-site notifications
 - `dashboard` — administration and statistics
 
-Arabic is the default language (RTL); French is the second language (LTR).
+Arabic is the default language (RTL); French is the second language (LTR). The design system style guide is available at `/style-guide/`.

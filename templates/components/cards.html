@@ -1,0 +1,8 @@
+<div class="card-khidmeti{% if card_class %} {{ card_class }}{% endif %}">
+  {% if card_icon %}
+  <div class="provider-avatar mb-3"><svg class="icon"><use href="#icon-{{ card_icon }}"></use></svg></div>
+  {% endif %}
+  {% if card_title %}<h3 class="h6 mb-2">{{ card_title }}</h3>{% endif %}
+  {% if card_text %}<p class="text-muted small mb-0">{{ card_text }}</p>{% endif %}
+  {% if card_extra %}{{ card_extra }}{% endif %}
+</div>

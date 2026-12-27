@@ -1,0 +1,278 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: khidmeti 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 16:27+0000\n"
+"PO-Revision-Date: 2026-12-27 16:30+0000\n"
+"Last-Translator: Khidmeti Team\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+msgid "المعلومات الشخصية"
+msgstr "Informations personnelles"
+
+msgid "الصلاحيات"
+msgstr "Permissions"
+
+msgid "التواريخ"
+msgstr "Dates"
+
+msgid "رقم الهاتف مطلوب"
+msgstr "Le numéro de téléphone est obligatoire"
+
+msgid "مدير النظام يجب أن يكون لديه صلاحيات المدير"
+msgstr "Un administrateur doit disposer des droits d'administration"
+
+msgid "العربية"
+msgstr "Arabe"
+
+msgid "الفرنسية"
+msgstr "Français"
+
+msgid "زبون"
+msgstr "Client"
+
+msgid "مزوّد خدمة"
+msgstr "Prestataire"
+
+msgid "الاثنان"
+msgstr "Les deux"
+
+msgid "رقم الهاتف"
+msgstr "Numéro de téléphone"
+
+msgid "الاسم"
+msgstr "Nom"
+
+msgid "اللغة"
+msgstr "Langue"
+
+msgid "الوضع"
+msgstr "Mode"
+
+msgid "نشط"
+msgstr "Actif"
+
+msgid "موظف إداري"
+msgstr "Personnel administratif"
+
+msgid "تاريخ التسجيل"
+msgstr "Date d'inscription"
+
+msgid "مستخدم"
+msgstr "Utilisateur"
+
+msgid "المستخدمون"
+msgstr "Utilisateurs"
+
+msgid "أدخل رقم هاتف موريتاني يبدأ بـ +222"
+msgstr "Saisissez un numéro mauritanien commençant par +222"
+
+msgid "رقم الهاتف يجب أن يبدأ بـ +222 ويتبعه 8 أرقام"
+msgstr "Le numéro doit commencer par +222 suivi de 8 chiffres"
+
+msgid "السباكة"
+msgstr "Plomberie"
+
+msgid "الكهرباء"
+msgstr "Électricité"
+
+msgid "النجارة"
+msgstr "Menuiserie"
+
+msgid "الدهان"
+msgstr "Peinture"
+
+msgid "التكييف"
+msgstr "Climatisation"
+
+msgid "الميكانيكا"
+msgstr "Mécanique"
+
+msgid "التنظيف"
+msgstr "Ménage"
+
+msgid "الخياطة"
+msgstr "Couture"
+
+msgid "تطوير المواقع"
+msgstr "Développement web"
+
+msgid "انشر طلبك"
+msgstr "Publier votre demande"
+
+msgid "اكتب ما تحتاجه وموقعك والميزانية التقريبية في دقائق."
+msgstr "Décrivez votre besoin, votre lieu et votre budget approximatif en quelques minutes."
+
+msgid "استقبل العروض"
+msgstr "Recevez des offres"
+
+msgid "يتواصل معك مزوّدون من منطقتك بأسعار واضحة."
+msgstr "Des prestataires de votre zone vous contactent avec des prix clairs."
+
+msgid "اختر العرض المناسب"
+msgstr "Choisissez la meilleure offre"
+
+msgid "قارن الأسعار والتقييمات وتحدّث مع المزوّد مباشرة."
+msgstr "Comparez les prix et les avis, puis échangez directement avec le prestataire."
+
+msgid "أنهِ المهمة وقَيّم"
+msgstr "Terminez la mission et évaluez"
+
+msgid "بعد إتمام العمل وتأكيد الدفع، تقيّم الخدمة لتساعد الآخرين."
+msgstr "Après la fin du travail et la confirmation du paiement, évaluez le service pour aider les autres."
+
+msgid "اختر المهنة"
+msgstr "Choisissez un métier"
+
+msgid "عرض كل المهن"
+msgstr "Voir tous les métiers"
+
+msgid "ابحث عن مهنة أو خدمة..."
+msgstr "Rechercher un métier ou un service..."
+
+msgid "بحث"
+msgstr "Rechercher"
+
+msgid "كيف تعمل خدمتي؟"
+msgstr "Comment fonctionne Khidmeti ?"
+
+msgid "أفضل المزوّدين"
+msgstr "Meilleurs prestataires"
+
+msgid "لا يوجد مزوّدون بعد"
+msgstr "Aucun prestataire pour le moment"
+
+msgid "سيظهر المزوّدون المعتمدون هنا قريباً."
+msgstr "Les prestataires vérifiés apparaîtront bientôt ici."
+
+msgid "نواكشوط"
+msgstr "Nouakchott"
+
+msgid "خدمتي: منصة موريتانية تربط الزبائن بمزوّدي الخدمات في منطقتك"
+msgstr "Khidmeti : plateforme mauritanienne qui met en relation les clients et les prestataires de votre quartier"
+
+msgid "خدمتي"
+msgstr "خدمتي"
+
+msgid "تخطَّ إلى المحتوى"
+msgstr "Aller au contenu"
+
+msgid "خدمتي — خدمات قريبة منك"
+msgstr "Khidmeti — des services près de chez vous"
+
+msgid "دليل الأنماط"
+msgstr "Guide de style"
+
+msgid "شريط التنقل السفلي"
+msgstr "Barre de navigation inférieure"
+
+msgid "الرئيسية"
+msgstr "Accueil"
+
+msgid "طلباتي"
+msgstr "Mes demandes"
+
+msgid "الرسائل"
+msgstr "Messages"
+
+msgid "حسابي"
+msgstr "Mon compte"
+
+msgid "التنقل الرئيسي"
+msgstr "Navigation principale"
+
+msgid "أي خدمة تحتاج اليوم؟"
+msgstr "Quel service recherchez-vous aujourd'hui ?"
+
+msgid "التبديل إلى الفرنسية"
+msgstr "Passer en français"
+
+msgid "Passer en arabe"
+msgstr "Passer en arabe"
+
+msgid "خدمتي — أي خدمة تحتاج اليوم؟"
+msgstr "خدمتي — Quel service recherchez-vous aujourd'hui ?"
+
+msgid "الألوان والخطوط والمكوّنات المشتركة لواجهة خدمتي"
+msgstr "Couleurs, polices et composants communs de l'interface Khidmeti"
+
+msgid "الألوان"
+msgstr "Couleurs"
+
+msgid "الخطوط"
+msgstr "Typographie"
+
+msgid "النص الأساسي بخط IBM Plex Sans Arabic"
+msgstr "Texte principal en IBM Plex Sans Arabic"
+
+msgid "الأزرار"
+msgstr "Boutons"
+
+msgid "إلغاء"
+msgstr "Annuler"
+
+msgid "الشارات"
+msgstr "Badges"
+
+msgid "موثّق"
+msgstr "Vérifié"
+
+msgid "متاح"
+msgstr "Disponible"
+
+msgid "مشغول"
+msgstr "Occupé"
+
+msgid "غير متاح"
+msgstr "Indisponible"
+
+msgid "عاجل"
+msgstr "Urgent"
+
+msgid "التنبيهات"
+msgstr "Alertes"
+
+msgid "تم استلام طلبك بنجاح."
+msgstr "Votre demande a bien été enregistrée."
+
+msgid "تأكد من رقم الهاتف قبل المتابعة."
+msgstr "Vérifiez le numéro de téléphone avant de continuer."
+
+msgid "انتهت مهلة عرض السعر."
+msgstr "Le délai de proposition a expiré."
+
+msgid "ستصلك إشعارات على الموقع عند وصول عروض جديدة."
+msgstr "Vous recevrez des notifications sur le site dès l'arrivée de nouvelles offres."
+
+msgid "النماذج"
+msgstr "Formulaires"
+
+msgid "البطاقات وبلاط المهن"
+msgstr "Cartes et tuiles de métiers"
+
+msgid "بطاقة مزوّد خدمة"
+msgstr "Carte de prestataire"
+
+msgid "مثال على بطاقة تعرض اسم المزوّد وصورته ومهنته."
+msgstr "Exemple de carte affichant le nom, la photo et le métier du prestataire."
+
+msgid "الحالة الفارغة"
+msgstr "État vide"
+
+msgid "لا توجد نتائج"
+msgstr "Aucun résultat"
+
+msgid "جرّب تغيير كلمة البحث أو اختيار مهنة أخرى."
+msgstr "Essayez un autre mot-clé ou un autre métier."
+
+msgid "الأيقونات"
+msgstr "Icônes"

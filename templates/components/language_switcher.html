@@ -1,0 +1,15 @@
+{% load i18n %}
+{% get_current_language as CURRENT_LANGUAGE %}
+{% get_language_info for "ar" as ar_info %}
+{% get_language_info for "fr" as fr_info %}
+<form class="lang-switch" action="{% url 'set_language' %}" method="post">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  {% if CURRENT_LANGUAGE == 'ar' %}
+    <input type="hidden" name="language" value="fr">
+    <button type="submit" class="btn btn-outline-light" aria-label="{% trans 'التبديل إلى الفرنسية' %}"><svg class="icon"><use href="#icon-globe"></use></svg>{{ fr_info.name_local }}</button>
+  {% else %}
+    <input type="hidden" name="language" value="ar">
+    <button type="submit" class="btn btn-outline-light" aria-label="{% trans 'Passer en arabe' %}"><svg class="icon"><use href="#icon-globe"></use></svg>{{ ar_info.name_local }}</button>
+  {% endif %}
+</form>

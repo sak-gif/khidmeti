@@ -1,0 +1,13 @@
+<form action="{% if form_action %}{{ form_action }}{% elif request %}{{ request.get_full_path }}{% else %}#{% endif %}" method="{{ form_method|default:'get' }}" class="{{ form_class|default:'search-panel' }}"{% if form_id %} id="{{ form_id }}"{% endif %}>
+  {% if form_method == 'post' %}{% csrf_token %}{% endif %}
+  {% if form_label %}<label class="form-label-khidmeti" for="{{ form_input_id|default:'khidmeti-input' }}">{{ form_label }}</label>{% endif %}
+  <div class="d-flex flex-column flex-sm-row gap-2">
+    <input id="{{ form_input_id|default:'khidmeti-input' }}" class="form-control-khidmeti" type="{{ form_input_type|default:'search' }}" name="{{ form_name|default:'q' }}" value="{{ form_value|default:'' }}" placeholder="{{ form_placeholder }}" aria-label="{{ form_aria_label|default:form_placeholder }}"{% if form_required %} required{% endif %}>
+    {% if form_submit_label %}
+    <button type="submit" class="btn {{ form_submit_class|default:'btn-green' }}">
+      {% if form_submit_icon %}<svg class="icon"><use href="#icon-{{ form_submit_icon }}"></use></svg>{% endif %}
+      {{ form_submit_label }}
+    </button>
+    {% endif %}
+  </div>
+</form>
