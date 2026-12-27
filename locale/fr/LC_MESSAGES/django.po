@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: khidmeti 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 16:38+0000\n"
+"POT-Creation-Date: 2026-12-27 19:30+0000\n"
 "PO-Revision-Date: 2026-12-27 16:30+0000\n"
 "Last-Translator: Khidmeti Team\n"
 "Language-Team: French\n"
@@ -17,262 +17,1178 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+#: accounts/admin.py:16
 msgid "المعلومات الشخصية"
 msgstr "Informations personnelles"
 
+#: accounts/admin.py:18
 msgid "الصلاحيات"
 msgstr "Permissions"
 
+#: accounts/admin.py:21
 msgid "التواريخ"
 msgstr "Dates"
 
-msgid "رقم الهاتف مطلوب"
-msgstr "Le numéro de téléphone est obligatoire"
+#: accounts/forms.py:10 accounts/forms.py:47
+msgid "كلمة المرور"
+msgstr "Mot de passe"
 
-msgid "مدير النظام يجب أن يكون لديه صلاحيات المدير"
-msgstr "Un administrateur doit disposer des droits d'administration"
+#: accounts/forms.py:11
+msgid "تأكيد كلمة المرور"
+msgstr "Confirmer le mot de passe"
 
-msgid "العربية"
-msgstr "Arabe"
-
-msgid "الفرنسية"
-msgstr "Français"
-
-msgid "زبون"
-msgstr "Client"
-
-msgid "مزوّد خدمة"
-msgstr "Prestataire"
-
-msgid "الاثنان"
-msgstr "Les deux"
-
-msgid "رقم الهاتف"
-msgstr "Numéro de téléphone"
-
+#: accounts/forms.py:17 accounts/models.py:44 catalog/models.py:6
+#: catalog/models.py:28 catalog/models.py:44 catalog/models.py:70
+#: catalog/models.py:90 templates/accounts/profile.html:9
 msgid "الاسم"
 msgstr "Nom"
 
-msgid "اللغة"
-msgstr "Langue"
+#: accounts/forms.py:18 accounts/forms.py:46 accounts/models.py:39
+#: templates/accounts/profile.html:10
+msgid "رقم الهاتف"
+msgstr "Numéro de téléphone"
 
+#: accounts/forms.py:19
+msgid "أنا"
+msgstr "Je suis"
+
+#: accounts/forms.py:35
+msgid "كلمتا المرور غير متطابقتين."
+msgstr "Les mots de passe ne correspondent pas."
+
+#: accounts/forms.py:54 accounts/models.py:52
 msgid "الوضع"
 msgstr "Mode"
 
+#: accounts/models.py:14
+msgid "رقم الهاتف مطلوب"
+msgstr "Le numéro de téléphone est obligatoire"
+
+#: accounts/models.py:24
+msgid "مدير النظام يجب أن يكون لديه صلاحيات المدير"
+msgstr "Un administrateur doit disposer des droits d'administration"
+
+#: accounts/models.py:30
+msgid "العربية"
+msgstr "Arabe"
+
+#: accounts/models.py:31
+msgid "الفرنسية"
+msgstr "Français"
+
+#: accounts/models.py:34
+msgid "زبون"
+msgstr "Client"
+
+#: accounts/models.py:35
+msgid "مزوّد خدمة"
+msgstr "Prestataire"
+
+#: accounts/models.py:36
+msgid "الاثنان"
+msgstr "Les deux"
+
+#: accounts/models.py:46
+msgid "اللغة"
+msgstr "Langue"
+
+#: accounts/models.py:57 catalog/models.py:9 catalog/models.py:31
+#: catalog/models.py:52
 msgid "نشط"
 msgstr "Actif"
 
+#: accounts/models.py:58
 msgid "موظف إداري"
 msgstr "Personnel administratif"
 
+#: accounts/models.py:59
 msgid "تاريخ التسجيل"
 msgstr "Date d'inscription"
 
+#: accounts/models.py:60
+msgid "محاولات دخول فاشلة"
+msgstr "Tentatives de connexion échouées"
+
+#: accounts/models.py:61
+msgid "مقفل حتى"
+msgstr "Verrouillé jusqu'au"
+
+#: accounts/models.py:69
 msgid "مستخدم"
 msgstr "Utilisateur"
 
+#: accounts/models.py:70
 msgid "المستخدمون"
 msgstr "Utilisateurs"
 
+#: accounts/services.py:15
 msgid "أدخل رقم هاتف موريتاني يبدأ بـ +222"
 msgstr "Saisissez un numéro mauritanien commençant par +222"
 
+#: accounts/services.py:22
 msgid "رقم الهاتف يجب أن يبدأ بـ +222 ويتبعه 8 أرقام"
 msgstr "Le numéro doit commencer par +222 suivi de 8 chiffres"
 
-#| msgid "السباكة"
+#: accounts/services.py:33
+msgid "يوجد حساب بهذا الرقم بالفعل."
+msgstr "Un compte avec ce numéro existe déjà."
+
+#: accounts/services.py:56
+msgid "تم قفل الحساب مؤقتاً بسبب محاولات كثيرة. حاول لاحقاً."
+msgstr "Compte temporairement verrouillé après trop de tentatives. Réessayez plus tard."
+
+#: accounts/services.py:68
+#, fuzzy
+#| msgid "تأكد من رقم الهاتف قبل المتابعة."
+msgid "رقم الهاتف أو كلمة المرور غير صحيحة."
+msgstr "Vérifiez le numéro de téléphone avant de continuer."
+
+#: accounts/services.py:79
+#, fuzzy
+#| msgid "غير متاح"
+msgid "وضع غير صالح."
+msgstr "Indisponible"
+
+#: accounts/views.py:28
+#, fuzzy
+#| msgid "تم استلام طلبك بنجاح."
+msgid "تم إنشاء الحساب بنجاح."
+msgstr "Votre demande a bien été enregistrée."
+
+#: accounts/views.py:46
+msgid "مرحباً بك."
+msgstr "Bienvenue."
+
+#: accounts/views.py:63
+msgid "تم تغيير الوضع."
+msgstr "Mode changé."
+
+#: accounts/views.py:71
+msgid "تم تسجيل الخروج."
+msgstr "Déconnexion réussie."
+
+#: catalog/models.py:7 catalog/models.py:29 catalog/models.py:45
+#: catalog/models.py:71 catalog/models.py:91
+msgid "المعرّف"
+msgstr ""
+
+#: catalog/models.py:8 catalog/models.py:30
+#, fuzzy
+#| msgid "الأيقونات"
+msgid "الأيقونة"
+msgstr "Icônes"
+
+#: catalog/models.py:10 catalog/models.py:32
+msgid "الترتيب"
+msgstr ""
+
+#: catalog/models.py:14
+msgid "تصنيف"
+msgstr ""
+
+#: catalog/models.py:15
+msgid "التصنيفات"
+msgstr ""
+
+#: catalog/models.py:26
+msgid "التصنيف"
+msgstr ""
+
+#: catalog/models.py:36
+msgid "مهنة"
+msgstr ""
+
+#: catalog/models.py:37 profiles/models.py:30
+#, fuzzy
+#| msgid "اختر المهنة"
+msgid "المهن"
+msgstr "Choisissez un métier"
+
+#: catalog/models.py:47
+#, fuzzy
+#| msgid "العربية"
+msgid "خط العرض"
+msgstr "Arabe"
+
+#: catalog/models.py:50
+msgid "خط الطول"
+msgstr ""
+
+#: catalog/models.py:56
+msgid "مدينة"
+msgstr ""
+
+#: catalog/models.py:57
+msgid "المدن"
+msgstr ""
+
+#: catalog/models.py:68 profiles/models.py:39 requests_offers/models.py:33
+msgid "المدينة"
+msgstr ""
+
+#: catalog/models.py:75
+msgid "مقاطعة"
+msgstr ""
+
+#: catalog/models.py:76
+msgid "المقاطعات"
+msgstr ""
+
+#: catalog/models.py:88 profiles/models.py:47 requests_offers/models.py:41
+msgid "المقاطعة"
+msgstr ""
+
+#: catalog/models.py:95
+msgid "حي"
+msgstr ""
+
+#: catalog/models.py:96
+msgid "الأحياء"
+msgstr ""
+
+#: catalog/services.py:6
 msgid "سباكة"
 msgstr "Plomberie"
 
-#| msgid "الكهرباء"
+#: catalog/services.py:7
 msgid "كهرباء"
 msgstr "Électricité"
 
-#| msgid "الدهان"
+#: catalog/services.py:8
 msgid "دهان"
 msgstr "Peinture"
 
-#| msgid "النجارة"
+#: catalog/services.py:9
 msgid "نجارة"
 msgstr "Menuiserie"
 
-#| msgid "التكييف"
+#: catalog/services.py:10
 msgid "تكييف"
 msgstr "Climatisation"
 
-#| msgid "الميكانيكا"
+#: catalog/services.py:11
 msgid "ميكانيك"
 msgstr "Mécanique"
 
-#| msgid "الخياطة"
+#: catalog/services.py:12
 msgid "خياطة"
 msgstr "Couture"
 
-#| msgid "التنظيف"
+#: catalog/services.py:13
 msgid "تنظيف"
 msgstr "Ménage"
 
+#: catalog/services.py:14
 msgid "برمجة"
 msgstr "Programmation"
 
+#: catalog/services.py:20
 msgid "انشر طلبك، ثم قارن العروض، ثم اختر مقدم الخدمة وقيّمه بعد انتهاء العمل."
-msgstr "Publiez votre demande, comparez les offres, choisissez un prestataire et évaluez son travail une fois terminé."
+msgstr ""
+"Publiez votre demande, comparez les offres, choisissez un prestataire et "
+"évaluez son travail une fois terminé."
 
+#: catalog/services.py:109 templates/style_guide.html:29
 msgid "اختر المهنة"
 msgstr "Choisissez un métier"
 
+#: catalog/services.py:110
 msgid "عرض كل المهن"
 msgstr "Voir tous les métiers"
 
-#| msgid "ابحث عن مهنة أو خدمة..."
+#: catalog/services.py:111
 msgid "ابحث عن مهنة أو خدمة"
 msgstr "Rechercher un métier ou un service"
 
+#: catalog/services.py:112 templates/style_guide.html:36
 msgid "انشر طلبك"
 msgstr "Publier votre demande"
 
+#: catalog/services.py:113
 msgid "كيف تعمل خدمتي؟"
 msgstr "Comment fonctionne Khidmeti ?"
 
+#: catalog/services.py:114
 msgid "أفضل المزوّدين"
 msgstr "Meilleurs prestataires"
 
+#: catalog/services.py:115
 msgid "لا يوجد مزوّدون بعد"
 msgstr "Aucun prestataire pour le moment"
 
+#: catalog/services.py:116
 msgid "سيظهر المزوّدون المعتمدون هنا قريباً."
 msgstr "Les prestataires vérifiés apparaîtront bientôt ici."
 
+#: khidmeti/context_processors.py:6
 msgid "نواكشوط، تفرغ زينة"
 msgstr "Nouakchott, Tfrg Zina"
 
-msgid "خدمتي: منصة موريتانية تربط الزبائن بمزوّدي الخدمات في منطقتك"
-msgstr "Khidmeti : plateforme mauritanienne qui met en relation les clients et les prestataires de votre quartier"
-"Khidmeti : plateforme mauritanienne qui met en relation les clients et les "
-"prestataires de votre quartier"
+#: messaging/models.py:11 requests_offers/models.py:90
+#: requests_offers/models.py:115 requests_offers/models.py:161
+msgid "الطلب"
+msgstr ""
 
-msgid "خدمتي"
-msgstr "خدمتي"
+#: messaging/models.py:17 requests_offers/models.py:17
+#: requests_offers/models.py:173
+#, fuzzy
+#| msgid "زبون"
+msgid "الزبون"
+msgstr "Client"
 
-msgid "تخطَّ إلى المحتوى"
-msgstr "Aller au contenu"
+#: messaging/models.py:23 profiles/models.py:103 profiles/models.py:129
+#: requests_offers/models.py:121 requests_offers/models.py:179
+#, fuzzy
+#| msgid "مزوّد خدمة"
+msgid "مزوّد الخدمة"
+msgstr "Prestataire"
 
-msgid "خدمتي — خدمات قريبة منك"
-msgstr "Khidmeti — des services près de chez vous"
+#: messaging/models.py:25 notifications/models.py:26 profiles/models.py:87
+#: requests_offers/models.py:72 requests_offers/models.py:129
+#: requests_offers/models.py:191 requests_offers/models.py:272
+#: reviews/models.py:32 reviews/models.py:91
+#, fuzzy
+#| msgid "تاريخ التسجيل"
+msgid "تاريخ الإنشاء"
+msgstr "Date d'inscription"
 
-msgid "دليل الأنماط"
-msgstr "Guide de style"
+#: messaging/models.py:26
+msgid "آخر تحديث"
+msgstr ""
 
-msgid "شريط التنقل السفلي"
-msgstr "Barre de navigation inférieure"
+#: messaging/models.py:30
+msgid "محادثة"
+msgstr ""
 
-msgid "الرئيسية"
-msgstr "Accueil"
+#: messaging/models.py:31
+msgid "المحادثات"
+msgstr ""
 
-msgid "طلباتي"
-msgstr "Mes demandes"
+#: messaging/models.py:47
+msgid "المحادثة"
+msgstr ""
 
+#: messaging/models.py:53
+msgid "المرسل"
+msgstr ""
+
+#: messaging/models.py:55
+msgid "النص"
+msgstr ""
+
+#: messaging/models.py:56
+msgid "صورة"
+msgstr ""
+
+#: messaging/models.py:57
+msgid "مقروءة"
+msgstr ""
+
+#: messaging/models.py:58
+#, fuzzy
+#| msgid "تاريخ التسجيل"
+msgid "تاريخ الإرسال"
+msgstr "Date d'inscription"
+
+#: messaging/models.py:62
+msgid "رسالة"
+msgstr ""
+
+#: messaging/models.py:63 templates/components/bottom_bar.html:5
+#: templates/components/header.html:10
 msgid "الرسائل"
 msgstr "Messages"
 
-msgid "حسابي"
-msgstr "Mon compte"
+#: notifications/models.py:8
+msgid "عرض جديد"
+msgstr ""
 
-msgid "التنقل الرئيسي"
-msgstr "Navigation principale"
+#: notifications/models.py:9
+msgid "تم قبول العرض"
+msgstr ""
 
-msgid "أي خدمة تحتاج اليوم؟"
-msgstr "Quel service recherchez-vous aujourd'hui ?"
+#: notifications/models.py:10
+msgid "رسالة جديدة"
+msgstr ""
 
-msgid "التبديل إلى الفرنسية"
-msgstr "Passer en français"
+#: notifications/models.py:11
+#, fuzzy
+#| msgid "اختر المهنة"
+msgid "حالة المهمة"
+msgstr "Choisissez un métier"
 
-msgid "Passer en arabe"
-msgstr "Passer en arabe"
+#: notifications/models.py:12
+msgid "تقييم جديد"
+msgstr ""
 
-msgid "خدمتي — أي خدمة تحتاج اليوم؟"
-msgstr "خدمتي — Quel service recherchez-vous aujourd'hui ?"
+#: notifications/models.py:13
+msgid "نظام"
+msgstr ""
 
-msgid "الألوان والخطوط والمكوّنات المشتركة لواجهة خدمتي"
-msgstr "Couleurs, polices et composants communs de l'interface Khidmeti"
+#: notifications/models.py:19 profiles/models.py:22 profiles/models.py:123
+#, fuzzy
+#| msgid "المستخدمون"
+msgid "المستخدم"
+msgstr "Utilisateurs"
 
-msgid "الألوان"
-msgstr "Couleurs"
+#: notifications/models.py:21
+msgid "النوع"
+msgstr ""
 
-msgid "الخطوط"
-msgstr "Typographie"
+#: notifications/models.py:22 requests_offers/models.py:25
+msgid "العنوان"
+msgstr ""
 
-msgid "النص الأساسي بخط IBM Plex Sans Arabic"
-msgstr "Texte principal en IBM Plex Sans Arabic"
+#: notifications/models.py:23
+#, fuzzy
+#| msgid "تخطَّ إلى المحتوى"
+msgid "المحتوى"
+msgstr "Aller au contenu"
 
-msgid "الأزرار"
-msgstr "Boutons"
+#: notifications/models.py:24
+msgid "الرابط"
+msgstr ""
 
-msgid "بحث"
-msgstr "Rechercher"
+#: notifications/models.py:25
+msgid "مقروء"
+msgstr ""
 
-msgid "إلغاء"
-msgstr "Annuler"
+#: notifications/models.py:30
+msgid "إشعار"
+msgstr ""
 
-msgid "الشارات"
+#: notifications/models.py:31
+#, fuzzy
+#| msgid "الشارات"
+msgid "الإشعارات"
 msgstr "Badges"
 
-msgid "موثّق"
-msgstr "Vérifié"
-
+#: profiles/models.py:8 templates/style_guide.html:51
 msgid "متاح"
 msgstr "Disponible"
 
+#: profiles/models.py:9 templates/style_guide.html:52
 msgid "مشغول"
 msgstr "Occupé"
 
+#: profiles/models.py:10 templates/style_guide.html:53
 msgid "غير متاح"
 msgstr "Indisponible"
 
+#: profiles/models.py:13
+#, fuzzy
+#| msgid "موثّق"
+msgid "غير موثّق"
+msgstr "Vérifié"
+
+#: profiles/models.py:14 reviews/models.py:51
+msgid "قيد المراجعة"
+msgstr ""
+
+#: profiles/models.py:15 templates/style_guide.html:50
+msgid "موثّق"
+msgstr "Vérifié"
+
+#: profiles/models.py:16 requests_offers/models.py:108 reviews/models.py:53
+msgid "مرفوض"
+msgstr ""
+
+#: profiles/models.py:24 profiles/models.py:105 requests_offers/models.py:92
+msgid "الصورة"
+msgstr ""
+
+#: profiles/models.py:25
+msgid "نبذة"
+msgstr ""
+
+#: profiles/models.py:32
+#, fuzzy
+#| msgid "المعلومات الشخصية"
+msgid "سنوات الخبرة"
+msgstr "Informations personnelles"
+
+#: profiles/models.py:55 requests_offers/models.py:49
+msgid "الحي"
+msgstr ""
+
+#: profiles/models.py:57
+msgid "منطقة العمل"
+msgstr ""
+
+#: profiles/models.py:59
+msgid "السعر بالساعة (أوقية)"
+msgstr ""
+
+#: profiles/models.py:62
+msgid "السعر باليوم (أوقية)"
+msgstr ""
+
+#: profiles/models.py:65
+msgid "سعر ابتدائي (أوقية)"
+msgstr ""
+
+#: profiles/models.py:68
+#, fuzzy
+#| msgid "التواريخ"
+msgid "التوفر"
+msgstr "Dates"
+
+#: profiles/models.py:74
+#, fuzzy
+#| msgid "تاريخ التسجيل"
+msgid "حالة التوثيق"
+msgstr "Date d'inscription"
+
+#: profiles/models.py:80
+msgid "وثيقة الهوية"
+msgstr ""
+
+#: profiles/models.py:83
+msgid "شهادة أو مؤهل"
+msgstr ""
+
+#: profiles/models.py:85
+msgid "ملاحظة التوثيق"
+msgstr ""
+
+#: profiles/models.py:86
+#, fuzzy
+#| msgid "تاريخ التسجيل"
+msgid "تاريخ التوثيق"
+msgstr "Date d'inscription"
+
+#: profiles/models.py:88 requests_offers/models.py:73
+#: requests_offers/models.py:130 requests_offers/models.py:192
+#: requests_offers/models.py:273 reviews/models.py:92
+#, fuzzy
+#| msgid "تاريخ التسجيل"
+msgid "تاريخ التحديث"
+msgstr "Date d'inscription"
+
+#: profiles/models.py:91
+#, fuzzy
+#| msgid "مزوّد خدمة"
+msgid "ملف مزوّد الخدمة"
+msgstr "Prestataire"
+
+#: profiles/models.py:92
+#, fuzzy
+#| msgid "بطاقة مزوّد خدمة"
+msgid "ملفات مزوّدي الخدمات"
+msgstr "Carte de prestataire"
+
+#: profiles/models.py:106 requests_offers/models.py:26 reviews/models.py:86
+msgid "الوصف"
+msgstr ""
+
+#: profiles/models.py:107 profiles/models.py:131 requests_offers/models.py:93
+#, fuzzy
+#| msgid "تاريخ التسجيل"
+msgid "تاريخ الإضافة"
+msgstr "Date d'inscription"
+
+#: profiles/models.py:111
+msgid "صورة معرض"
+msgstr ""
+
+#: profiles/models.py:112
+msgid "صور المعرض"
+msgstr ""
+
+#: profiles/models.py:135
+msgid "مفضلة"
+msgstr ""
+
+#: profiles/models.py:136
+msgid "المفضلات"
+msgstr ""
+
+#: requests_offers/models.py:8 reviews/models.py:50
+msgid "مفتوح"
+msgstr ""
+
+#: requests_offers/models.py:9
+#, fuzzy
+#| msgid "رقم الهاتف"
+msgid "تم الإسناد"
+msgstr "Numéro de téléphone"
+
+#: requests_offers/models.py:10
+msgid "منتهي"
+msgstr ""
+
+#: requests_offers/models.py:11
+msgid "ملغي"
+msgstr ""
+
+#: requests_offers/models.py:23
+#, fuzzy
+#| msgid "اختر المهنة"
+msgid "المهنة"
+msgstr "Choisissez un métier"
+
+#: requests_offers/models.py:51
+msgid "الموقع"
+msgstr ""
+
+#: requests_offers/models.py:52
+msgid "عن بُعد"
+msgstr ""
+
+#: requests_offers/models.py:53
+#, fuzzy
+#| msgid "تاريخ التسجيل"
+msgid "التاريخ المطلوب"
+msgstr "Date d'inscription"
+
+#: requests_offers/models.py:55
+msgid "الميزانية التقديرية (أوقية)"
+msgstr ""
+
+#: requests_offers/models.py:62 requests_offers/models.py:127
+#: requests_offers/models.py:185 requests_offers/models.py:258
+#: reviews/models.py:88
+#, fuzzy
+#| msgid "الحالة الفارغة"
+msgid "الحالة"
+msgstr "État vide"
+
+#: requests_offers/models.py:70
+#, fuzzy
+#| msgid "مزوّد خدمة"
+msgid "مزوّد محدد"
+msgstr "Prestataire"
+
+#: requests_offers/models.py:74
+#, fuzzy
+#| msgid "تاريخ التسجيل"
+msgid "تاريخ الانتهاء"
+msgstr "Date d'inscription"
+
+#: requests_offers/models.py:78
+#, fuzzy
+#| msgid "مزوّد خدمة"
+msgid "طلب خدمة"
+msgstr "Prestataire"
+
+#: requests_offers/models.py:79
+#, fuzzy
+#| msgid "المعلومات الشخصية"
+msgid "طلبات الخدمات"
+msgstr "Informations personnelles"
+
+#: requests_offers/models.py:97
+#, fuzzy
+#| msgid "انشر طلبك"
+msgid "صورة طلب"
+msgstr "Publier votre demande"
+
+#: requests_offers/models.py:98
+#, fuzzy
+#| msgid "طلباتي"
+msgid "صور الطلبات"
+msgstr "Mes demandes"
+
+#: requests_offers/models.py:106
+msgid "قيد الانتظار"
+msgstr ""
+
+#: requests_offers/models.py:107
+msgid "مقبول"
+msgstr ""
+
+#: requests_offers/models.py:109
+msgid "مغلق"
+msgstr ""
+
+#: requests_offers/models.py:123
+msgid "السعر (أوقية)"
+msgstr ""
+
+#: requests_offers/models.py:124
+msgid "المدة بالأيام"
+msgstr ""
+
+#: requests_offers/models.py:125
+#, fuzzy
+#| msgid "الرسائل"
+msgid "الرسالة"
+msgstr "Messages"
+
+#: requests_offers/models.py:134
+msgid "عرض"
+msgstr ""
+
+#: requests_offers/models.py:135
+#, fuzzy
+#| msgid "العربية"
+msgid "العروض"
+msgstr "Arabe"
+
+#: requests_offers/models.py:148
+msgid "مُسندة"
+msgstr ""
+
+#: requests_offers/models.py:149
+msgid "قيد التنفيذ"
+msgstr ""
+
+#: requests_offers/models.py:150
+msgid "بانتظار التأكيد"
+msgstr ""
+
+#: requests_offers/models.py:151
+msgid "بانتظار الدفع"
+msgstr ""
+
+#: requests_offers/models.py:152
+msgid "مكتملة"
+msgstr ""
+
+#: requests_offers/models.py:153
+msgid "مقيّمة"
+msgstr ""
+
+#: requests_offers/models.py:154
+msgid "ملغاة"
+msgstr ""
+
+#: requests_offers/models.py:155
+msgid "متنازع عليها"
+msgstr ""
+
+#: requests_offers/models.py:167
+#, fuzzy
+#| msgid "العربية"
+msgid "العرض"
+msgstr "Arabe"
+
+#: requests_offers/models.py:182
+msgid "المبلغ المتفق عليه (أوقية)"
+msgstr ""
+
+#: requests_offers/models.py:187
+#, fuzzy
+#| msgid "تاريخ التسجيل"
+msgid "تاريخ البدء"
+msgstr "Date d'inscription"
+
+#: requests_offers/models.py:188
+#, fuzzy
+#| msgid "تاريخ التسجيل"
+msgid "تاريخ الإتمام"
+msgstr "Date d'inscription"
+
+#: requests_offers/models.py:189
+#, fuzzy
+#| msgid "تاريخ التسجيل"
+msgid "تاريخ الإلغاء"
+msgstr "Date d'inscription"
+
+#: requests_offers/models.py:190
+#, fuzzy
+#| msgid "إلغاء"
+msgid "سبب الإلغاء"
+msgstr "Annuler"
+
+#: requests_offers/models.py:196
+msgid "مهمة"
+msgstr ""
+
+#: requests_offers/models.py:197
+msgid "المهام"
+msgstr ""
+
+#: requests_offers/models.py:208 requests_offers/models.py:251
+#: reviews/models.py:12 reviews/models.py:75
+#, fuzzy
+#| msgid "اختر المهنة"
+msgid "المهمة"
+msgstr "Choisissez un métier"
+
+#: requests_offers/models.py:210
+msgid "من حالة"
+msgstr ""
+
+#: requests_offers/models.py:211
+msgid "إلى حالة"
+msgstr ""
+
+#: requests_offers/models.py:218
+msgid "تم التغيير بواسطة"
+msgstr ""
+
+#: requests_offers/models.py:220
+msgid "ملاحظة"
+msgstr ""
+
+#: requests_offers/models.py:221
+#, fuzzy
+#| msgid "التواريخ"
+msgid "التاريخ"
+msgstr "Dates"
+
+#: requests_offers/models.py:225
+#, fuzzy
+#| msgid "الحالة الفارغة"
+msgid "سجل حالة المهمة"
+msgstr "État vide"
+
+#: requests_offers/models.py:226
+#, fuzzy
+#| msgid "الحالة الفارغة"
+msgid "سجلات حالة المهام"
+msgstr "État vide"
+
+#: requests_offers/models.py:234
+msgid "بنكيلي"
+msgstr ""
+
+#: requests_offers/models.py:235
+msgid "مصرفي"
+msgstr ""
+
+#: requests_offers/models.py:236
+msgid "سداد"
+msgstr ""
+
+#: requests_offers/models.py:237
+msgid "كليك"
+msgstr ""
+
+#: requests_offers/models.py:238
+msgid "تطبيق بنكي آخر"
+msgstr ""
+
+#: requests_offers/models.py:239
+msgid "نقداً"
+msgstr ""
+
+#: requests_offers/models.py:242
+msgid "بانتظار تأكيد الزبون"
+msgstr ""
+
+#: requests_offers/models.py:243
+msgid "بانتظار تأكيد المزوّد"
+msgstr ""
+
+#: requests_offers/models.py:244
+msgid "مؤكد"
+msgstr ""
+
+#: requests_offers/models.py:245
+msgid "متنازع عليه"
+msgstr ""
+
+#: requests_offers/models.py:253
+msgid "المبلغ (أوقية)"
+msgstr ""
+
+#: requests_offers/models.py:255
+msgid "طريقة الدفع"
+msgstr ""
+
+#: requests_offers/models.py:260
+#, fuzzy
+#| msgid "رقم الهاتف مطلوب"
+msgid "رقم العملية"
+msgstr "Le numéro de téléphone est obligatoire"
+
+#: requests_offers/models.py:262
+msgid "إثبات الدفع"
+msgstr ""
+
+#: requests_offers/models.py:265
+msgid "تأكيد الزبون"
+msgstr ""
+
+#: requests_offers/models.py:268
+#, fuzzy
+#| msgid "أفضل المزوّدين"
+msgid "تأكيد المزوّد"
+msgstr "Meilleurs prestataires"
+
+#: requests_offers/models.py:270
+msgid "مهلة الزبون"
+msgstr ""
+
+#: requests_offers/models.py:271
+#, fuzzy
+#| msgid "أفضل المزوّدين"
+msgid "مهلة المزوّد"
+msgstr "Meilleurs prestataires"
+
+#: requests_offers/models.py:276
+msgid "دفع"
+msgstr ""
+
+#: requests_offers/models.py:277
+msgid "المدفوعات"
+msgstr ""
+
+#: reviews/models.py:18
+msgid "الكاتب"
+msgstr ""
+
+#: reviews/models.py:24
+#, fuzzy
+#| msgid "المستخدمون"
+msgid "المستهدف"
+msgstr "Utilisateurs"
+
+#: reviews/models.py:27 reviews/models.py:83
+msgid "التقييم"
+msgstr ""
+
+#: reviews/models.py:30
+msgid "التعليق"
+msgstr ""
+
+#: reviews/models.py:31
+msgid "الرد"
+msgstr ""
+
+#: reviews/models.py:36
+msgid "تقييم"
+msgstr ""
+
+#: reviews/models.py:37
+msgid "التقييمات"
+msgstr ""
+
+#: reviews/models.py:52
+msgid "تمت المعالجة"
+msgstr ""
+
+#: reviews/models.py:59
+msgid "المبلّغ"
+msgstr ""
+
+#: reviews/models.py:67
+msgid "المبلّغ عنه"
+msgstr ""
+
+#: reviews/models.py:85
+msgid "السبب"
+msgstr ""
+
+#: reviews/models.py:90
+#, fuzzy
+#| msgid "الحالة الفارغة"
+msgid "ملاحظة الإدارة"
+msgstr "État vide"
+
+#: reviews/models.py:96
+msgid "بلاغ"
+msgstr ""
+
+#: reviews/models.py:97
+msgid "البلاغات"
+msgstr ""
+
+#: templates/accounts/login.html:3 templates/accounts/login.html:7
+#: templates/accounts/register.html:19 templates/components/header.html:14
+#, fuzzy
+#| msgid "تاريخ التسجيل"
+msgid "تسجيل الدخول"
+msgstr "Date d'inscription"
+
+#: templates/accounts/login.html:19
+msgid "دخول"
+msgstr "Se connecter"
+
+#: templates/accounts/login.html:20
+msgid "ليس لديك حساب؟"
+msgstr "Vous n'avez pas de compte ?"
+
+#: templates/accounts/login.html:20 templates/accounts/register.html:3
+#: templates/accounts/register.html:7
+msgid "إنشاء حساب"
+msgstr "Créer un compte"
+
+#: templates/accounts/profile.html:3 templates/accounts/profile.html:7
+#: templates/components/bottom_bar.html:6 templates/components/header.html:12
+msgid "حسابي"
+msgstr "Mon compte"
+
+#: templates/accounts/profile.html:11
+#, fuzzy
+#| msgid "الوضع"
+msgid "الوضع الحالي"
+msgstr "Mode"
+
+#: templates/accounts/profile.html:16
+#, fuzzy
+#| msgid "الوضع"
+msgid "تغيير الوضع"
+msgstr "Mode"
+
+#: templates/accounts/profile.html:20
+#, fuzzy
+#| msgid "تاريخ التسجيل"
+msgid "تسجيل الخروج"
+msgstr "Date d'inscription"
+
+#: templates/accounts/register.html:18
+msgid "إنشاء الحساب"
+msgstr "Créer le compte"
+
+#: templates/accounts/register.html:19
+msgid "لديك حساب؟"
+msgstr "Vous avez déjà un compte ?"
+
+#: templates/base.html:9
+msgid "خدمتي: منصة موريتانية تربط الزبائن بمزوّدي الخدمات في منطقتك"
+msgstr ""
+"Khidmeti : plateforme mauritanienne qui met en relation les clients et les "
+"prestataires de votre quartierKhidmeti : plateforme mauritanienne qui met en "
+"relation les clients et les prestataires de votre quartier"
+
+#: templates/base.html:10 templates/components/header.html:6
+#: templates/style_guide.html:4 templates/style_guide.html:27
+msgid "خدمتي"
+msgstr "خدمتي"
+
+#: templates/base.html:22
+msgid "تخطَّ إلى المحتوى"
+msgstr "Aller au contenu"
+
+#: templates/base.html:38
+msgid "خدمتي — خدمات قريبة منك"
+msgstr "Khidmeti — des services près de chez vous"
+
+#: templates/base.html:39 templates/style_guide.html:4
+#: templates/style_guide.html:8
+msgid "دليل الأنماط"
+msgstr "Guide de style"
+
+#: templates/components/bottom_bar.html:2
+msgid "شريط التنقل السفلي"
+msgstr "Barre de navigation inférieure"
+
+#: templates/components/bottom_bar.html:3 templates/components/header.html:8
+#: templates/style_guide.html:110
+msgid "الرئيسية"
+msgstr "Accueil"
+
+#: templates/components/bottom_bar.html:4 templates/components/header.html:9
+msgid "طلباتي"
+msgstr "Mes demandes"
+
+#: templates/components/header.html:7
+msgid "التنقل الرئيسي"
+msgstr "Navigation principale"
+
+#: templates/components/header.html:20 templates/style_guide.html:28
+msgid "أي خدمة تحتاج اليوم؟"
+msgstr "Quel service recherchez-vous aujourd'hui ?"
+
+#: templates/components/language_switcher.html:10
+msgid "التبديل إلى الفرنسية"
+msgstr "Passer en français"
+
+#: templates/components/language_switcher.html:13
+msgid "Passer en arabe"
+msgstr "Passer en arabe"
+
+#: templates/home.html:4
+msgid "خدمتي — أي خدمة تحتاج اليوم؟"
+msgstr "خدمتي — Quel service recherchez-vous aujourd'hui ?"
+
+#: templates/style_guide.html:9
+msgid "الألوان والخطوط والمكوّنات المشتركة لواجهة خدمتي"
+msgstr "Couleurs, polices et composants communs de l'interface Khidmeti"
+
+#: templates/style_guide.html:12
+msgid "الألوان"
+msgstr "Couleurs"
+
+#: templates/style_guide.html:25
+msgid "الخطوط"
+msgstr "Typographie"
+
+#: templates/style_guide.html:30
+msgid "النص الأساسي بخط IBM Plex Sans Arabic"
+msgstr "Texte principal en IBM Plex Sans Arabic"
+
+#: templates/style_guide.html:35
+msgid "الأزرار"
+msgstr "Boutons"
+
+#: templates/style_guide.html:37 templates/style_guide.html:81
+msgid "بحث"
+msgstr "Rechercher"
+
+#: templates/style_guide.html:38
+msgid "إلغاء"
+msgstr "Annuler"
+
+#: templates/style_guide.html:49
+msgid "الشارات"
+msgstr "Badges"
+
+#: templates/style_guide.html:54
 msgid "عاجل"
 msgstr "Urgent"
 
+#: templates/style_guide.html:65
 msgid "التنبيهات"
 msgstr "Alertes"
 
+#: templates/style_guide.html:66
 msgid "تم استلام طلبك بنجاح."
 msgstr "Votre demande a bien été enregistrée."
 
+#: templates/style_guide.html:67
 msgid "تأكد من رقم الهاتف قبل المتابعة."
 msgstr "Vérifiez le numéro de téléphone avant de continuer."
 
+#: templates/style_guide.html:68
 msgid "انتهت مهلة عرض السعر."
 msgstr "Le délai de proposition a expiré."
 
+#: templates/style_guide.html:69
 msgid "ستصلك إشعارات على الموقع عند وصول عروض جديدة."
-msgstr "Vous recevrez des notifications sur le site dès l'arrivée de nouvelles offres."
+msgstr ""
 "Vous recevrez des notifications sur le site dès l'arrivée de nouvelles "
-"offres."
+"offres.Vous recevrez des notifications sur le site dès l'arrivée de "
+"nouvelles offres."
 
+#: templates/style_guide.html:79
 msgid "النماذج"
 msgstr "Formulaires"
 
+#: templates/style_guide.html:80
 msgid "ابحث عن مهنة أو خدمة..."
 msgstr "Rechercher un métier ou un service..."
 
+#: templates/style_guide.html:86
 msgid "البطاقات وبلاط المهن"
 msgstr "Cartes et tuiles de métiers"
 
+#: templates/style_guide.html:87
 msgid "بطاقة مزوّد خدمة"
 msgstr "Carte de prestataire"
 
+#: templates/style_guide.html:88
 msgid "مثال على بطاقة تعرض اسم المزوّد وصورته ومهنته."
-msgstr "Exemple de carte affichant le nom, la photo et le métier du prestataire."
-"Exemple de carte affichant le nom, la photo et le métier du prestataire."
+msgstr ""
+"Exemple de carte affichant le nom, la photo et le métier du "
+"prestataire.Exemple de carte affichant le nom, la photo et le métier du "
+"prestataire."
 
+#: templates/style_guide.html:107
 msgid "الحالة الفارغة"
 msgstr "État vide"
 
+#: templates/style_guide.html:108
 msgid "لا توجد نتائج"
 msgstr "Aucun résultat"
 
+#: templates/style_guide.html:109
 msgid "جرّب تغيير كلمة البحث أو اختيار مهنة أخرى."
 msgstr "Essayez un autre mot-clé ou un autre métier."
 
+#: templates/style_guide.html:115
 msgid "الأيقونات"
 msgstr "Icônes"

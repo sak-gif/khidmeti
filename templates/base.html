@@ -23,6 +23,13 @@
   {% include "components/icons.html" %}
   {% include "components/header.html" %}
   <main id="main-content">
+    {% if messages %}
+    <div class="container-khidmeti pt-3">
+      {% for message in messages %}
+      <div class="alert alert-{{ message.tags|default:"info" }} mb-2" role="alert">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
     {% block content %}{% endblock %}
   </main>
   {% include "components/bottom_bar.html" %}

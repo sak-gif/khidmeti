@@ -2,13 +2,14 @@ from django.conf import settings
 from django.conf.urls.i18n import set_language
 from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import path
+from django.urls import include, path
 
 from . import views
 
 urlpatterns = [
     path("", views.home, name="home"),
     path("style-guide/", views.style_guide, name="style_guide"),
+    path("accounts/", include("accounts.urls")),
     path("i18n/setlang/", set_language, name="set_language"),
     path("admin/", admin.site.urls),
 ]

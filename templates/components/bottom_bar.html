@@ -3,5 +3,5 @@
   <a href="{% url 'home' %}" class="active">{% trans "الرئيسية" %}</a>
   <a href="#requests">{% trans "طلباتي" %}</a>
   <a href="#messages">{% trans "الرسائل" %}</a>
-  <a href="#account">{% trans "حسابي" %}</a>
+  <a href="{% url 'accounts:profile' %}">{% trans "حسابي" %}</a>
 </nav>

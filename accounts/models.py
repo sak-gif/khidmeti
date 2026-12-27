@@ -57,6 +57,8 @@ class User(AbstractBaseUser, PermissionsMixin):
     is_active = models.BooleanField(_("نشط"), default=True)
     is_staff = models.BooleanField(_("موظف إداري"), default=False)
     date_joined = models.DateTimeField(_("تاريخ التسجيل"), default=timezone.now)
+    failed_login_attempts = models.PositiveSmallIntegerField(_("محاولات دخول فاشلة"), default=0)
+    locked_until = models.DateTimeField(_("مقفل حتى"), null=True, blank=True)
 
     objects = UserManager()
 
