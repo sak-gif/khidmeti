@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: khidmeti 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 16:27+0000\n"
+"POT-Creation-Date: 2026-12-27 16:38+0000\n"
 "PO-Revision-Date: 2026-12-27 16:30+0000\n"
 "Last-Translator: Khidmeti Team\n"
 "Language-Team: French\n"
@@ -16,6 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
 msgid "المعلومات الشخصية"
 msgstr "Informations personnelles"
 
@@ -79,56 +80,43 @@ msgstr "Saisissez un numéro mauritanien commençant par +222"
 msgid "رقم الهاتف يجب أن يبدأ بـ +222 ويتبعه 8 أرقام"
 msgstr "Le numéro doit commencer par +222 suivi de 8 chiffres"
 
-msgid "السباكة"
+#| msgid "السباكة"
+msgid "سباكة"
 msgstr "Plomberie"
 
-msgid "الكهرباء"
+#| msgid "الكهرباء"
+msgid "كهرباء"
 msgstr "Électricité"
 
-msgid "النجارة"
-msgstr "Menuiserie"
-
-msgid "الدهان"
+#| msgid "الدهان"
+msgid "دهان"
 msgstr "Peinture"
 
-msgid "التكييف"
+#| msgid "النجارة"
+msgid "نجارة"
+msgstr "Menuiserie"
+
+#| msgid "التكييف"
+msgid "تكييف"
 msgstr "Climatisation"
 
-msgid "الميكانيكا"
+#| msgid "الميكانيكا"
+msgid "ميكانيك"
 msgstr "Mécanique"
 
-msgid "التنظيف"
-msgstr "Ménage"
-
-msgid "الخياطة"
+#| msgid "الخياطة"
+msgid "خياطة"
 msgstr "Couture"
 
-msgid "تطوير المواقع"
-msgstr "Développement web"
+#| msgid "التنظيف"
+msgid "تنظيف"
+msgstr "Ménage"
 
-msgid "انشر طلبك"
-msgstr "Publier votre demande"
+msgid "برمجة"
+msgstr "Programmation"
 
-msgid "اكتب ما تحتاجه وموقعك والميزانية التقريبية في دقائق."
-msgstr "Décrivez votre besoin, votre lieu et votre budget approximatif en quelques minutes."
-
-msgid "استقبل العروض"
-msgstr "Recevez des offres"
-
-msgid "يتواصل معك مزوّدون من منطقتك بأسعار واضحة."
-msgstr "Des prestataires de votre zone vous contactent avec des prix clairs."
-
-msgid "اختر العرض المناسب"
-msgstr "Choisissez la meilleure offre"
-
-msgid "قارن الأسعار والتقييمات وتحدّث مع المزوّد مباشرة."
-msgstr "Comparez les prix et les avis, puis échangez directement avec le prestataire."
-
-msgid "أنهِ المهمة وقَيّم"
-msgstr "Terminez la mission et évaluez"
-
-msgid "بعد إتمام العمل وتأكيد الدفع، تقيّم الخدمة لتساعد الآخرين."
-msgstr "Après la fin du travail et la confirmation du paiement, évaluez le service pour aider les autres."
+msgid "انشر طلبك، ثم قارن العروض، ثم اختر مقدم الخدمة وقيّمه بعد انتهاء العمل."
+msgstr "Publiez votre demande, comparez les offres, choisissez un prestataire et évaluez son travail une fois terminé."
 
 msgid "اختر المهنة"
 msgstr "Choisissez un métier"
@@ -136,11 +124,12 @@ msgstr "Choisissez un métier"
 msgid "عرض كل المهن"
 msgstr "Voir tous les métiers"
 
-msgid "ابحث عن مهنة أو خدمة..."
-msgstr "Rechercher un métier ou un service..."
+#| msgid "ابحث عن مهنة أو خدمة..."
+msgid "ابحث عن مهنة أو خدمة"
+msgstr "Rechercher un métier ou un service"
 
-msgid "بحث"
-msgstr "Rechercher"
+msgid "انشر طلبك"
+msgstr "Publier votre demande"
 
 msgid "كيف تعمل خدمتي؟"
 msgstr "Comment fonctionne Khidmeti ?"
@@ -154,11 +143,13 @@ msgstr "Aucun prestataire pour le moment"
 msgid "سيظهر المزوّدون المعتمدون هنا قريباً."
 msgstr "Les prestataires vérifiés apparaîtront bientôt ici."
 
-msgid "نواكشوط"
-msgstr "Nouakchott"
+msgid "نواكشوط، تفرغ زينة"
+msgstr "Nouakchott, Tfrg Zina"
 
 msgid "خدمتي: منصة موريتانية تربط الزبائن بمزوّدي الخدمات في منطقتك"
 msgstr "Khidmeti : plateforme mauritanienne qui met en relation les clients et les prestataires de votre quartier"
+"Khidmeti : plateforme mauritanienne qui met en relation les clients et les "
+"prestataires de votre quartier"
 
 msgid "خدمتي"
 msgstr "خدمتي"
@@ -217,6 +208,9 @@ msgstr "Texte principal en IBM Plex Sans Arabic"
 msgid "الأزرار"
 msgstr "Boutons"
 
+msgid "بحث"
+msgstr "Rechercher"
+
 msgid "إلغاء"
 msgstr "Annuler"
 
@@ -252,9 +246,14 @@ msgstr "Le délai de proposition a expiré."
 
 msgid "ستصلك إشعارات على الموقع عند وصول عروض جديدة."
 msgstr "Vous recevrez des notifications sur le site dès l'arrivée de nouvelles offres."
+"Vous recevrez des notifications sur le site dès l'arrivée de nouvelles "
+"offres."
 
 msgid "النماذج"
 msgstr "Formulaires"
+
+msgid "ابحث عن مهنة أو خدمة..."
+msgstr "Rechercher un métier ou un service..."
 
 msgid "البطاقات وبلاط المهن"
 msgstr "Cartes et tuiles de métiers"
@@ -264,6 +263,7 @@ msgstr "Carte de prestataire"
 
 msgid "مثال على بطاقة تعرض اسم المزوّد وصورته ومهنته."
 msgstr "Exemple de carte affichant le nom, la photo et le métier du prestataire."
+"Exemple de carte affichant le nom, la photo et le métier du prestataire."
 
 msgid "الحالة الفارغة"
 msgstr "État vide"

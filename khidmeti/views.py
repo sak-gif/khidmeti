@@ -4,7 +4,7 @@ from django.urls import reverse
 from catalog.services import (
     get_home_copy,
     get_home_professions,
-    get_how_it_works_steps,
+    get_how_it_works_text,
     get_top_providers,
 )
 
@@ -17,7 +17,7 @@ def home(request):
         "home.html",
         {
             "professions": get_home_professions(),
-            "steps": get_how_it_works_steps(),
+            "how_it_works_text": get_how_it_works_text(),
             "top_providers": get_top_providers(),
             "copy": get_home_copy(),
         },

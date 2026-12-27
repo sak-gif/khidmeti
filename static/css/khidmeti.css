@@ -94,7 +94,7 @@ a:hover {
   height: 24px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.8;
+  stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
   flex-shrink: 0;
@@ -108,7 +108,13 @@ a:hover {
 .site-header {
   background-color: var(--green);
   color: var(--surface);
-  padding-block: var(--space-4) var(--space-5);
+}
+
+.site-header .container-khidmeti {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-block: 20px;
 }
 
 .brand {
@@ -134,6 +140,24 @@ a:hover {
   margin: 0;
 }
 
+.btn-lang {
+  min-height: 44px;
+  padding: 0 16px;
+  background: none;
+  border: 1px solid var(--surface);
+  border-radius: 22px;
+  color: var(--surface);
+  font-family: "Alexandria", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-lang:hover, .btn-lang:focus {
+  background-color: var(--surface);
+  color: var(--green);
+}
+
 .btn {
   min-height: 44px;
   border-radius: var(--radius-control);
@@ -156,6 +180,8 @@ a:hover {
   background-color: var(--gold);
   color: var(--ink);
   min-height: 56px;
+  font-size: 18px;
+  border: none;
   width: 100%;
 }
 
@@ -199,23 +225,15 @@ a:hover {
 .header-question {
   color: var(--surface);
   font-size: 22px;
-  font-weight: 800;
-  margin-block-start: var(--space-5);
+  font-weight: 600;
+  line-height: 1.6;
   margin-block-end: var(--space-1);
 }
 
 .header-city {
-  color: var(--sand);
-  font-size: 14px;
+  color: var(--surface);
+  font-size: 15px;
   margin: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-}
-
-.header-city .icon {
-  width: 16px;
-  height: 16px;
 }
 
 .desktop-nav {
@@ -250,6 +268,16 @@ a:hover {
   padding-block: var(--space-6);
 }
 
+main .section {
+  padding-block: 0;
+  margin-top: 18px;
+}
+
+main .section:first-child {
+  margin-top: 20px;
+}
+
+
 .section-title {
   font-size: 18px;
   font-weight: 800;
@@ -260,7 +288,7 @@ a:hover {
 .profession-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-3);
+  gap: 10px;
 }
 
 @media (min-width: 768px) {
@@ -280,9 +308,9 @@ a:hover {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
-  min-height: 108px;
-  padding: var(--space-3) var(--space-2);
+  gap: 8px;
+  min-height: 100px;
+  padding: var(--space-2);
   background-color: var(--surface);
   border: 1px solid var(--line);
   border-radius: 16px 16px 4px 4px;
@@ -294,9 +322,17 @@ a:hover {
 }
 
 .profession-tile .icon {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   color: var(--green);
+}
+
+.all-professions-link {
+  align-self: center;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
 }
 
 .profession-tile:hover, .profession-tile:focus {
@@ -313,7 +349,7 @@ a:hover {
 
 .form-control-khidmeti, .form-select-khidmeti {
   width: 100%;
-  min-height: 48px;
+  min-height: 52px;
   padding: var(--space-3) var(--space-4);
   background-color: var(--surface);
   color: var(--ink);
@@ -343,9 +379,24 @@ a:hover {
 
 .sand-panel {
   background-color: var(--sand);
-  border: 1px solid var(--line);
   border-radius: var(--radius-control);
-  padding: var(--space-5);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sand-panel .section-title {
+  font-family: "Alexandria", "IBM Plex Sans Arabic", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.sand-panel p {
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0;
 }
 
 .card-khidmeti {
@@ -563,18 +614,13 @@ a:hover {
   background-color: var(--surface);
   border-top: 1px solid var(--line);
   display: flex;
-  min-height: 64px;
+  justify-content: space-around;
+  padding: 8px 0;
 }
 
 .bottom-bar a {
-  flex: 1;
-  min-height: 64px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-1);
-  font-size: 12px;
+  min-height: 44px;
+  line-height: 44px;
   font-weight: 600;
   color: var(--muted);
 }

@@ -6,7 +6,7 @@ from django.utils import translation
 from catalog.services import (
     get_home_copy,
     get_home_professions,
-    get_how_it_works_steps,
+    get_how_it_works_text,
     get_top_providers,
 )
 from khidmeti.design_tokens import get_design_icons, get_design_tokens
@@ -22,27 +22,31 @@ def test_home_page_arabic_layout_and_order(client):
     assert "bootstrap.rtl.min.css" in html
     assert "khidmeti.css" in html
     assert "أي خدمة تحتاج اليوم؟" in html
-    assert "نواكشوط" in html
+    assert "نواكشوط، تفرغ زينة" in html
     assert "btn-main" in html
+    assert "btn-lang" in html
     assert "bottom-bar" in html
     assert "lang-switch" in html
 
     professions = response.context["professions"]
-    assert len(professions) == 9
-    assert {p["key"] for p in professions} == {
-        "plumbing",
-        "electricity",
-        "carpentry",
-        "painting",
-        "air_conditioning",
-        "mechanics",
-        "cleaning",
-        "tailoring",
-        "development",
-    }
+    assert [p["label"] for p in professions] == [
+        "سباكة",
+        "كهرباء",
+        "دهان",
+        "نجارة",
+        "تكييف",
+        "ميكانيك",
+        "خياطة",
+        "تنظيف",
+        "برمجة",
+    ]
     assert all(p["icon"] for p in professions)
     assert html.count('class="profession-tile"') == 9
-    assert len(response.context["steps"]) == 4
+    assert "all-professions-link" in html
+    assert 'name="q"' in html
+    search_section = html[html.index('id="search"'):html.index('id="post-request"')]
+    assert '<button type="submit"' not in search_section
+    assert "انشر طلبك، ثم قارن العروض، ثم اختر مقدم الخدمة وقيّمه بعد انتهاء العمل." in html
     assert get_top_providers() == []
 
     positions = [
@@ -85,9 +89,11 @@ def test_language_switch_to_french():
     assert "bootstrap.min.css" in html
     assert "bootstrap.rtl.min.css" not in html
     assert "Choisissez un métier" in html
+    assert "Plomberie" in html
+    assert "Programmation" in html
     assert "Publier votre demande" in html
     assert "Comment fonctionne Khidmeti ?" in html
-    assert "Nouakchott" in html
+    assert "Nouakchott, Tfrg Zina" in html
     assert 'name="language" value="ar"' in html
 
     style_guide = client.get(reverse("style_guide"))
@@ -98,10 +104,10 @@ def test_services_return_translated_labels():
     with translation.override("fr"):
         assert get_home_copy()["post_request"] == "Publier votre demande"
         assert get_home_professions()[0]["label"] == "Plomberie"
-        assert get_how_it_works_steps()[0]["title"] == "Publier votre demande"
+        assert "Publiez votre demande" in str(get_how_it_works_text())
     with translation.override("ar"):
         assert get_home_copy()["post_request"] == "انشر طلبك"
-        assert get_home_professions()[0]["label"] == "السباكة"
+        assert get_home_professions()[0]["label"] == "سباكة"
 
 
 def test_reusable_components_render():

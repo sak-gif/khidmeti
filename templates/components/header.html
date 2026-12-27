@@ -5,16 +5,16 @@
     <div class="header-top">
       <a class="brand" href="{% url 'home' %}">{% trans "خدمتي" %}</a>
       <nav class="desktop-nav" aria-label="{% trans 'التنقل الرئيسي' %}">
-        <a href="{% url 'home' %}" class="active"><svg class="icon"><use href="#icon-home"></use></svg>{% trans "الرئيسية" %}</a>
-        <a href="#requests"><svg class="icon"><use href="#icon-requests"></use></svg>{% trans "طلباتي" %}</a>
-        <a href="#messages"><svg class="icon"><use href="#icon-messages"></use></svg>{% trans "الرسائل" %}</a>
-        <a href="#account"><svg class="icon"><use href="#icon-user"></use></svg>{% trans "حسابي" %}</a>
+        <a href="{% url 'home' %}" class="active">{% trans "الرئيسية" %}</a>
+        <a href="#requests">{% trans "طلباتي" %}</a>
+        <a href="#messages">{% trans "الرسائل" %}</a>
+        <a href="#account">{% trans "حسابي" %}</a>
       </nav>
       {% include "components/language_switcher.html" %}
     </div>
     <div class="header-intro">
       <h1 class="header-question">{% trans "أي خدمة تحتاج اليوم؟" %}</h1>
-      <p class="header-city"><svg class="icon"><use href="#icon-pin"></use></svg>{{ site_city }}</p>
+      <p class="header-city">{{ site_city }}</p>
     </div>
   </div>
 </header>

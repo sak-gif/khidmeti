@@ -15,45 +15,34 @@
       </a>
       {% endfor %}
     </div>
-    <div class="mt-3">
-      <a href="#all-professions" class="d-inline-flex align-items-center gap-2">
-        {{ copy.all_professions }}<svg class="icon" style="width:18px;height:18px"><use href="#icon-arrow"></use></svg>
-      </a>
+    <div class="text-center">
+      <a href="#all-professions" class="all-professions-link">{{ copy.all_professions }}</a>
     </div>
   </div>
 </section>
 
-<section id="search" class="section pt-0">
+<section id="search" class="section">
   <div class="container-khidmeti">
-    {% include "components/forms.html" with form_input_id="home-search" form_name="q" form_placeholder=copy.search_placeholder form_submit_label=copy.search_button form_submit_icon="search" %}
+    {% include "components/forms.html" with form_input_id="home-search" form_name="q" form_placeholder=copy.search_placeholder form_aria_label=copy.search_placeholder %}
   </div>
 </section>
 
-<section id="post-request" class="section pt-0">
+<section id="post-request" class="section">
   <div class="container-khidmeti">
-    {% include "components/buttons.html" with button_label=copy.post_request button_url="#requests" button_variant="main" button_icon="plus" button_aria_label=copy.post_request %}
+    {% include "components/buttons.html" with button_label=copy.post_request button_url="#requests" button_variant="main" button_aria_label=copy.post_request %}
   </div>
 </section>
 
-<section id="how-it-works" class="section pt-0">
+<section id="how-it-works" class="section">
   <div class="container-khidmeti">
     <div class="sand-panel">
       <h2 class="section-title">{{ copy.how_it_works }}</h2>
-      <ol class="steps-list">
-        {% for step in steps %}
-        <li>
-          <div>
-            <div class="step-title">{{ step.title }}</div>
-            <p class="step-text">{{ step.text }}</p>
-          </div>
-        </li>
-        {% endfor %}
-      </ol>
+      <p>{{ how_it_works_text }}</p>
     </div>
   </div>
 </section>
 
-<section id="top-providers" class="section pt-0">
+<section id="top-providers" class="section">
   <div class="container-khidmeti">
     <h2 class="section-title">{{ copy.top_providers }}</h2>
     {% if top_providers %}

@@ -1,7 +1,7 @@
 {% load i18n %}
 <nav class="bottom-bar" aria-label="{% trans 'شريط التنقل السفلي' %}">
-  <a href="{% url 'home' %}" class="active"><svg class="icon"><use href="#icon-home"></use></svg><span>{% trans "الرئيسية" %}</span></a>
-  <a href="#requests"><svg class="icon"><use href="#icon-requests"></use></svg><span>{% trans "طلباتي" %}</span></a>
-  <a href="#messages"><svg class="icon"><use href="#icon-messages"></use></svg><span>{% trans "الرسائل" %}</span></a>
-  <a href="#account"><svg class="icon"><use href="#icon-user"></use></svg><span>{% trans "حسابي" %}</span></a>
+  <a href="{% url 'home' %}" class="active">{% trans "الرئيسية" %}</a>
+  <a href="#requests">{% trans "طلباتي" %}</a>
+  <a href="#messages">{% trans "الرسائل" %}</a>
+  <a href="#account">{% trans "حسابي" %}</a>
 </nav>
