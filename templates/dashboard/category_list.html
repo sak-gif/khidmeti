@@ -66,7 +66,7 @@
       <label class="form-check-label small" for="cat-active-{{ c.pk }}">{% trans "نشط" %}</label>
     </div>
     <div class="col-12 col-md-2">
-      <button type="submit" class="btn btn-sm btn-outline-primary w-100">{% trans "حفظ التعديلات" %}</button>
+      <button type="submit" class="btn btn-sm btn-outline-green w-100">{% trans "حفظ التعديلات" %}</button>
     </div>
   </form>
 
@@ -82,7 +82,7 @@
         <label class="form-check mb-0 small">
           <input type="checkbox" name="is_active" class="form-check-input" {% if p.is_active %}checked{% endif %}> {% trans "نشط" %}
         </label>
-        <button type="submit" class="btn btn-sm btn-outline-primary">{% trans "حفظ" %}</button>
+        <button type="submit" class="btn btn-sm btn-outline-green">{% trans "حفظ" %}</button>
       </form>
       <form method="post" action="{% url 'dashboard:profession_toggle' p.pk %}" class="mb-0">
         {% csrf_token %}

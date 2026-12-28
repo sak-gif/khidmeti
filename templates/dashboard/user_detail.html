@@ -33,7 +33,7 @@
       {% if profile %}
         <p class="mb-1">{% trans "حالة التوثيق" %}: <strong>{{ profile.get_verification_status_display }}</strong></p>
         {% if profile.city %}<p class="mb-1 small text-muted">{{ profile.city.display_name }}</p>{% endif %}
-        <a class="btn btn-sm btn-outline-primary" href="{% url 'dashboard:verification_detail' profile.pk %}">{% trans "مراجعة التوثيق" %}</a>
+        <a class="btn btn-sm btn-outline-green" href="{% url 'dashboard:verification_detail' profile.pk %}">{% trans "مراجعة التوثيق" %}</a>
       {% else %}
         <p class="text-muted small mb-0">{% trans "لا يوجد ملف مزوّد لهذا الحساب." %}</p>
       {% endif %}
@@ -132,7 +132,7 @@
       {% csrf_token %}
       <input type="text" name="note" class="form-control form-control-sm" style="max-width:360px;" maxlength="500" placeholder="{% trans 'ملاحظة الإدارة (مطلوبة عند الرفض)' %}">
       <button class="btn btn-sm btn-danger" type="submit" name="action" value="complete">{% trans "تنفيذ الحذف" %}</button>
-      <button class="btn btn-sm btn-outline-secondary" type="submit" name="action" value="reject">{% trans "رفض الطلب" %}</button>
+      <button class="btn btn-sm btn-outline-green" type="submit" name="action" value="reject">{% trans "رفض الطلب" %}</button>
     </form>
   </div>
   {% empty %}
@@ -182,7 +182,7 @@
             <div class="small">{{ r.reason }}</div>
             <div class="small text-muted">{{ r.get_status_display }} · {{ r.created_at|date:"Y-m-d" }}</div>
           </div>
-          <a class="btn btn-sm btn-outline-secondary" href="{% url 'dashboard:report_detail' r.pk %}">{% trans "عرض" %}</a>
+          <a class="btn btn-sm btn-outline-green" href="{% url 'dashboard:report_detail' r.pk %}">{% trans "عرض" %}</a>
         </li>
         {% empty %}
         <li class="text-muted small py-2">{% trans "لا توجد بلاغات ضد هذا الحساب." %}</li>

@@ -33,7 +33,7 @@
       <p class="mb-2">{% trans "الزبون" %}: {{ mission.client.name }} — {{ mission.client.phone }}</p>
       <a class="btn btn-success btn-sm" target="_blank" rel="noopener" href="https://wa.me/{{ mission.provider.user.phone|cut:'+' }}">{% trans "تواصل عبر واتساب" %}</a>
       <a class="btn btn-primary btn-sm" href="{% url 'messaging:from_mission' mission.pk %}">{% trans "مراسلة عبر الموقع" %}</a>
-      <a class="btn btn-outline-primary btn-sm" href="{% url 'requests_offers:mission_detail' mission.pk %}">{% trans "تفاصيل المهمة" %}</a>
+      <a class="btn btn-outline-green btn-sm" href="{% url 'requests_offers:mission_detail' mission.pk %}">{% trans "تفاصيل المهمة" %}</a>
     </div>
     {% endif %}
 

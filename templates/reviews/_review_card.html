@@ -19,12 +19,12 @@
 
   {% if review.can_reply %}
   <details class="mt-2">
-    <summary class="small text-primary" role="button">{% trans "كتابة رد" %}</summary>
+    <summary class="small text-success" role="button">{% trans "كتابة رد" %}</summary>
     <form method="post" action="{% url 'reviews:reply' review.pk %}" class="mt-2">
       {% csrf_token %}
       <input type="hidden" name="next" value="{{ request.path }}">
       <textarea name="reply" class="form-control form-control-sm mb-2" rows="2" required placeholder="{% trans 'ردك على التقييم' %}"></textarea>
-      <button class="btn btn-sm btn-outline-primary" type="submit">{% trans "نشر الرد" %}</button>
+      <button class="btn btn-sm btn-outline-green" type="submit">{% trans "نشر الرد" %}</button>
     </form>
   </details>
   {% endif %}

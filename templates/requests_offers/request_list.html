@@ -4,24 +4,33 @@
 {% block content %}
 <section class="section">
   <div class="container-khidmeti">
-    <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
-      <h1 class="section-title mb-0">{% trans "طلبات الخدمات" %}</h1>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <div>
+        <h1 class="section-title mb-1">{% trans "طلبات الخدمات" %}</h1>
+        <p class="text-muted small mb-0">{% trans "تصفح الطلبات المنشورة أو انشر طلبك للحصول على عروض." %}</p>
+      </div>
       <a class="btn btn-primary" href="{% url 'requests_offers:create' %}">{% trans "انشر طلبك" %}</a>
     </div>
-    <form method="get" class="card-khidmeti mb-3 row g-2">
-      <div class="col-md-5">
-        <select name="profession" class="form-select">
-          <option value="">{% trans "كل المهن" %}</option>
-          {% for p in professions %}<option value="{{ p.slug }}" {% if selected.profession == p.slug %}selected{% endif %}>{{ p.display_name }}</option>{% endfor %}
-        </select>
+    <form method="get" class="card-khidmeti mb-3">
+      <div class="row g-2 align-items-end filters-stack">
+        <div class="col-12 col-md-5">
+          <label class="form-label small mb-1" for="req-profession">{% trans "المهنة" %}</label>
+          <select id="req-profession" name="profession" class="form-select">
+            <option value="">{% trans "كل المهن" %}</option>
+            {% for p in professions %}<option value="{{ p.slug }}" {% if selected.profession == p.slug %}selected{% endif %}>{{ p.display_name }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-12 col-md-5">
+          <label class="form-label small mb-1" for="req-city">{% trans "المدينة" %}</label>
+          <select id="req-city" name="city" class="form-select">
+            <option value="">{% trans "كل المدن" %}</option>
+            {% for c in cities %}<option value="{{ c.slug }}" {% if selected.city == c.slug %}selected{% endif %}>{{ c.display_name }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-12 col-md-2 d-grid">
+          <button class="btn btn-primary" type="submit">{% trans "بحث" %}</button>
+        </div>
       </div>
-      <div class="col-md-5">
-        <select name="city" class="form-select">
-          <option value="">{% trans "كل المدن" %}</option>
-          {% for c in cities %}<option value="{{ c.slug }}" {% if selected.city == c.slug %}selected{% endif %}>{{ c.display_name }}</option>{% endfor %}
-        </select>
-      </div>
-      <div class="col-md-2"><button class="btn btn-outline-primary w-100" type="submit">{% trans "بحث" %}</button></div>
     </form>
     <div class="d-grid gap-3">
       {% for r in requests %}

@@ -4,8 +4,8 @@
 {% block content %}
 <section class="section">
   <div class="container-khidmeti" style="max-width:980px;">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-      <a class="btn btn-sm btn-outline-secondary" href="{% url 'profiles:search' %}">{% trans "العودة للبحث" %}</a>
+    <div class="d-flex justify-content-between align-items-center gap-2 mb-3 flex-wrap">
+      <a class="link-green fw-semibold" href="{% url 'profiles:search' %}">← {% trans "العودة للبحث" %}</a>
       {% if request.user.is_authenticated and request.user == provider.user %}
       <a class="btn btn-sm btn-primary" href="{% url 'profiles:my_profile' %}">{% trans "تعديل ملفي" %}</a>
       {% endif %}
@@ -16,8 +16,8 @@
         <div>
           <h1 class="h4 mb-1">{{ provider.user.name }}</h1>
           <p class="text-muted mb-1">{% for p in provider.professions.all %}{{ p.display_name }}{% if not forloop.last %}، {% endif %}{% endfor %}</p>
-          <p class="small mb-1">{{ provider.city.display_name }}{% if provider.moughataa %} — {{ provider.moughataa.display_name }}{% endif %} {% if provider.service_area %}({{ provider.service_area }}){% endif %}</p>
-          <p class="small mb-0">{% trans "الخبرة" %}: {{ provider.experience_years }} {% trans "سنوات" %} — {{ provider.get_availability_display }} {% if provider.verification_status == 'verified' %}<span class="badge text-bg-success">{% trans "موثّق" %}</span>{% endif %}</p>
+          <p class="small mb-1">{{ provider.city.display_name }}{% if provider.moughataa %} — {{ provider.moughataa.display_name }}{% endif %}</p>
+          <p class="small mb-0">{% trans "الخبرة" %}: {{ provider.experience_years }} {% trans "سنوات" %} — {{ provider.get_availability_display }} {% if provider.verification_status == 'verified' %}<span class="badge">{% trans "موثّق" %}</span>{% endif %}</p>
           <p class="small mb-0 mt-1">{% trans "التقييم" %}: {% if rating_avg %}<strong>★ {{ rating_avg }}</strong> / 5 {% else %}<span class="text-muted">{% trans "لا يوجد تقييم بعد" %}</span>{% endif %} <span class="text-muted">({{ reviews_count }} {% trans "تقييم" %})</span></p>
         </div>
       </div>

@@ -26,7 +26,7 @@ class RegistrationForm(forms.ModelForm):
         }
         widgets = {
             "name": forms.TextInput(attrs={"class":"form-control","autocomplete":"name"}),
-            "phone": forms.TextInput(attrs={"class":"form-control","placeholder":"+222XXXXXXXX","autocomplete":"tel"}),
+            "phone": forms.TextInput(attrs={"class":"form-control","placeholder":"+222XXXXXXXX","autocomplete":"tel","dir":"ltr","inputmode":"tel"}),
             "mode": forms.RadioSelect,
         }
 
@@ -49,7 +49,10 @@ class RegistrationForm(forms.ModelForm):
 
 
 class LoginForm(forms.Form):
-    phone = forms.CharField(label=_("رقم الهاتف"), widget=forms.TextInput(attrs={"class":"form-control","placeholder":"+222XXXXXXXX","autocomplete":"tel"}))
+    phone = forms.CharField(
+        label=_("رقم الهاتف"),
+        widget=forms.TextInput(attrs={"class":"form-control","placeholder":"+222XXXXXXXX","autocomplete":"tel","dir":"ltr","inputmode":"tel"}),
+    )
     password = forms.CharField(label=_("كلمة المرور"), widget=forms.PasswordInput(attrs={"class":"form-control","autocomplete":"current-password"}), strip=False)
 
     def clean_phone(self):

@@ -3,11 +3,11 @@
 {% block title %}{% trans "محادثة" %} — {{ other_user.name }} | Khidmeti{% endblock %}
 {% block content %}
 <section class="section">
-  <div class="container-khidmeti" style="max-width:800px;">
+  <div class="container-khidmeti page-narrow">
     <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-      <a class="btn btn-sm btn-outline-secondary" href="{% url 'messaging:list' %}">{% trans "كل الرسائل" %}</a>
+      <a class="btn btn-sm btn-outline-green" href="{% url 'messaging:list' %}">{% trans "كل الرسائل" %}</a>
       {% if mission %}
-      <a class="btn btn-sm btn-outline-primary" href="{% url 'requests_offers:mission_detail' mission.pk %}">{% trans "صفحة المهمة" %}</a>
+      <a class="btn btn-sm btn-outline-green" href="{% url 'requests_offers:mission_detail' mission.pk %}">{% trans "صفحة المهمة" %}</a>
       {% endif %}
     </div>
 
@@ -19,7 +19,7 @@
     <div class="card-khidmeti mb-3">
       <div class="d-grid gap-3">
         {% for msg in chat_messages %}
-        <div class="p-3 rounded {% if msg.sender_id == request.user.id %}text-white ms-auto{% else %}bg-light me-auto{% endif %}" style="max-width:85%; {% if msg.sender_id == request.user.id %}background-color:#0d6efd;{% endif %}">
+        <div class="p-3 rounded {% if msg.sender_id == request.user.id %}text-white ms-auto{% else %}bg-light me-auto{% endif %}" style="max-width:85%; {% if msg.sender_id == request.user.id %}background-color:var(--green);{% endif %}">
           <div class="small mb-1 {% if msg.sender_id == request.user.id %}text-white-50{% else %}text-muted{% endif %}">
             {{ msg.sender.name }} — {{ msg.created_at|date:"Y-m-d H:i" }}
             {% if msg.sender_id == request.user.id %}

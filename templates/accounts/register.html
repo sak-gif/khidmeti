@@ -3,30 +3,38 @@
 {% block title %}{% trans "إنشاء حساب" %} | Khidmeti{% endblock %}
 {% block content %}
 <section class="section">
-  <div class="container" style="max-width:560px;">
-    <h1 class="section-title">{% trans "إنشاء حساب" %}</h1>
-    <form method="post" class="card card-body gap-3">
-      {% csrf_token %}
-      {{ form.non_field_errors }}
-      {% for field in form %}
-      {% if field.name == "consent" %}
-      <div class="form-check">
-        {{ field }}
-        <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
-        <div class="form-text"><a href="{% url 'privacy_policy' %}" target="_blank" rel="noopener">{% trans "قراءة سياسة الخصوصية" %}</a></div>
-        {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
-      </div>
-      {% else %}
-      <div>
-        <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
-        {{ field }}
-        {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
-      </div>
-      {% endif %}
-      {% endfor %}
-      <button class="btn btn-primary" type="submit">{% trans "إنشاء الحساب" %}</button>
-      <p class="mb-0">{% trans "لديك حساب؟" %} <a href="{% url 'accounts:login' %}">{% trans "تسجيل الدخول" %}</a></p>
-    </form>
+  <div class="container-khidmeti">
+    <div class="form-narrow">
+      <h1 class="section-title">{% trans "إنشاء حساب" %}</h1>
+      <form method="post" class="card card-body gap-3">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+        {% if field.name == "consent" %}
+        <div class="form-check">
+          {{ field }}
+          <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+          <div class="form-text"><a href="{% url 'privacy_policy' %}" target="_blank" rel="noopener">{% trans "قراءة سياسة الخصوصية" %}</a></div>
+          {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors }}</div>{% endif %}
+        </div>
+        {% elif field.name == "mode" %}
+        <div>
+          <span class="form-label d-block">{{ field.label }}</span>
+          {{ field }}
+          {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors }}</div>{% endif %}
+        </div>
+        {% else %}
+        <div>
+          <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors }}</div>{% endif %}
+        </div>
+        {% endif %}
+        {% endfor %}
+        <button class="btn btn-main" type="submit">{% trans "إنشاء الحساب" %}</button>
+        <p class="mb-0 small">{% trans "لديك حساب؟" %} <a href="{% url 'accounts:login' %}">{% trans "تسجيل الدخول" %}</a></p>
+      </form>
+    </div>
   </div>
 </section>
 {% endblock %}

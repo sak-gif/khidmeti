@@ -3,11 +3,11 @@
 {% block dashboard_heading %}{% trans "توثيق حسابات المزوّدين" %}{% endblock %}
 {% block dashboard_content %}
 <div class="d-flex flex-wrap gap-2 mb-3">
-  <a class="btn btn-sm {% if status_filter == 'pending' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="?status=pending">{% trans "قيد المراجعة" %}</a>
-  <a class="btn btn-sm {% if status_filter == 'verified' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="?status=verified">{% trans "موثّق" %}</a>
-  <a class="btn btn-sm {% if status_filter == 'rejected' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="?status=rejected">{% trans "مرفوض" %}</a>
-  <a class="btn btn-sm {% if status_filter == 'unverified' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="?status=unverified">{% trans "غير موثّق" %}</a>
-  <a class="btn btn-sm {% if status_filter == 'all' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="?status=all">{% trans "الكل" %}</a>
+  <a class="btn btn-sm {% if status_filter == 'pending' %}btn-primary{% else %}btn-outline-green{% endif %}" href="?status=pending">{% trans "قيد المراجعة" %}</a>
+  <a class="btn btn-sm {% if status_filter == 'verified' %}btn-primary{% else %}btn-outline-green{% endif %}" href="?status=verified">{% trans "موثّق" %}</a>
+  <a class="btn btn-sm {% if status_filter == 'rejected' %}btn-primary{% else %}btn-outline-green{% endif %}" href="?status=rejected">{% trans "مرفوض" %}</a>
+  <a class="btn btn-sm {% if status_filter == 'unverified' %}btn-primary{% else %}btn-outline-green{% endif %}" href="?status=unverified">{% trans "غير موثّق" %}</a>
+  <a class="btn btn-sm {% if status_filter == 'all' %}btn-primary{% else %}btn-outline-green{% endif %}" href="?status=all">{% trans "الكل" %}</a>
 </div>
 
 <div class="card-khidmeti">
@@ -34,7 +34,7 @@
           <td class="small">{% if p.city %}{{ p.city.display_name }}{% else %}—{% endif %}</td>
           <td><span class="badge text-bg-light border">{{ p.get_verification_status_display }}</span></td>
           <td class="small text-muted">{{ p.updated_at|date:"Y-m-d" }}</td>
-          <td><a class="btn btn-sm btn-outline-primary" href="{% url 'dashboard:verification_detail' p.pk %}">{% trans "فحص الوثائق" %}</a></td>
+          <td><a class="btn btn-sm btn-outline-green" href="{% url 'dashboard:verification_detail' p.pk %}">{% trans "فحص الوثائق" %}</a></td>
         </tr>
         {% empty %}
         <tr><td colspan="6" class="text-center text-muted py-4">{% trans "لا توجد ملفات مطابقة لهذا الفلتر." %}</td></tr>

@@ -3,7 +3,7 @@
 {% block title %}{% trans "المهمة" %} #{{ mission.pk }} | Khidmeti{% endblock %}
 {% block content %}
 <section class="section">
-  <div class="container-khidmeti" style="max-width:900px;">
+  <div class="container-khidmeti page-narrow">
     <h1 class="section-title">{% trans "متابعة المهمة" %} #{{ mission.pk }}</h1>
     <div class="card-khidmeti mb-3">
       <p class="mb-1"><strong>{% trans "الطلب" %}:</strong> <a href="{% url 'requests_offers:detail' mission.request_id %}">{{ mission.request.title }}</a></p>
@@ -30,7 +30,7 @@
       <div class="d-flex flex-wrap gap-2">
         {% if payment_ctx.is_provider and mission.status == 'assigned' %}
           <form method="post" action="{% url 'requests_offers:mission_action' mission.pk 'start' %}">{% csrf_token %}<button class="btn btn-primary btn-sm">{% trans "بدء التنفيذ" %}</button></form>
-          <form method="post" action="{% url 'requests_offers:mission_action' mission.pk 'done' %}">{% csrf_token %}<button class="btn btn-outline-primary btn-sm">{% trans "تم التنفيذ" %}</button></form>
+          <form method="post" action="{% url 'requests_offers:mission_action' mission.pk 'done' %}">{% csrf_token %}<button class="btn btn-outline-green btn-sm">{% trans "تم التنفيذ" %}</button></form>
         {% elif payment_ctx.is_provider and mission.status == 'in_progress' %}
           <form method="post" action="{% url 'requests_offers:mission_action' mission.pk 'done' %}">{% csrf_token %}<button class="btn btn-primary btn-sm">{% trans "تم التنفيذ" %}</button></form>
         {% endif %}

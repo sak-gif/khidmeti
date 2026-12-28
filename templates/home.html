@@ -26,7 +26,7 @@
     <form action="{% url 'profiles:search' %}" method="get" class="search-panel" id="home-search-form">
       <div class="d-flex flex-column flex-sm-row gap-2">
         <input id="home-search" class="form-control-khidmeti" type="search" name="q" value="" placeholder="{{ copy.search_placeholder }}" aria-label="{{ copy.search_placeholder }}">
-        <button type="submit" class="btn btn-green">{% trans "بحث" %}</button>
+        <button type="submit" class="btn btn-primary">{% trans "بحث" %}</button>
       </div>
     </form>
   </div>

@@ -1,7 +1,7 @@
 {% load i18n %}
 <nav class="bottom-bar" aria-label="{% trans 'شريط التنقل السفلي' %}">
-  <a href="{% url 'home' %}" class="active">{% trans "الرئيسية" %}</a>
-  <a href="{% url 'requests_offers:list' %}">{% trans "طلباتي" %}</a>
-  <a href="{% url 'messaging:list' %}">{% trans "الرسائل" %}{% if unread_messages_count %} ({{ unread_messages_count }}){% endif %}</a>
-  <a href="{% url 'accounts:profile' %}">{% trans "حسابي" %}</a>
+  <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>{% trans "الرئيسية" %}</a>
+  <a href="{% url 'requests_offers:list' %}" class="{% if request.resolver_match.namespace == 'requests_offers' %}active{% endif %}" {% if request.resolver_match.namespace == 'requests_offers' %}aria-current="page"{% endif %}>{% trans "طلباتي" %}</a>
+  <a href="{% url 'messaging:list' %}" class="{% if request.resolver_match.namespace == 'messaging' %}active{% endif %}" {% if request.resolver_match.namespace == 'messaging' %}aria-current="page"{% endif %}>{% trans "الرسائل" %}{% if unread_messages_count %} ({{ unread_messages_count }}){% endif %}</a>
+  <a href="{% url 'accounts:profile' %}" class="{% if request.resolver_match.namespace == 'accounts' %}active{% endif %}" {% if request.resolver_match.namespace == 'accounts' %}aria-current="page"{% endif %}>{% trans "حسابي" %}</a>
 </nav>

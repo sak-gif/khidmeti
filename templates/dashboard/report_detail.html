@@ -21,7 +21,7 @@
       {% if report.reporter %}
       <p class="mb-1">{{ report.reporter.name }}</p>
       <p class="small text-muted mb-2" dir="ltr">{{ report.reporter.phone }}</p>
-      <a class="btn btn-sm btn-outline-secondary" href="{% url 'dashboard:user_detail' report.reporter_id %}">{% trans "ملف المستخدم" %}</a>
+      <a class="btn btn-sm btn-outline-green" href="{% url 'dashboard:user_detail' report.reporter_id %}">{% trans "ملف المستخدم" %}</a>
       {% else %}
       <p class="text-muted small mb-0">—</p>
       {% endif %}
@@ -46,7 +46,7 @@
         <p class="mb-1"><strong>{% trans "التقييم" %}:</strong> {{ report.review.rating }} / 5</p>
         <p class="small mb-1">{{ report.review.comment }}</p>
         {% if report.review.reply %}<p class="small text-muted mb-1">{% trans "الرد" %}: {{ report.review.reply }}</p>{% endif %}
-        {% if report.mission_id %}<a class="btn btn-sm btn-outline-secondary mt-1" href="{% url 'requests_offers:mission_detail' report.mission_id %}" target="_blank" rel="noopener">{% trans "عرض المهمة" %}</a>{% endif %}
+        {% if report.mission_id %}<a class="btn btn-sm btn-outline-green mt-1" href="{% url 'requests_offers:mission_detail' report.mission_id %}" target="_blank" rel="noopener">{% trans "عرض المهمة" %}</a>{% endif %}
       {% else %}
         <p class="text-muted small mb-0">{% if report.review_removed %}{% trans "تم حذف التقييم المخالف ضمن معالجة هذا البلاغ." %}{% else %}{% trans "التقييم غير متوفر." %}{% endif %}</p>
       {% endif %}
