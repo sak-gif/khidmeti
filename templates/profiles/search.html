@@ -17,7 +17,7 @@
           <select id="id_profession" class="form-select" name="profession">
             <option value="">{% trans "كل المهن" %}</option>
             {% for p in professions %}
-            <option value="{{ p.slug }}" {% if selected.profession == p.slug %}selected{% endif %}>{{ p.name }}</option>
+            <option value="{{ p.slug }}" {% if selected.profession == p.slug %}selected{% endif %}>{{ p.display_name }}</option>
             {% endfor %}
           </select>
         </div>
@@ -25,7 +25,7 @@
           <label class="form-label" for="id_city">{% trans "المدينة" %}</label>
           <select id="id_city" class="form-select" name="city">
             {% for c in cities %}
-            <option value="{{ c.slug }}" {% if origin_city and c.id == origin_city.id %}selected{% endif %}>{{ c.name }}</option>
+            <option value="{{ c.slug }}" {% if origin_city and c.id == origin_city.id %}selected{% endif %}>{{ c.display_name }}</option>
             {% endfor %}
           </select>
         </div>
@@ -34,7 +34,7 @@
           <select id="id_moughataa" class="form-select" name="moughataa">
             <option value="">{% trans "كل المقاطعات" %}</option>
             {% for m in moughataas %}
-            <option value="{{ m.id }}" {% if selected.moughataa == m.id|stringformat:'s' %}selected{% endif %}>{{ m.name }}</option>
+            <option value="{{ m.id }}" {% if selected.moughataa == m.id|stringformat:'s' %}selected{% endif %}>{{ m.display_name }}</option>
             {% endfor %}
           </select>
         </div>
@@ -43,7 +43,7 @@
           <select id="id_neighborhood" class="form-select" name="neighborhood">
             <option value="">{% trans "كل الأحياء" %}</option>
             {% for n in neighborhoods %}
-            <option value="{{ n.id }}" {% if selected.neighborhood == n.id|stringformat:'s' %}selected{% endif %}>{{ n.name }}</option>
+            <option value="{{ n.id }}" {% if selected.neighborhood == n.id|stringformat:'s' %}selected{% endif %}>{{ n.display_name }}</option>
             {% endfor %}
           </select>
         </div>
@@ -93,7 +93,7 @@
 
     {% if fallback_city %}
     <div class="alert alert-warning">
-      {% blocktrans with city=fallback_city.name distance=fallback_distance_km %}لا توجد نتائج في مدينتك. عرض نتائج من {{ city }} ({{ distance }} كم).{% endblocktrans %}
+      {% blocktrans with city=fallback_city.display_name distance=fallback_distance_km %}لا توجد نتائج في مدينتك. عرض نتائج من {{ city }} ({{ distance }} كم).{% endblocktrans %}
     </div>
     {% endif %}
 
@@ -112,9 +112,9 @@
             <div class="flex-grow-1">
               <h2 class="h6 mb-1"><a class="text-decoration-none" href="{% url 'profiles:detail' provider.pk %}">{{ provider.user.name }}</a></h2>
               <p class="small text-muted mb-1">
-                {% for prof in provider.professions.all %}{{ prof.name }}{% if not forloop.last %}، {% endif %}{% empty %}{% trans "مزوّد خدمة" %}{% endfor %}
+                {% for prof in provider.professions.all %}{{ prof.display_name }}{% if not forloop.last %}، {% endif %}{% empty %}{% trans "مزوّد خدمة" %}{% endfor %}
               </p>
-              <p class="small mb-1">{{ provider.city.name }}{% if provider.moughataa %} — {{ provider.moughataa.name }}{% endif %}</p>
+              <p class="small mb-1">{{ provider.city.display_name }}{% if provider.moughataa %} — {{ provider.moughataa.display_name }}{% endif %}</p>
               {% if provider.distance_km is not None %}<p class="small text-muted mb-1">{{ provider.distance_km }} {% trans "كم" %}</p>{% endif %}
               <div class="d-flex flex-wrap gap-2 small">
                 <span>★ {{ provider.avg_rating|default:"-"|floatformat:1 }}</span>

@@ -16,7 +16,7 @@ class Command(BaseCommand):
 
         client, created = User.objects.get_or_create(
             phone="+22230000001",
-            defaults={"name": "زبون تجريبي", "language": "ar", "mode": User.Mode.CLIENT},
+            defaults={"name": "Demo Client", "language": "ar", "mode": User.Mode.CLIENT},
         )
         if created or not client.has_usable_password():
             client.set_password("demo12345")
@@ -25,7 +25,7 @@ class Command(BaseCommand):
         provider_user, created = User.objects.get_or_create(
             phone="+22230000002",
             defaults={
-                "name": "مزوّد تجريبي",
+                "name": "Demo Provider",
                 "language": "ar",
                 "mode": User.Mode.PROVIDER,
             },
@@ -37,7 +37,7 @@ class Command(BaseCommand):
         both_user, created = User.objects.get_or_create(
             phone="+22230000003",
             defaults={
-                "name": "مستخدم تجريبي",
+                "name": "Demo User",
                 "language": "ar",
                 "mode": User.Mode.BOTH,
             },

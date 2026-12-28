@@ -47,7 +47,7 @@
             {{ r.client.name }}
             <div class="small text-muted" dir="ltr">{{ r.client.phone }}</div>
           </td>
-          <td>{{ r.profession.name }}</td>
+          <td>{{ r.profession.display_name }}</td>
           <td>{% if r.budget %}{{ r.budget }}{% else %}—{% endif %}</td>
           <td><span class="badge text-bg-light border">{{ r.get_status_display }}</span></td>
           <td>

@@ -15,8 +15,8 @@
         {% if provider.photo %}<img src="{{ provider.photo.url }}" alt="" loading="lazy" decoding="async" style="width:96px;height:96px;object-fit:cover;border-radius:16px;">{% else %}<div class="provider-avatar"><svg class="icon"><use href="#icon-user"></use></svg></div>{% endif %}
         <div>
           <h1 class="h4 mb-1">{{ provider.user.name }}</h1>
-          <p class="text-muted mb-1">{% for p in provider.professions.all %}{{ p.name }}{% if not forloop.last %}، {% endif %}{% endfor %}</p>
-          <p class="small mb-1">{{ provider.city.name }}{% if provider.moughataa %} — {{ provider.moughataa.name }}{% endif %} {% if provider.service_area %}({{ provider.service_area }}){% endif %}</p>
+          <p class="text-muted mb-1">{% for p in provider.professions.all %}{{ p.display_name }}{% if not forloop.last %}، {% endif %}{% endfor %}</p>
+          <p class="small mb-1">{{ provider.city.display_name }}{% if provider.moughataa %} — {{ provider.moughataa.display_name }}{% endif %} {% if provider.service_area %}({{ provider.service_area }}){% endif %}</p>
           <p class="small mb-0">{% trans "الخبرة" %}: {{ provider.experience_years }} {% trans "سنوات" %} — {{ provider.get_availability_display }} {% if provider.verification_status == 'verified' %}<span class="badge text-bg-success">{% trans "موثّق" %}</span>{% endif %}</p>
           <p class="small mb-0 mt-1">{% trans "التقييم" %}: {% if rating_avg %}<strong>★ {{ rating_avg }}</strong> / 5 {% else %}<span class="text-muted">{% trans "لا يوجد تقييم بعد" %}</span>{% endif %} <span class="text-muted">({{ reviews_count }} {% trans "تقييم" %})</span></p>
         </div>

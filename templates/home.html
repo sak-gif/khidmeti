@@ -64,7 +64,7 @@
             <div>
               <h3 class="h6 mb-1">{{ provider.user.name }}</h3>
               <p class="text-muted small mb-0">
-                {% for prof in provider.professions.all %}{{ prof.name }}{% if not forloop.last %}، {% endif %}{% empty %}{% trans "مزوّد خدمة" %}{% endfor %}
+                {% for prof in provider.professions.all %}{{ prof.display_name }}{% if not forloop.last %}، {% endif %}{% empty %}{% trans "مزوّد خدمة" %}{% endfor %}
               </p>
             </div>
           </div>

@@ -2342,7 +2342,7 @@ msgstr "Khidmeti : plateforme mauritanienne qui met en relation les clients et l
 #: templates/base.html:10 templates/components/header.html:6
 #: templates/style_guide.html:4 templates/style_guide.html:27
 msgid "خدمتي"
-msgstr "خدمتي"
+msgstr "Khidmeti"
 
 #: templates/base.html:22
 msgid "تخطَّ إلى المحتوى"
@@ -3153,7 +3153,7 @@ msgstr "Aucun profil ne correspond à ce filtre."
 
 #: templates/home.html:4
 msgid "خدمتي — أي خدمة تحتاج اليوم؟"
-msgstr "خدمتي — Quel service recherchez-vous aujourd'hui ?"
+msgstr "Khidmeti — Quel service recherchez-vous aujourd'hui ?"
 
 #: templates/home.html:29 templates/profiles/search.html:88
 #: templates/requests_offers/request_list.html:24 templates/style_guide.html:37

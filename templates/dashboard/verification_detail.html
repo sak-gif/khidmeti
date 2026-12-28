@@ -10,8 +10,8 @@
     <span class="badge text-bg-light border">{{ profile.get_verification_status_display }}</span>
   </div>
   <p class="mb-1"><strong>{% trans "الهاتف" %}:</strong> <span dir="ltr">{{ profile.user.phone }}</span> · <a href="{% url 'dashboard:user_detail' profile.user_id %}">{% trans "إدارة الحساب" %}</a></p>
-  <p class="mb-1"><strong>{% trans "المدينة" %}:</strong> {% if profile.city %}{{ profile.city.name }}{% else %}—{% endif %}</p>
-  <p class="mb-1"><strong>{% trans "المهن" %}:</strong> {% for prof in profile.professions.all %}{{ prof.name }}{% if not forloop.last %}، {% endif %}{% empty %}—{% endfor %}</p>
+  <p class="mb-1"><strong>{% trans "المدينة" %}:</strong> {% if profile.city %}{{ profile.city.display_name }}{% else %}—{% endif %}</p>
+  <p class="mb-1"><strong>{% trans "المهن" %}:</strong> {% for prof in profile.professions.all %}{{ prof.display_name }}{% if not forloop.last %}، {% endif %}{% empty %}—{% endfor %}</p>
   {% if profile.experience_years %}<p class="mb-1"><strong>{% trans "سنوات الخبرة" %}:</strong> {{ profile.experience_years }}</p>{% endif %}
   {% if profile.bio %}<p class="mb-1"><strong>{% trans "نبذة" %}:</strong> {{ profile.bio }}</p>{% endif %}
   {% if profile.verified_at %}<p class="mb-1 small text-muted">{% trans "تاريخ التوثيق" %}: {{ profile.verified_at|date:"Y-m-d H:i" }}</p>{% endif %}

@@ -8,7 +8,7 @@
       <div class="d-flex justify-content-between gap-2">
         <div>
           <h1 class="h4 mb-1">{{ req.title }}</h1>
-          <p class="text-muted mb-1">{{ req.profession.name }}{% if req.city %} — {{ req.city.name }}{% endif %}{% if req.moughataa %} / {{ req.moughataa.name }}{% endif %}</p>
+          <p class="text-muted mb-1">{{ req.profession.display_name }}{% if req.city %} — {{ req.city.display_name }}{% endif %}{% if req.moughataa %} / {{ req.moughataa.display_name }}{% endif %}</p>
           <p class="mb-2">{{ req.description }}</p>
           {% if req.budget %}<p class="small mb-1">{% trans "الميزانية" %}: {{ req.budget }} {% trans "أوقية" %}</p>{% endif %}
           {% if location_visible and req.location_text %}<p class="small mb-1">{% trans "الموقع" %}: {{ req.location_text }}</p>{% endif %}
@@ -49,7 +49,7 @@
             <div class="d-flex justify-content-between gap-2">
               <div>
                 <strong><a href="{% url 'profiles:detail' offer.provider_id %}">{{ offer.provider.user.name }}</a></strong>
-                {% if offer.provider.city %}<div class="small text-muted">{{ offer.provider.city.name }}</div>{% endif %}
+                {% if offer.provider.city %}<div class="small text-muted">{{ offer.provider.city.display_name }}</div>{% endif %}
                 <div class="mt-1">{{ offer.price }} {% trans "أوقية" %}{% if offer.duration_days %} — {{ offer.duration_days }} {% trans "يوم" %}{% endif %}</div>
                 {% if offer.message %}<p class="small mt-2 mb-0">{{ offer.message }}</p>{% endif %}
               </div>

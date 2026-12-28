@@ -32,7 +32,7 @@
       <h3 class="h6 mb-2">{% trans "ملف المزوّد" %}</h3>
       {% if profile %}
         <p class="mb-1">{% trans "حالة التوثيق" %}: <strong>{{ profile.get_verification_status_display }}</strong></p>
-        {% if profile.city %}<p class="mb-1 small text-muted">{{ profile.city.name }}</p>{% endif %}
+        {% if profile.city %}<p class="mb-1 small text-muted">{{ profile.city.display_name }}</p>{% endif %}
         <a class="btn btn-sm btn-outline-primary" href="{% url 'dashboard:verification_detail' profile.pk %}">{% trans "مراجعة التوثيق" %}</a>
       {% else %}
         <p class="text-muted small mb-0">{% trans "لا يوجد ملف مزوّد لهذا الحساب." %}</p>
