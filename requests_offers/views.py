@@ -7,21 +7,25 @@ from django.views.decorators.http import require_POST
 
 from catalog.models import City, Profession
 from profiles.models import ProviderProfile
-from .forms import OfferForm, RequestForm
-from .models import Mission, Offer, Request
+from .forms import OfferForm, PaymentForm, RequestForm
+from .models import Mission, Offer, Payment, Request
 from .services import (
     accept_offer,
     cancel_mission,
     cancel_request,
     can_provider_offer,
+    client_mark_paid,
     confirm_completion,
     create_offer,
     create_request,
     dispute_mission,
     edit_offer,
     expire_old_requests,
+    get_payment_context,
     get_provider_profile,
     mark_done,
+    process_payment_timeouts,
+    provider_confirm_payment,
     start_mission,
 )
 
@@ -132,18 +136,29 @@ def offer_accept_view(request, offer_id):
 
 @login_required
 def mission_detail_view(request, pk):
+    process_payment_timeouts()
     mission = get_object_or_404(Mission.objects.select_related("request","offer","client","provider__user","provider__city"), pk=pk)
     my_profile = get_provider_profile(request.user)
     if request.user.id != mission.client_id and not (my_profile and mission.provider_id == my_profile.id) and not request.user.is_staff:
         raise PermissionDenied
     history = mission.status_history.select_related("changed_by").all()
     contact_visible = mission.status != Mission.Status.CANCELLED
-    return render(request, "requests_offers/mission_detail.html", {"mission": mission, "history": history, "contact_visible": contact_visible, "my_profile": my_profile})
+    payment_ctx = get_payment_context(request.user, mission)
+    payment_form = PaymentForm(initial={"method": Payment.Method.BANKILY})
+    return render(request, "requests_offers/mission_detail.html", {
+        "mission": mission,
+        "history": history,
+        "contact_visible": contact_visible,
+        "my_profile": my_profile,
+        "payment_ctx": payment_ctx,
+        "payment_form": payment_form,
+    })
 
 
 @login_required
 @require_POST
 def mission_action_view(request, pk, action):
+    process_payment_timeouts()
     mission = get_object_or_404(Mission, pk=pk)
     try:
         if action == "start":
@@ -152,6 +167,20 @@ def mission_action_view(request, pk, action):
             mark_done(user=request.user, mission=mission)
         elif action == "confirm":
             confirm_completion(user=request.user, mission=mission)
+        elif action == "mark_paid":
+            form = PaymentForm(request.POST, request.FILES)
+            if not form.is_valid():
+                errors = []
+                for field_errors in form.errors.values():
+                    errors.extend(field_errors)
+                raise ValidationError(errors or [_("تحقق من بيانات الدفع.")])
+            client_mark_paid(user=request.user, mission=mission, **form.cleaned_data)
+            messages.success(request, _("تم تسجيل أنك دفعت — بانتظار تأكيد المزوّد استلام المبلغ."))
+            return redirect("requests_offers:mission_detail", pk=pk)
+        elif action == "receive_payment":
+            provider_confirm_payment(user=request.user, mission=mission)
+            messages.success(request, _("تم تأكيد استلام المبلغ — اكتملت المهمة."))
+            return redirect("requests_offers:mission_detail", pk=pk)
         elif action == "cancel":
             cancel_mission(user=request.user, mission=mission, reason=request.POST.get("reason",""))
         elif action == "dispute":
@@ -160,7 +189,8 @@ def mission_action_view(request, pk, action):
             raise ValidationError(_("إجراء غير صالح."))
         messages.success(request, _("تم تحديث حالة المهمة."))
     except (ValidationError, PermissionDenied) as e:
-        messages.error(request, getattr(e, "messages", [str(e)])[0])
+        err_list = getattr(e, "messages", None) or [str(e)]
+        messages.error(request, " — ".join(str(m) for m in err_list))
     return redirect("requests_offers:mission_detail", pk=pk)
 
 

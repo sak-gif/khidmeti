@@ -55,6 +55,12 @@ class ProviderProfile(models.Model):
         verbose_name=_("الحي"),
     )
     service_area = models.CharField(_("منطقة العمل"), max_length=200, blank=True)
+    payment_number = models.CharField(
+        _("رقم استلام الدفع"),
+        max_length=32,
+        blank=True,
+        help_text=_("رقم بنكيلي أو مصرفي أو سداد لاستلام المبالغ؛ يُستخدم رقم هاتفك إن تُرك فارغاً."),
+    )
     hourly_rate = models.DecimalField(
         _("السعر بالساعة (أوقية)"), max_digits=10, decimal_places=2, null=True, blank=True
     )

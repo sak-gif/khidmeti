@@ -2,6 +2,7 @@ from datetime import timedelta
 
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
+from django.db.models import Q
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
@@ -10,10 +11,20 @@ from catalog.models import Profession
 from notifications.models import Notification
 from notifications.services import notify_many, notify_user
 from profiles.models import ProviderProfile
-from .models import Mission, MissionStatusHistory, Offer, Request, RequestImage
+from .models import Mission, MissionStatusHistory, Offer, Payment, Request, RequestImage
 
 
 REQUEST_EXPIRY_DAYS = 30
+CLIENT_CONFIRM_HOURS = 72
+CLIENT_PAY_HOURS = 24
+PROVIDER_RECEIVE_HOURS = 24
+BANKING_METHODS = (
+    Payment.Method.BANKILY,
+    Payment.Method.MASRVI,
+    Payment.Method.SEDAD,
+    Payment.Method.CLICK,
+    Payment.Method.OTHER_APP,
+)
 
 
 def _ensure_client(user):
@@ -186,40 +197,299 @@ def start_mission(*, user, mission):
     return mission
 
 
-def mark_done(*, user, mission):
-    if user.id != mission.provider.user_id:
-        raise PermissionDenied("not provider")
-    if mission.status not in (Mission.Status.IN_PROGRESS, Mission.Status.ASSIGNED):
-        raise ValidationError(_("لا يمكن تأكيد الإتمام الآن."))
+def _lock_mission(pk):
+    return Mission.objects.select_for_update().select_related(
+        "request", "client", "provider__user"
+    ).get(pk=pk)
+
+
+def _save_mission_status(mission, to_status, *, user=None, note=""):
     from_status = mission.status
-    mission.status = Mission.Status.AWAITING_CONFIRMATION
-    mission.completed_at = timezone.now()
-    mission.save(update_fields=["status", "completed_at", "updated_at"])
-    MissionStatusHistory.objects.create(mission=mission, from_status=from_status, to_status=mission.status, changed_by=user)
-    notify_user(user=mission.client, kind=Notification.Kind.MISSION_STATUS, title=str(_("تم إنهاء المهمة بانتظار تأكيدك")), body=mission.request.title, url=f"/requests/missions/{mission.pk}/")
+    mission.status = to_status
+    mission.save()
+    MissionStatusHistory.objects.create(
+        mission=mission, from_status=from_status, to_status=to_status,
+        changed_by=user, note=(note or "").strip(),
+    )
+
+
+def get_provider_payment_number(mission):
+    profile_number = (mission.provider.payment_number or "").strip()
+    return profile_number or mission.provider.user.phone
+
+
+def _open_dispute_locked(mission, payment, *, user=None, reason=""):
+    note = (reason or "").strip() or str(_("خلاف بين الطرفين"))
+    _save_mission_status(mission, Mission.Status.DISPUTED, user=user, note=note)
+    if payment and payment.status != Payment.Status.CONFIRMED and payment.status != Payment.Status.DISPUTED:
+        payment.status = Payment.Status.DISPUTED
+        payment.save(update_fields=["status", "updated_at"])
+    url = f"/requests/missions/{mission.pk}/"
+    for target in {mission.client, mission.provider.user}:
+        notify_user(user=target, kind=Notification.Kind.MISSION_STATUS, title=str(_("فتح نزاع على المهمة")), body=f"{mission.request.title} — {note}", url=url)
+
+
+def mark_done(*, user, mission):
+    now = timezone.now()
+    with transaction.atomic():
+        locked = _lock_mission(mission.pk)
+        if user.id != locked.provider.user_id:
+            raise PermissionDenied("not provider")
+        if locked.status not in (Mission.Status.IN_PROGRESS, Mission.Status.ASSIGNED):
+            raise ValidationError(_("لا يمكن تأكيد الإتمام الآن."))
+        locked.completed_at = now
+        locked.save(update_fields=["completed_at", "updated_at"])
+        _save_mission_status(locked, Mission.Status.AWAITING_CONFIRMATION, user=user)
+
+        payment, _created = Payment.objects.select_for_update().get_or_create(
+            mission=locked,
+            defaults={"amount": locked.agreed_price},
+        )
+        payment.amount = locked.agreed_price
+        payment.status = Payment.Status.PENDING_CLIENT
+        payment.payment_number = payment.payment_number or get_provider_payment_number(locked)
+        payment.client_deadline = now + timedelta(hours=CLIENT_CONFIRM_HOURS)
+        payment.save(update_fields=["amount", "status", "payment_number", "client_deadline", "updated_at"])
+
+    notify_user(
+        user=locked.client, kind=Notification.Kind.MISSION_STATUS,
+        title=str(_("أنهى المزوّد العمل — لديك 72 ساعة للتأكيد")),
+        body=locked.request.title, url=f"/requests/missions/{locked.pk}/",
+    )
+    mission.refresh_from_db()
     return mission
 
 
 def confirm_completion(*, user, mission):
-    if user.id != mission.client_id:
-        raise PermissionDenied("not client")
-    if mission.status != Mission.Status.AWAITING_CONFIRMATION:
-        raise ValidationError(_("لا يمكن التأكيد الآن."))
-    from_status = mission.status
-    mission.status = Mission.Status.AWAITING_PAYMENT
-    mission.save(update_fields=["status", "updated_at"])
-    MissionStatusHistory.objects.create(mission=mission, from_status=from_status, to_status=mission.status, changed_by=user)
-    notify_user(user=mission.provider.user, kind=Notification.Kind.MISSION_STATUS, title=str(_("تم تأكيد الإتمام، بانتظار الدفع")), body=mission.request.title, url=f"/requests/missions/{mission.pk}/")
+    now = timezone.now()
+    expired = False
+    with transaction.atomic():
+        locked = _lock_mission(mission.pk)
+        if user.id != locked.client_id:
+            raise PermissionDenied("not client")
+        if locked.status != Mission.Status.AWAITING_CONFIRMATION:
+            raise ValidationError(_("لا يمكن التأكيد الآن."))
+        payment, _created = Payment.objects.select_for_update().get_or_create(
+            mission=locked,
+            defaults={
+                "amount": locked.agreed_price,
+                "client_deadline": (locked.completed_at or now) + timedelta(hours=CLIENT_CONFIRM_HOURS),
+            },
+        )
+        if payment.client_deadline and now > payment.client_deadline:
+            _open_dispute_locked(locked, payment, user=user, reason=_("انتهت مهلة 72 ساعة دون تأكيد إتمام العمل"))
+            expired = True
+        else:
+            payment.client_deadline = now + timedelta(hours=CLIENT_PAY_HOURS)
+            payment.amount = locked.agreed_price
+            payment.payment_number = payment.payment_number or get_provider_payment_number(locked)
+            payment.save(update_fields=["client_deadline", "amount", "payment_number", "updated_at"])
+            _save_mission_status(locked, Mission.Status.AWAITING_PAYMENT, user=user)
+
+    if expired:
+        raise ValidationError(_("انتهت مهلة الـ72 ساعة للتأكيد؛ تم فتح نزاع."))
+
+    notify_user(
+        user=locked.provider.user, kind=Notification.Kind.MISSION_STATUS,
+        title=str(_("أكّد الزبون إتمام العمل — بانتظار الدفع خلال 24 ساعة")),
+        body=locked.request.title, url=f"/requests/missions/{locked.pk}/",
+    )
+    mission.refresh_from_db()
     return mission
 
 
+def client_mark_paid(*, user, mission, method, transaction_reference="", proof_image=None):
+    now = timezone.now()
+    if method not in Payment.Method.values:
+        raise ValidationError(_("طريقة الدفع غير صالحة."))
+
+    expired = False
+    with transaction.atomic():
+        locked = _lock_mission(mission.pk)
+        if user.id != locked.client_id:
+            raise PermissionDenied("not client")
+        payment = Payment.objects.select_for_update().filter(mission=locked).first()
+        if locked.status != Mission.Status.AWAITING_PAYMENT or not payment or payment.status != Payment.Status.PENDING_CLIENT:
+            raise ValidationError(_("لا يمكن تأكيد الدفع في هذه المرحلة."))
+
+        if payment.client_deadline and now > payment.client_deadline:
+            _open_dispute_locked(locked, payment, user=user, reason=_("انتهت مهلة 24 ساعة لإرسال الدفع"))
+            expired = True
+        else:
+            reference = (transaction_reference or "").strip()
+            if method != Payment.Method.CASH:
+                if not reference or not proof_image:
+                    raise ValidationError(_("لتطبيقات الدفع يجب إدخال رقم العملية وإرفاق صورة إثبات الدفع."))
+                payment.method = method
+                payment.transaction_reference = reference
+                payment.proof_image = proof_image
+            else:
+                payment.method = Payment.Method.CASH
+                payment.transaction_reference = ""
+
+            payment.amount = locked.agreed_price
+            payment.payment_number = payment.payment_number or get_provider_payment_number(locked)
+            payment.client_confirmed_at = now
+            payment.provider_deadline = now + timedelta(hours=PROVIDER_RECEIVE_HOURS)
+            payment.status = Payment.Status.PENDING_PROVIDER
+            payment.save()
+
+            method_label = dict(Payment.Method.choices)[method]
+            MissionStatusHistory.objects.create(
+                mission=locked, from_status=locked.status, to_status=locked.status,
+                changed_by=user, note=f"{_('أكّد الزبون الدفع')}: {method_label}",
+            )
+
+    if expired:
+        raise ValidationError(_("انتهت مهلة 24 ساعة للدفع؛ تم فتح نزاع."))
+
+    notify_user(
+        user=locked.provider.user, kind=Notification.Kind.MISSION_STATUS,
+        title=str(_("أكّد الزبون أنه دفع — تحقّق من حسابك خلال 24 ساعة")),
+        body=locked.request.title, url=f"/requests/missions/{locked.pk}/",
+    )
+    return payment
+
+
+def provider_confirm_payment(*, user, mission):
+    now = timezone.now()
+    expired = False
+    with transaction.atomic():
+        locked = _lock_mission(mission.pk)
+        if user.id != locked.provider.user_id:
+            raise PermissionDenied("not provider")
+        payment = Payment.objects.select_for_update().filter(mission=locked).first()
+        if locked.status != Mission.Status.AWAITING_PAYMENT or not payment or payment.status != Payment.Status.PENDING_PROVIDER:
+            raise ValidationError(_("لا يمكن تأكيد استلام المبلغ قبل أن يؤكد الزبون الدفع."))
+
+        if payment.provider_deadline and now > payment.provider_deadline:
+            _open_dispute_locked(locked, payment, user=user, reason=_("انتهت مهلة 24 ساعة لتأكيد استلام المبلغ"))
+            expired = True
+        else:
+            payment.status = Payment.Status.CONFIRMED
+            payment.provider_confirmed_at = now
+            payment.save(update_fields=["status", "provider_confirmed_at", "updated_at"])
+            _save_mission_status(locked, Mission.Status.COMPLETED, user=user, note=_("تأكيد استلام المبلغ من المزوّد"))
+
+    if expired:
+        raise ValidationError(_("انتهت مهلة 24 ساعة لتأكيد الاستلام؛ تم فتح نزاع."))
+
+    notify_user(
+        user=locked.client, kind=Notification.Kind.MISSION_STATUS,
+        title=str(_("أكّد المزوّد استلام المبلغ — اكتملت المهمة")),
+        body=locked.request.title, url=f"/requests/missions/{locked.pk}/",
+    )
+    return payment
+
+
+def process_payment_timeouts(*, now=None):
+    now = now or timezone.now()
+    candidates = Payment.objects.filter(
+        Q(status=Payment.Status.PENDING_CLIENT, client_deadline__lt=now, mission__status__in=[Mission.Status.AWAITING_CONFIRMATION, Mission.Status.AWAITING_PAYMENT])
+        | Q(status=Payment.Status.PENDING_PROVIDER, provider_deadline__lt=now, mission__status=Mission.Status.AWAITING_PAYMENT)
+    ).values_list("pk", flat=True)
+
+    processed = 0
+    for pk in list(candidates):
+        with transaction.atomic():
+            payment = Payment.objects.select_for_update().select_related("mission").filter(pk=pk).first()
+            if not payment or payment.status == Payment.Status.CONFIRMED or payment.status == Payment.Status.DISPUTED:
+                continue
+            locked = _lock_mission(payment.mission_id)
+            current = Payment.objects.select_for_update().get(pk=pk)
+            if current.status == Payment.Status.PENDING_CLIENT and current.client_deadline and current.client_deadline < now and locked.status in (Mission.Status.AWAITING_CONFIRMATION, Mission.Status.AWAITING_PAYMENT):
+                _open_dispute_locked(locked, current, user=None, reason=_("انتهت مهلة الزبون دون تأكيد إتمام العمل أو الدفع"))
+                processed += 1
+            elif current.status == Payment.Status.PENDING_PROVIDER and current.provider_deadline and current.provider_deadline < now and locked.status == Mission.Status.AWAITING_PAYMENT:
+                _open_dispute_locked(locked, current, user=None, reason=_("انتهت مهلة المزوّد (24 ساعة) دون تأكيد استلام المبلغ"))
+                processed += 1
+    return processed
+
+
+@transaction.atomic
 def dispute_mission(*, user, mission, reason=""):
-    if user.id not in (mission.client_id, mission.provider.user_id):
+    locked = _lock_mission(mission.pk)
+    if user.id not in (locked.client_id, locked.provider.user_id):
         raise PermissionDenied("not participant")
-    if mission.status in (Mission.Status.CANCELLED, Mission.Status.RATED, Mission.Status.DISPUTED):
+    if locked.status in (Mission.Status.CANCELLED, Mission.Status.RATED, Mission.Status.DISPUTED):
         raise ValidationError(_("لا يمكن فتح نزاع لهذه الحالة."))
-    from_status = mission.status
-    mission.status = Mission.Status.DISPUTED
-    mission.save(update_fields=["status", "updated_at"])
-    MissionStatusHistory.objects.create(mission=mission, from_status=from_status, to_status=mission.status, changed_by=user, note=(reason or "").strip())
+    payment = Payment.objects.select_for_update().filter(mission=locked).first()
+    _open_dispute_locked(locked, payment, user=user, reason=reason)
+    mission.refresh_from_db()
     return mission
+
+
+def get_payment_context(user, mission, *, now=None):
+    now = now or timezone.now()
+    try:
+        payment = mission.payment
+    except Payment.DoesNotExist:
+        payment = None
+
+    is_client = bool(getattr(user, "is_authenticated", False) and user.id == mission.client_id)
+    is_provider = bool(getattr(user, "is_authenticated", False) and user.id == mission.provider.user_id)
+
+    can_confirm_work = is_client and mission.status == Mission.Status.AWAITING_CONFIRMATION
+    can_pay = (
+        is_client
+        and mission.status == Mission.Status.AWAITING_PAYMENT
+        and payment is not None
+        and payment.status == Payment.Status.PENDING_CLIENT
+    )
+    can_receive = (
+        is_provider
+        and mission.status == Mission.Status.AWAITING_PAYMENT
+        and payment is not None
+        and payment.status == Payment.Status.PENDING_PROVIDER
+    )
+
+    active_deadline = None
+    if mission.status == Mission.Status.AWAITING_CONFIRMATION and payment:
+        active_deadline = payment.client_deadline
+    elif mission.status == Mission.Status.AWAITING_PAYMENT and payment:
+        if payment.status == Payment.Status.PENDING_CLIENT:
+            active_deadline = payment.client_deadline
+        elif payment.status == Payment.Status.PENDING_PROVIDER:
+            active_deadline = payment.provider_deadline
+
+    remaining_seconds = 0
+    if active_deadline:
+        remaining_seconds = max(0, int((active_deadline - now).total_seconds()))
+
+    show_payment_details = payment is not None and mission.status in (
+        Mission.Status.AWAITING_PAYMENT,
+        Mission.Status.COMPLETED,
+        Mission.Status.RATED,
+        Mission.Status.DISPUTED,
+    )
+
+    return {
+        "payment": payment,
+        "is_client": is_client,
+        "is_provider": is_provider,
+        "is_participant": is_client or is_provider,
+        "can_confirm_work": can_confirm_work,
+        "can_pay": can_pay,
+        "can_receive": can_receive,
+        "active_deadline": active_deadline,
+        "remaining_seconds": remaining_seconds,
+        "payment_number": (payment.payment_number if payment and payment.payment_number else get_provider_payment_number(mission)),
+        "show_payment_details": show_payment_details,
+        "methods": Payment.Method.choices,
+        "banking_methods": list(BANKING_METHODS),
+    }
+
+
+def user_can_view_payment_proof(user, path):
+    from profiles.services import normalize_media_path
+    if not getattr(user, "is_authenticated", False):
+        return False
+    normalized = normalize_media_path(path)
+    if not normalized.startswith("payments/proofs/"):
+        return False
+    if user.is_staff or user.is_superuser:
+        return True
+    payment = Payment.objects.filter(proof_image=normalized).select_related("mission").first()
+    if not payment:
+        return False
+    return user.id in (payment.mission.client_id, payment.mission.provider.user_id)

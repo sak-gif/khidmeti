@@ -1,0 +1,170 @@
+{% load i18n %}
+<div class="card-khidmeti mb-3" id="payment-card">
+  <h2 class="h6 mb-2">{% trans "الدفع المباشر" %}</h2>
+  <div class="sand-panel p-3 mb-3 small">
+    {% trans "الدفع يتم مباشرة بينك وبين المزوّد عبر تطبيق بنكي أو نقداً. خدمتي لا تستلم المال ولا تتعامل مع البنوك." %}
+  </div>
+
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div><strong>{% trans "المبلغ المستحق" %}:</strong> <span class="h5 mb-0">{{ mission.agreed_price }} {% trans "أوقية" %}</span></div>
+    {% if payment_ctx.payment %}
+    <span class="badge text-bg-secondary">{{ payment_ctx.payment.get_status_display }}</span>
+    {% endif %}
+  </div>
+
+  {% if mission.status == 'awaiting_confirmation' %}
+    {% if payment_ctx.active_deadline %}
+    <div class="alert alert-info py-2 mb-3">
+      {% trans "مهلة الزبون لتأكيد إتمام العمل (72 ساعة):" %}
+      <span class="js-countdown fw-bold" dir="ltr" data-remaining="{{ payment_ctx.remaining_seconds }}" data-expired-text="{% trans 'انتهت المهلة' %}">{{ payment_ctx.remaining_seconds }}</span>
+    </div>
+    {% endif %}
+    {% if payment_ctx.can_confirm_work %}
+    <form method="post" action="{% url 'requests_offers:mission_action' mission.pk 'confirm' %}">
+      {% csrf_token %}
+      <button class="btn btn-primary" type="submit">{% trans "تأكيد إتمام العمل" %}</button>
+    </form>
+    {% elif payment_ctx.is_client %}
+    <p class="text-muted small mb-0">{% trans "لديك 72 ساعة لتأكيد إتمام العمل قبل انتهاء المهلة." %}</p>
+    {% else %}
+    <p class="text-muted small mb-0">{% trans "بانتظار تأكيد الزبون إتمام العمل خلال 72 ساعة." %}</p>
+    {% endif %}
+  {% endif %}
+
+  {% if payment_ctx.show_payment_details and payment_ctx.payment %}
+    <div class="row g-2 mb-3">
+      <div class="col-sm-6">
+        <div class="border rounded p-2 h-100">
+          <div class="small text-muted">{% trans "رقم استلام المزوّد" %}</div>
+          <div class="fw-bold fs-5" dir="ltr">{{ payment_ctx.payment_number }}</div>
+        </div>
+      </div>
+      <div class="col-sm-6">
+        <div class="border rounded p-2 h-100">
+          <div class="small text-muted">{% trans "المبلغ الدقيق المطلوب تحويله" %}</div>
+          <div class="fw-bold fs-5">{{ mission.agreed_price }} {% trans "أوقية" %}</div>
+        </div>
+      </div>
+    </div>
+
+    {% if payment_ctx.active_deadline and mission.status == 'awaiting_payment' %}
+    <div class="alert alert-warning py-2 mb-3">
+      {% if payment_ctx.payment.status == 'pending_client' %}
+        {% trans "مهلة الدفع (24 ساعة):" %}
+      {% else %}
+        {% trans "مهلة تأكيد استلام المزوّد (24 ساعة):" %}
+      {% endif %}
+      <span class="js-countdown fw-bold" dir="ltr" data-remaining="{{ payment_ctx.remaining_seconds }}" data-expired-text="{% trans 'انتهت المهلة' %}">{{ payment_ctx.remaining_seconds }}</span>
+    </div>
+    {% endif %}
+
+    {% if payment_ctx.payment.status == 'pending_client' %}
+      {% if payment_ctx.can_pay %}
+      <form method="post" enctype="multipart/form-data" action="{% url 'requests_offers:mission_action' mission.pk 'mark_paid' %}">
+        {% csrf_token %}
+        <div class="mb-2">
+          <label class="form-label" for="{{ payment_form.method.id_for_label }}">{{ payment_form.method.label }}</label>
+          {{ payment_form.method }}
+        </div>
+        <div id="payment-bank-fields">
+          <div class="mb-2">
+            <label class="form-label" for="{{ payment_form.transaction_reference.id_for_label }}">{{ payment_form.transaction_reference.label }}</label>
+            {{ payment_form.transaction_reference }}
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="{{ payment_form.proof_image.id_for_label }}">{{ payment_form.proof_image.label }}</label>
+            {{ payment_form.proof_image }}
+          </div>
+        </div>
+        <p class="small text-muted">{% trans "عند الدفع نقداً يكفي الضغط على «لقد دفعت» دون رقم عملية أو صورة." %}</p>
+        <button class="btn btn-primary" type="submit">{% trans "لقد دفعت" %}</button>
+      </form>
+      {% else %}
+      <p class="text-muted small mb-0">{% trans "بانتظار الزبون لإتمام الدفع خلال 24 ساعة." %}</p>
+      {% endif %}
+
+    {% elif payment_ctx.payment.status == 'pending_provider' %}
+      <div class="mb-3 small">
+        <div><strong>{% trans "طريقة الدفع" %}:</strong> {{ payment_ctx.payment.get_method_display }}</div>
+        {% if payment_ctx.payment.transaction_reference %}
+        <div><strong>{% trans "رقم العملية" %}:</strong> <span dir="ltr">{{ payment_ctx.payment.transaction_reference }}</span></div>
+        {% endif %}
+        {% if payment_ctx.payment.proof_image %}
+        <div class="mt-2">
+          <a href="{{ payment_ctx.payment.proof_image.url }}" target="_blank" rel="noopener">{% trans "فتح صورة إثبات الدفع" %}</a>
+          <div><img src="{{ payment_ctx.payment.proof_image.url }}" alt="{% trans 'إثبات الدفع' %}" class="img-fluid rounded border mt-1" style="max-height:220px;" loading="lazy"></div>
+        </div>
+        {% endif %}
+        {% if payment_ctx.payment.client_confirmed_at %}
+        <div class="text-muted mt-1">{% trans "وقت تأكيد الزبون" %}: {{ payment_ctx.payment.client_confirmed_at|date:"Y-m-d H:i" }}</div>
+        {% endif %}
+      </div>
+
+      {% if payment_ctx.can_receive %}
+      <div class="alert alert-danger">
+        <strong>{% trans "تنبيه مهم" %}:</strong>
+        {% trans "تحقّق من حسابك البنكي أو تطبيق الدفع فعلياً قبل الضغط على «استلمت المبلغ». لا تعتمد على لقطة الشاشة وحدها فقد تكون غير صحيحة." %}
+      </div>
+      <form method="post" action="{% url 'requests_offers:mission_action' mission.pk 'receive_payment' %}">
+        {% csrf_token %}
+        <button class="btn btn-primary btn-lg w-100" type="submit">{% trans "استلمت المبلغ" %}</button>
+      </form>
+      {% else %}
+      <p class="text-muted small mb-0">{% trans "سجّلت أنك دفعت. بانتظار تأكيد المزوّد استلام المبلغ في حسابه خلال 24 ساعة." %}</p>
+      {% endif %}
+
+    {% elif payment_ctx.payment.status == 'confirmed' %}
+      <div class="alert alert-success mb-2">
+        {% trans "تم تأكيد الدفع واستلام المبلغ من الطرفين. اكتملت المهمة." %}
+      </div>
+      <div class="small text-muted">
+        {% if payment_ctx.payment.method %}<div>{% trans "طريقة الدفع" %}: {{ payment_ctx.payment.get_method_display }}</div>{% endif %}
+        {% if payment_ctx.payment.provider_confirmed_at %}<div>{% trans "تاريخ تأكيد الاستلام" %}: {{ payment_ctx.payment.provider_confirmed_at|date:"Y-m-d H:i" }}</div>{% endif %}
+      </div>
+
+    {% elif payment_ctx.payment.status == 'disputed' %}
+      <div class="alert alert-danger mb-0">
+        {% trans "هذا الدفع في حالة نزاع. لن يتم تأكيده تلقائياً، وسيقوم المسؤول بمراجعته." %}
+      </div>
+    {% endif %}
+  {% endif %}
+</div>
+
+<script>
+(function () {
+  const cd = document.querySelector(".js-countdown");
+  if (cd) {
+    let remaining = parseInt(cd.dataset.remaining || "0", 10);
+    const expiredText = cd.dataset.expiredText || "Expired";
+    const render = () => {
+      const h = String(Math.floor(remaining / 3600)).padStart(2, "0");
+      const m = String(Math.floor((remaining % 3600) / 60)).padStart(2, "0");
+      const s = String(remaining % 60).padStart(2, "0");
+      cd.textContent = h + ":" + m + ":" + s;
+    };
+    render();
+    if (remaining > 0) {
+      const timer = setInterval(() => {
+        remaining -= 1;
+        if (remaining <= 0) {
+          clearInterval(timer);
+          cd.textContent = expiredText;
+          setTimeout(() => window.location.reload(), 1500);
+          return;
+        }
+        render();
+      }, 1000);
+    }
+  }
+
+  const methodSelect = document.getElementById("id_payment_method");
+  const bankFields = document.getElementById("payment-bank-fields");
+  if (methodSelect && bankFields) {
+    const toggleFields = () => {
+      bankFields.style.display = methodSelect.value === "cash" ? "none" : "";
+    };
+    methodSelect.addEventListener("change", toggleFields);
+    toggleFields();
+  }
+})();
+</script>

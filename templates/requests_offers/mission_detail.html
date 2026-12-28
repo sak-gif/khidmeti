@@ -14,26 +14,27 @@
       <a class="btn btn-success btn-sm mt-2" target="_blank" rel="noopener" href="https://wa.me/{{ mission.provider.user.phone|cut:'+' }}">{% trans "واتساب" %}</a>
     </div>
 
+    {% include "requests_offers/_payment_card.html" %}
+
     <div class="card-khidmeti mb-3">
-      <h2 class="h6">{% trans "إجراءات" %}</h2>
+      <h2 class="h6">{% trans "إجراءات المهمة" %}</h2>
       <div class="d-flex flex-wrap gap-2">
-        {% if request.user.id == mission.provider.user_id and mission.status == 'assigned' %}
+        {% if payment_ctx.is_provider and mission.status == 'assigned' %}
           <form method="post" action="{% url 'requests_offers:mission_action' mission.pk 'start' %}">{% csrf_token %}<button class="btn btn-primary btn-sm">{% trans "بدء التنفيذ" %}</button></form>
-        {% endif %}
-        {% if request.user.id == mission.provider.user_id and mission.status == 'in_progress' or request.user.id == mission.provider.user_id and mission.status == 'assigned' %}
+          <form method="post" action="{% url 'requests_offers:mission_action' mission.pk 'done' %}">{% csrf_token %}<button class="btn btn-outline-primary btn-sm">{% trans "تم التنفيذ" %}</button></form>
+        {% elif payment_ctx.is_provider and mission.status == 'in_progress' %}
           <form method="post" action="{% url 'requests_offers:mission_action' mission.pk 'done' %}">{% csrf_token %}<button class="btn btn-primary btn-sm">{% trans "تم التنفيذ" %}</button></form>
         {% endif %}
-        {% if request.user.id == mission.client_id and mission.status == 'awaiting_confirmation' %}
-          <form method="post" action="{% url 'requests_offers:mission_action' mission.pk 'confirm' %}">{% csrf_token %}<button class="btn btn-success btn-sm">{% trans "تأكيد الإتمام" %}</button></form>
-        {% endif %}
-        {% if mission.status == 'assigned' %}
+
+        {% if mission.status == 'assigned' and payment_ctx.is_participant %}
           <form method="post" action="{% url 'requests_offers:mission_action' mission.pk 'cancel' %}" class="d-flex gap-2">
             {% csrf_token %}
             <input class="form-control form-control-sm" name="reason" placeholder="{% trans 'سبب الإلغاء' %}">
             <button class="btn btn-outline-danger btn-sm">{% trans "إلغاء" %}</button>
           </form>
         {% endif %}
-        {% if mission.status != 'cancelled' and mission.status != 'rated' and mission.status != 'disputed' and mission.status != 'assigned' %}
+
+        {% if mission.status != 'cancelled' and mission.status != 'rated' and mission.status != 'disputed' and mission.status != 'assigned' and payment_ctx.is_participant %}
           <form method="post" action="{% url 'requests_offers:mission_action' mission.pk 'dispute' %}" class="d-flex gap-2">
             {% csrf_token %}
             <input class="form-control form-control-sm" name="reason" placeholder="{% trans 'سبب النزاع' %}">
@@ -44,12 +45,19 @@
     </div>
 
     <div class="card-khidmeti">
-      <h2 class="h6">{% trans "سجل الحالات" %}</h2>
+      <h2 class="h6">{% trans "الجدول الزمني للحالات" %}</h2>
       <ul class="list-unstyled mb-0">
         {% for h in history %}
         <li class="py-2 border-bottom">
-          <div><strong>{{ h.to_status }}</strong> <span class="text-muted small">{{ h.created_at }}</span></div>
-          {% if h.note %}<div class="small text-muted">{{ h.note }}</div>{% endif %}
+          <div>
+            <strong>{{ h.get_to_status_display }}</strong>
+            {% if h.from_status and h.from_status != h.to_status %}<span class="small text-muted">({% trans "من" %} {{ h.get_from_status_display }})</span>{% endif %}
+          </div>
+          <div class="small text-muted">
+            {{ h.created_at|date:"Y-m-d H:i" }}
+            {% if h.changed_by %} — {{ h.changed_by.name }}{% else %} — {% trans "النظام" %}{% endif %}
+          </div>
+          {% if h.note %}<div class="small mt-1">{{ h.note }}</div>{% endif %}
         </li>
         {% empty %}
         <li class="text-muted">{% trans "لا يوجد سجل بعد." %}</li>

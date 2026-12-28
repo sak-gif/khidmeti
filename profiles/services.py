@@ -170,7 +170,7 @@ def update_profile(*, user, data, photo=None):
     profile = get_or_create_profile(user)
     fields = [
         "bio", "experience_years", "city", "moughataa", "neighborhood",
-        "service_area", "hourly_rate", "daily_rate", "starting_price", "availability",
+        "service_area", "payment_number", "hourly_rate", "daily_rate", "starting_price", "availability",
     ]
     for field in fields:
         if field in data:

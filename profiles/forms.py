@@ -10,7 +10,7 @@ class ProviderProfileForm(forms.ModelForm):
         model = ProviderProfile
         fields = [
             "photo", "bio", "professions", "experience_years", "city", "moughataa",
-            "neighborhood", "service_area", "hourly_rate", "daily_rate", "starting_price", "availability",
+            "neighborhood", "service_area", "payment_number", "hourly_rate", "daily_rate", "starting_price", "availability",
         ]
         widgets = {
             "photo": forms.ClearableFileInput(attrs={"class": "form-control"}),
@@ -21,6 +21,7 @@ class ProviderProfileForm(forms.ModelForm):
             "moughataa": forms.Select(attrs={"class": "form-select"}),
             "neighborhood": forms.Select(attrs={"class": "form-select"}),
             "service_area": forms.TextInput(attrs={"class": "form-control"}),
+            "payment_number": forms.TextInput(attrs={"class": "form-control", "dir": "ltr"}),
             "hourly_rate": forms.NumberInput(attrs={"class": "form-control", "min": "0"}),
             "daily_rate": forms.NumberInput(attrs={"class": "form-control", "min": "0"}),
             "starting_price": forms.NumberInput(attrs={"class": "form-control", "min": "0"}),
@@ -33,7 +34,7 @@ class ProviderProfileForm(forms.ModelForm):
         self.fields["city"].queryset = City.objects.filter(is_active=True).order_by("name")
         self.fields["moughataa"].queryset = Moughataa.objects.select_related("city").order_by("city__name", "name")
         self.fields["neighborhood"].queryset = Neighborhood.objects.select_related("moughataa").order_by("name")
-        for name in ["photo","moughataa","neighborhood","service_area","hourly_rate","daily_rate","starting_price"]:
+        for name in ["photo","moughataa","neighborhood","service_area","payment_number","hourly_rate","daily_rate","starting_price"]:
             self.fields[name].required = False
 
 

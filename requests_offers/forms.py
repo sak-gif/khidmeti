@@ -3,7 +3,7 @@ from django.utils.translation import gettext_lazy as _
 
 from catalog.models import City, Moughataa, Neighborhood, Profession
 from profiles.models import ProviderProfile
-from .models import Offer, Request
+from .models import Offer, Payment, Request
 
 
 class RequestForm(forms.ModelForm):
@@ -64,3 +64,23 @@ class OfferForm(forms.ModelForm):
             "duration_days": _("المدة بالأيام"),
             "message": _("رسالة للزبون"),
         }
+
+
+class PaymentForm(forms.Form):
+    method = forms.ChoiceField(
+        choices=Payment.Method.choices,
+        label=_("طريقة الدفع"),
+        initial=Payment.Method.BANKILY,
+        widget=forms.Select(attrs={"class": "form-select", "id": "id_payment_method"}),
+    )
+    transaction_reference = forms.CharField(
+        required=False,
+        max_length=120,
+        label=_("رقم العملية"),
+        widget=forms.TextInput(attrs={"class": "form-control", "dir": "ltr", "placeholder": "TXN-123456"}),
+    )
+    proof_image = forms.ImageField(
+        required=False,
+        label=_("صورة إثبات الدفع (لقطة الشاشة)"),
+        widget=forms.ClearableFileInput(attrs={"class": "form-control", "accept": "image/*"}),
+    )

@@ -254,6 +254,7 @@ class Payment(models.Model):
     method = models.CharField(
         _("طريقة الدفع"), max_length=20, choices=Method.choices, blank=True
     )
+    payment_number = models.CharField(_("رقم الدفع للمزوّد"), max_length=32, blank=True)
     status = models.CharField(
         _("الحالة"), max_length=30, choices=Status.choices, default=Status.PENDING_CLIENT
     )

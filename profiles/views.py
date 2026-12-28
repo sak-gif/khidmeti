@@ -129,20 +129,35 @@ def toggle_favorite_view(request, provider_id):
     return redirect(next_url)
 
 
+def _serve_private_storage_file(relative_path):
+    if not default_storage.exists(relative_path):
+        raise Http404()
+    return FileResponse(default_storage.open(relative_path, "rb"))
+
+
 @login_required
 def protected_verification_file_view(request, path):
     normalized = normalize_media_path(path)
     if not user_can_view_private_file(request.user, normalized):
         raise Http404()
-    if not default_storage.exists(normalized):
+    return _serve_private_storage_file(normalized)
+
+
+@login_required
+def protected_payment_proof_view(request, path):
+    from requests_offers.services import user_can_view_payment_proof
+    normalized = normalize_media_path(path)
+    if not user_can_view_payment_proof(request.user, normalized):
         raise Http404()
-    return FileResponse(default_storage.open(normalized, "rb"))
+    return _serve_private_storage_file(normalized)
 
 
 def media_view(request, path):
     normalized = normalize_media_path(path)
     if is_verification_path(normalized):
         return protected_verification_file_view(request, normalized)
+    if normalized == "payments/proofs" or normalized.startswith("payments/proofs/"):
+        return protected_payment_proof_view(request, normalized)
     if not settings.DEBUG:
         raise Http404()
     return static_serve(request, normalized, document_root=settings.MEDIA_ROOT)
