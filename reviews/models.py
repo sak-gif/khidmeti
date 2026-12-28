@@ -29,7 +29,9 @@ class Review(models.Model):
     )
     comment = models.TextField(_("التعليق"), blank=True)
     reply = models.TextField(_("الرد"), blank=True)
+    replied_at = models.DateTimeField(_("تاريخ الرد"), null=True, blank=True)
     created_at = models.DateTimeField(_("تاريخ الإنشاء"), auto_now_add=True)
+    updated_at = models.DateTimeField(_("تاريخ التحديث"), auto_now=True)
 
     class Meta:
         ordering = ["-created_at"]
@@ -38,7 +40,11 @@ class Review(models.Model):
         constraints = [
             models.UniqueConstraint(
                 fields=["mission", "author"], name="unique_review_per_author"
-            )
+            ),
+            models.CheckConstraint(
+                condition=models.Q(rating__gte=1) & models.Q(rating__lte=5),
+                name="review_rating_1_to_5",
+            ),
         ]
 
     def __str__(self):

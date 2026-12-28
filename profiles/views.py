@@ -54,7 +54,18 @@ def provider_detail_view(request, pk):
         provider = get_public_profile(pk)
     except ProviderProfile.DoesNotExist:
         raise Http404()
-    return render(request, "profiles/provider_detail.html", {"provider": provider})
+    from reviews.services import get_provider_rating_summary, get_provider_reviews
+    reviews = list(get_provider_reviews(provider)[:50])
+    for r in reviews:
+        r.can_reply = bool(request.user.is_authenticated and r.target_user_id == request.user.id)
+        r.can_report = bool(request.user.is_authenticated and r.author_id != request.user.id)
+    summary = get_provider_rating_summary(provider)
+    return render(request, "profiles/provider_detail.html", {
+        "provider": provider,
+        "reviews": reviews,
+        "rating_avg": summary["avg_rating"],
+        "reviews_count": summary["reviews_count"],
+    })
 
 
 @login_required
@@ -152,12 +163,23 @@ def protected_payment_proof_view(request, path):
     return _serve_private_storage_file(normalized)
 
 
+@login_required
+def protected_message_image_view(request, path):
+    from messaging.services import user_can_view_message_image
+    normalized = normalize_media_path(path)
+    if not user_can_view_message_image(request.user, normalized):
+        raise Http404()
+    return _serve_private_storage_file(normalized)
+
+
 def media_view(request, path):
     normalized = normalize_media_path(path)
     if is_verification_path(normalized):
         return protected_verification_file_view(request, normalized)
     if normalized == "payments/proofs" or normalized.startswith("payments/proofs/"):
         return protected_payment_proof_view(request, normalized)
+    if normalized == "messages/images" or normalized.startswith("messages/images/"):
+        return protected_message_image_view(request, normalized)
     if not settings.DEBUG:
         raise Http404()
     return static_serve(request, normalized, document_root=settings.MEDIA_ROOT)

@@ -12,9 +12,16 @@
       <p class="mb-1"><strong>{% trans "المبلغ المتفق عليه" %}:</strong> {{ mission.agreed_price }} {% trans "أوقية" %}</p>
       <p class="mb-0"><strong>{% trans "الحالة" %}:</strong> {{ mission.get_status_display }}</p>
       <a class="btn btn-success btn-sm mt-2" target="_blank" rel="noopener" href="https://wa.me/{{ mission.provider.user.phone|cut:'+' }}">{% trans "واتساب" %}</a>
+      {% if payment_ctx.is_participant %}
+      <a class="btn btn-primary btn-sm mt-2" href="{% url 'messaging:from_mission' mission.pk %}">{% trans "مراسلة عبر الموقع" %}</a>
+      {% endif %}
     </div>
 
     {% include "requests_offers/_payment_card.html" %}
+
+    {% if payment_ctx.is_participant %}
+      {% include "reviews/_mission_reviews.html" %}
+    {% endif %}
 
     <div class="card-khidmeti mb-3">
       <h2 class="h6">{% trans "إجراءات المهمة" %}</h2>

@@ -1,0 +1,44 @@
+{% load i18n %}
+<div class="card-khidmeti mb-2" data-review-id="{{ review.pk }}">
+  <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div>
+      <strong>{{ review.author.name }}</strong>
+      <span class="text-muted small">— {{ review.created_at|date:"Y-m-d" }}</span>
+    </div>
+    <span class="badge text-bg-warning text-dark">{{ review.rating }} / 5 ★</span>
+  </div>
+  {% if review.comment %}<p class="mt-2 mb-2">{{ review.comment }}</p>{% endif %}
+
+  {% if review.reply %}
+  <div class="bg-light rounded p-2 mt-2">
+    <div class="small fw-bold">{% trans "رد:" %}</div>
+    <p class="mb-1 small">{{ review.reply }}</p>
+    {% if review.replied_at %}<div class="small text-muted">{{ review.replied_at|date:"Y-m-d H:i" }}</div>{% endif %}
+  </div>
+  {% endif %}
+
+  {% if review.can_reply %}
+  <details class="mt-2">
+    <summary class="small text-primary" role="button">{% trans "كتابة رد" %}</summary>
+    <form method="post" action="{% url 'reviews:reply' review.pk %}" class="mt-2">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.path }}">
+      <textarea name="reply" class="form-control form-control-sm mb-2" rows="2" required placeholder="{% trans 'ردك على التقييم' %}"></textarea>
+      <button class="btn btn-sm btn-outline-primary" type="submit">{% trans "نشر الرد" %}</button>
+    </form>
+  </details>
+  {% endif %}
+
+  {% if review.can_report %}
+  <details class="mt-2">
+    <summary class="small text-muted" role="button">{% trans "الإبلاغ عن تقييم مسيء" %}</summary>
+    <form method="post" action="{% url 'reviews:report' review.pk %}" class="mt-2">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.path }}">
+      <input class="form-control form-control-sm mb-2" type="text" name="reason" maxlength="200" required placeholder="{% trans 'سبب البلاغ' %}">
+      <textarea name="description" class="form-control form-control-sm mb-2" rows="2" placeholder="{% trans 'تفاصيل إضافية (اختياري)' %}"></textarea>
+      <button class="btn btn-sm btn-outline-danger" type="submit">{% trans "إرسال البلاغ" %}</button>
+    </form>
+  </details>
+  {% endif %}
+</div>

@@ -29,6 +29,9 @@ class Notification(models.Model):
         ordering = ["-created_at"]
         verbose_name = _("إشعار")
         verbose_name_plural = _("الإشعارات")
+        indexes = [
+            models.Index(fields=["user", "is_read"], name="notif_user_read_idx"),
+        ]
 
     def __str__(self):
         return f"{self.user}: {self.title}"

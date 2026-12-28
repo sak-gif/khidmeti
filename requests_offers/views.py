@@ -145,6 +145,10 @@ def mission_detail_view(request, pk):
     contact_visible = mission.status != Mission.Status.CANCELLED
     payment_ctx = get_payment_context(request.user, mission)
     payment_form = PaymentForm(initial={"method": Payment.Method.BANKILY})
+    from reviews.forms import ReviewForm
+    from reviews.services import get_mission_review_panel
+    review_panel = get_mission_review_panel(request.user, mission)
+    review_form = ReviewForm(initial={"rating": 5})
     return render(request, "requests_offers/mission_detail.html", {
         "mission": mission,
         "history": history,
@@ -152,6 +156,8 @@ def mission_detail_view(request, pk):
         "my_profile": my_profile,
         "payment_ctx": payment_ctx,
         "payment_form": payment_form,
+        "review_panel": review_panel,
+        "review_form": review_form,
     })
 
 

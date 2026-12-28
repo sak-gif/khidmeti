@@ -17,6 +17,9 @@
     </form>
     <div class="d-flex gap-2 mt-3 flex-wrap">
       <a class="btn btn-outline-primary" href="{% url 'profiles:my_profile' %}">{% trans "ملف المزوّد" %}</a>
+      <a class="btn btn-outline-primary" href="{% url 'messaging:list' %}">{% trans "الرسائل" %}{% if unread_messages_count %} ({{ unread_messages_count }}){% endif %}</a>
+      <a class="btn btn-outline-primary" href="{% url 'notifications:list' %}">{% trans "الإشعارات" %}{% if unread_notifications_count %} ({{ unread_notifications_count }}){% endif %}</a>
+      <a class="btn btn-outline-primary" href="{% url 'requests_offers:list' %}">{% trans "طلباتي" %}</a>
       <form method="post" action="{% url 'accounts:logout' %}">
         {% csrf_token %}
         <button class="btn btn-outline-danger" type="submit">{% trans "تسجيل الخروج" %}</button>

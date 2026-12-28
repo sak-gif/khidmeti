@@ -1,0 +1,29 @@
+{% load i18n %}
+<div class="card-khidmeti mb-3">
+  <h2 class="h6">{% trans "التقييمات" %}</h2>
+  {% if review_panel.reviews %}
+    {% for review in review_panel.reviews %}
+      {% include "reviews/_review_card.html" %}
+    {% endfor %}
+  {% else %}
+    <p class="text-muted small">{% trans "لم يتم نشر تقييمات لهذه المهمة بعد." %}</p>
+  {% endif %}
+
+  {% if review_panel.can_review %}
+  <div class="border-top pt-3 mt-3">
+    <h3 class="h6">{% trans "قيّم الطرف الآخر (من 1 إلى 5)" %}</h3>
+    <form method="post" action="{% url 'reviews:submit' mission.pk %}">
+      {% csrf_token %}
+      <div class="mb-2">
+        {{ review_form.rating }}
+      </div>
+      <div class="mb-2">
+        {{ review_form.comment }}
+      </div>
+      <button class="btn btn-primary btn-sm" type="submit">{% trans "إرسال التقييم" %}</button>
+    </form>
+  </div>
+  {% elif review_panel.review_error %}
+  <p class="text-muted small mb-0 mt-2">{{ review_panel.review_error }}</p>
+  {% endif %}
+</div>

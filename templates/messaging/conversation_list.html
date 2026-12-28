@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "الرسائل" %} | Khidmeti{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container-khidmeti" style="max-width:800px;">
+    <h1 class="section-title">{% trans "الرسائل" %}</h1>
+    <p class="text-muted small">{% trans "تواصل مع الطرف الآخر نصياً أو بالصور. تتوفر المحادثة بعد قبول العرض." %}</p>
+    <div class="d-grid gap-2">
+      {% for conv in conversations %}
+      <a class="card-khidmeti text-decoration-none text-dark d-block" href="{% url 'messaging:detail' conv.pk %}">
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <div>
+            <strong>
+              {% if conv.client_id == request.user.id %}{{ conv.provider.user.name }}{% else %}{{ conv.client.name }}{% endif %}
+            </strong>
+            <div class="small text-muted">{% trans "الطلب" %}: {{ conv.request.title }}</div>
+          </div>
+          {% if conv.unread_count %}
+          <span class="badge text-bg-danger rounded-pill">{{ conv.unread_count }}</span>
+          {% endif %}
+        </div>
+        {% if conv.last_message %}
+        <div class="small mt-2 text-muted text-truncate">
+          {% if conv.last_message.sender_id == request.user.id %}{% trans "أنت:" %}{% endif %}
+          {% if conv.last_message.body %}{{ conv.last_message.body }}{% else %}{% trans "صورة" %}{% endif %}
+        </div>
+        {% endif %}
+      </a>
+      {% empty %}
+      <div class="card-khidmeti text-center text-muted">
+        <p class="mb-0">{% trans "لا توجد محادثات بعد. تبدأ المحادثة بعد قبول أحد العروض." %}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

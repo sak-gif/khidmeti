@@ -55,12 +55,16 @@ class Message(models.Model):
     body = models.TextField(_("النص"), blank=True)
     image = models.ImageField(_("صورة"), upload_to="messages/images/", blank=True)
     is_read = models.BooleanField(_("مقروءة"), default=False)
+    read_at = models.DateTimeField(_("تاريخ القراءة"), null=True, blank=True)
     created_at = models.DateTimeField(_("تاريخ الإرسال"), auto_now_add=True)
 
     class Meta:
         ordering = ["created_at"]
         verbose_name = _("رسالة")
         verbose_name_plural = _("الرسائل")
+        indexes = [
+            models.Index(fields=["conversation", "is_read"], name="msg_conv_read_idx"),
+        ]
 
     def __str__(self):
         return f"Message #{self.pk}"

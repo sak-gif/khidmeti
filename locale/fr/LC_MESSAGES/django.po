@@ -88,17 +88,14 @@ msgstr "Un compte avec ce numéro existe déjà."
 msgid "تم قفل الحساب مؤقتاً بسبب محاولات كثيرة. حاول لاحقاً."
 msgstr "Compte temporairement verrouillé après trop de tentatives. Réessayez plus tard."
 
-#, fuzzy
 msgid "رقم الهاتف أو كلمة المرور غير صحيحة."
-msgstr "Vérifiez le numéro de téléphone avant de continuer."
+msgstr "Numéro de téléphone ou mot de passe incorrect."
 
-#, fuzzy
 msgid "وضع غير صالح."
-msgstr "Indisponible"
+msgstr "Mode invalide."
 
-#, fuzzy
 msgid "تم إنشاء الحساب بنجاح."
-msgstr "Votre demande a bien été enregistrée."
+msgstr "Compte créé avec succès."
 
 msgid "مرحباً بك."
 msgstr "Bienvenue."
@@ -110,49 +107,46 @@ msgid "تم تسجيل الخروج."
 msgstr "Déconnexion réussie."
 
 msgid "المعرّف"
-msgstr ""
+msgstr "Identifiant"
 
-#, fuzzy
 msgid "الأيقونة"
-msgstr "Icônes"
+msgstr "Icône"
 
 msgid "الترتيب"
 msgstr "Tri"
 
 msgid "تصنيف"
-msgstr ""
+msgstr "Catégorie"
 
 msgid "التصنيفات"
-msgstr ""
+msgstr "Catégories"
 
 msgid "التصنيف"
 msgstr "Catégorie"
 
 msgid "مهنة"
-msgstr ""
+msgstr "Métier"
 
-#, fuzzy
 msgid "المهن"
-msgstr "Choisissez un métier"
+msgstr "Métiers"
 
-#, fuzzy
 msgid "خط العرض"
-msgstr "Arabe"
+msgstr "Latitude"
 
 msgid "خط الطول"
 msgstr "Longitude"
 
 msgid "مدينة"
-msgstr ""
+msgstr "Ville"
 
 msgid "المدن"
-msgstr ""
+msgstr "Villes"
 
 msgid "المدينة"
 msgstr "Ville"
 
 msgid "مقاطعة"
-msgstr ""
+msgstr "Moughataa"
 
 msgid "المقاطعات"
 msgstr "Moughataas"
@@ -161,7 +155,7 @@ msgid "المقاطعة"
 msgstr "Moughataa"
 
 msgid "حي"
-msgstr ""
+msgstr "Quartier"
 
 msgid "الأحياء"
 msgstr "Quartiers"
@@ -224,22 +218,19 @@ msgid "نواكشوط، تفرغ زينة"
 msgstr "Nouakchott, Tfrg Zina"
 
 msgid "الطلب"
-msgstr ""
+msgstr "Demande"
 
-#, fuzzy
 msgid "الزبون"
 msgstr "Client"
 
-#, fuzzy
 msgid "مزوّد الخدمة"
 msgstr "Prestataire"
 
-#, fuzzy
 msgid "تاريخ الإنشاء"
-msgstr "Date d'inscription"
+msgstr "Date de création"
 
 msgid "آخر تحديث"
-msgstr ""
+msgstr "Dernière mise à jour"
 
 msgid "محادثة"
 msgstr "Conversation"
@@ -248,23 +239,22 @@ msgid "المحادثات"
 msgstr "Conversations"
 
 msgid "المحادثة"
-msgstr ""
+msgstr "Conversation"
 
 msgid "المرسل"
-msgstr ""
+msgstr "Expéditeur"
 
 msgid "النص"
-msgstr ""
+msgstr "Texte"
 
 msgid "صورة"
-msgstr ""
+msgstr "Image"
 
 msgid "مقروءة"
-msgstr ""
+msgstr "Lu"
 
-#, fuzzy
 msgid "تاريخ الإرسال"
-msgstr "Date d'inscription"
+msgstr "Date d'envoi"
 
 msgid "رسالة"
 msgstr "Message"
@@ -273,50 +263,46 @@ msgid "الرسائل"
 msgstr "Messages"
 
 msgid "عرض جديد"
-msgstr ""
+msgstr "Nouvelle offre"
 
 msgid "تم قبول العرض"
-msgstr ""
+msgstr "Offre acceptée"
 
 msgid "رسالة جديدة"
-msgstr ""
+msgstr "Nouveau message"
 
-#, fuzzy
 msgid "حالة المهمة"
-msgstr "Choisissez un métier"
+msgstr "Statut de la mission"
 
 msgid "تقييم جديد"
-msgstr ""
+msgstr "Nouvelle évaluation"
 
 msgid "نظام"
-msgstr ""
+msgstr "Système"
 
-#, fuzzy
 msgid "المستخدم"
-msgstr "Utilisateurs"
+msgstr "Utilisateur"
 
 msgid "النوع"
-msgstr ""
+msgstr "Type"
 
 msgid "العنوان"
-msgstr ""
+msgstr "Titre"
 
-#, fuzzy
 msgid "المحتوى"
-msgstr "Aller au contenu"
+msgstr "Contenu"
 
 msgid "الرابط"
-msgstr ""
+msgstr "Lien"
 
 msgid "مقروء"
-msgstr ""
+msgstr "Lu"
 
 msgid "إشعار"
 msgstr "Notification"
 
-#, fuzzy
 msgid "الإشعارات"
-msgstr "Badges"
+msgstr "Notifications"
 
 msgid "متاح"
 msgstr "Disponible"
@@ -327,28 +313,26 @@ msgstr "Occupé"
 msgid "غير متاح"
 msgstr "Indisponible"
 
-#, fuzzy
 msgid "غير موثّق"
-msgstr "Vérifié"
+msgstr "Non vérifié"
 
 msgid "قيد المراجعة"
-msgstr ""
+msgstr "En cours de vérification"
 
 msgid "موثّق"
 msgstr "Vérifié"
 
 msgid "مرفوض"
-msgstr ""
+msgstr "Refusé"
 
 msgid "الصورة"
-msgstr ""
+msgstr "Photo"
 
 msgid "نبذة"
 msgstr "Bio"
 
-#, fuzzy
 msgid "سنوات الخبرة"
-msgstr "Informations personnelles"
+msgstr "Années d'expérience"
 
 msgid "الحي"
 msgstr "Quartier"
@@ -365,13 +349,11 @@ msgstr "Tarif journalier (MRU)"
 msgid "سعر ابتدائي (أوقية)"
 msgstr "Prix de départ (MRU)"
 
-#, fuzzy
 msgid "التوفر"
-msgstr "Dates"
+msgstr "Disponibilité"
 
-#, fuzzy
 msgid "حالة التوثيق"
-msgstr "Date d'inscription"
+msgstr "Statut de vérification"
 
 msgid "وثيقة الهوية"
 msgstr "Pièce d'identité"
@@ -382,28 +364,23 @@ msgstr "Diplôme ou certificat"
 msgid "ملاحظة التوثيق"
 msgstr "Note de vérification"
 
-#, fuzzy
 msgid "تاريخ التوثيق"
-msgstr "Date d'inscription"
+msgstr "Date de vérification"
 
-#, fuzzy
 msgid "تاريخ التحديث"
-msgstr "Date d'inscription"
+msgstr "Date de mise à jour"
 
-#, fuzzy
 msgid "ملف مزوّد الخدمة"
-msgstr "Prestataire"
+msgstr "Profil de prestataire"
 
-#, fuzzy
 msgid "ملفات مزوّدي الخدمات"
-msgstr "Carte de prestataire"
+msgstr "Profils de prestataires"
 
 msgid "الوصف"
-msgstr ""
+msgstr "Description"
 
-#, fuzzy
 msgid "تاريخ الإضافة"
-msgstr "Date d'inscription"
+msgstr "Date d'ajout"
 
 msgid "صورة معرض"
 msgstr "Photo de galerie"
@@ -417,170 +394,146 @@ msgstr "Favori"
 msgid "المفضلات"
 msgstr "Favoris"
 
-#, fuzzy
 msgid "عنوان الطلب"
-msgstr "Mes demandes"
+msgstr "Titre de la demande"
 
-#, fuzzy
 msgid "المهنة"
-msgstr "Choisissez un métier"
+msgstr "Métier"
 
-#, fuzzy
 msgid "وصف الحاجة"
-msgstr "État vide"
+msgstr "Description du besoin"
 
 msgid "موقع تقريبي"
-msgstr ""
+msgstr "Lieu approximatif"
 
 msgid "يمكن عن بُعد"
-msgstr ""
+msgstr "Peut se faire à distance"
 
-#, fuzzy
 msgid "التاريخ المفضل"
-msgstr "Date d'inscription"
+msgstr "Date souhaitée"
 
-#, fuzzy
 msgid "ميزانية تقديرية (أوقية)"
-msgstr "Prix de départ (MRU)"
+msgstr "Budget estimatif (MRU)"
 
-#, fuzzy
 msgid "مزوّد محدد (اختياري)"
-msgstr "Prestataire"
+msgstr "Prestataire précis (facultatif)"
 
-#, fuzzy
 msgid "السعر المقترح (أوقية)"
-msgstr "Tarif horaire (MRU)"
+msgstr "Prix proposé (MRU)"
 
 msgid "المدة بالأيام"
-msgstr ""
+msgstr "Durée en jours"
 
-#, fuzzy
 msgid "رسالة للزبون"
-msgstr "Client"
+msgstr "Message pour le client"
 
 msgid "مفتوح"
-msgstr ""
+msgstr "Ouverte"
 
-#, fuzzy
 msgid "تم الإسناد"
-msgstr "Numéro de téléphone"
+msgstr "Attribuée"
 
 msgid "منتهي"
-msgstr ""
+msgstr "Expirée"
 
 msgid "ملغي"
-msgstr ""
+msgstr "Annulée"
 
 msgid "الموقع"
-msgstr ""
+msgstr "Lieu"
 
 msgid "عن بُعد"
-msgstr ""
+msgstr "À distance"
 
-#, fuzzy
 msgid "التاريخ المطلوب"
-msgstr "Date d'inscription"
+msgstr "Date souhaitée"
 
 msgid "الميزانية التقديرية (أوقية)"
-msgstr ""
+msgstr "Budget estimatif (MRU)"
 
-#, fuzzy
 msgid "الحالة"
-msgstr "État vide"
+msgstr "Statut"
 
-#, fuzzy
 msgid "مزوّد محدد"
-msgstr "Prestataire"
+msgstr "Prestataire précis"
 
-#, fuzzy
 msgid "تاريخ الانتهاء"
-msgstr "Date d'inscription"
+msgstr "Date d'expiration"
 
-#, fuzzy
 msgid "طلب خدمة"
-msgstr "Prestataire"
+msgstr "Demande de service"
 
-#, fuzzy
 msgid "طلبات الخدمات"
-msgstr "Informations personnelles"
+msgstr "Demandes de services"
 
-#, fuzzy
 msgid "صورة طلب"
-msgstr "Publier votre demande"
+msgstr "Photo de demande"
 
-#, fuzzy
 msgid "صور الطلبات"
-msgstr "Mes demandes"
+msgstr "Photos des demandes"
 
 msgid "قيد الانتظار"
-msgstr ""
+msgstr "En attente"
 
 msgid "مقبول"
-msgstr ""
+msgstr "Acceptée"
 
 msgid "مغلق"
-msgstr ""
+msgstr "Clôturée"
 
 msgid "السعر (أوقية)"
-msgstr ""
+msgstr "Prix (MRU)"
 
-#, fuzzy
 msgid "الرسالة"
-msgstr "Messages"
+msgstr "Message"
 
 msgid "عرض"
 msgstr "Offre"
 
-#, fuzzy
 msgid "العروض"
-msgstr "Arabe"
+msgstr "Offres"
 
 msgid "مُسندة"
-msgstr ""
+msgstr "Attribuée"
 
 msgid "قيد التنفيذ"
-msgstr ""
+msgstr "En cours"
 
 msgid "بانتظار التأكيد"
-msgstr ""
+msgstr "En attente de confirmation"
 
 msgid "بانتظار الدفع"
-msgstr ""
+msgstr "En attente de paiement"
 
 msgid "مكتملة"
-msgstr ""
+msgstr "Terminée"
 
 msgid "مقيّمة"
-msgstr ""
+msgstr "Évaluée"
 
 msgid "ملغاة"
-msgstr ""
+msgstr "Annulée"
 
 msgid "متنازع عليها"
-msgstr ""
+msgstr "En litige"
 
-#, fuzzy
 msgid "العرض"
-msgstr "Arabe"
+msgstr "Offre"
 
 msgid "المبلغ المتفق عليه (أوقية)"
-msgstr ""
+msgstr "Montant convenu (MRU)"
 
-#, fuzzy
 msgid "تاريخ البدء"
-msgstr "Date d'inscription"
+msgstr "Date de début"
 
-#, fuzzy
 msgid "تاريخ الإتمام"
-msgstr "Date d'inscription"
+msgstr "Date de fin"
 
-#, fuzzy
 msgid "تاريخ الإلغاء"
-msgstr "Date d'inscription"
+msgstr "Date d'annulation"
 
-#, fuzzy
 msgid "سبب الإلغاء"
-msgstr "Annuler"
+msgstr "Motif d'annulation"
 
 msgid "مهمة"
 msgstr "Mission"
@@ -588,66 +541,62 @@ msgstr "Mission"
 msgid "المهام"
 msgstr "Missions"
 
-#, fuzzy
 msgid "المهمة"
-msgstr "Choisissez un métier"
+msgstr "Mission"
 
 msgid "من حالة"
-msgstr ""
+msgstr "Ancien statut"
 
 msgid "إلى حالة"
-msgstr ""
+msgstr "Nouveau statut"
 
 msgid "تم التغيير بواسطة"
-msgstr ""
+msgstr "Modifié par"
 
 msgid "ملاحظة"
-msgstr ""
+msgstr "Note"
 
-#, fuzzy
 msgid "التاريخ"
-msgstr "Dates"
+msgstr "Date"
 
-#, fuzzy
 msgid "سجل حالة المهمة"
-msgstr "État vide"
+msgstr "Historique des statuts de mission"
 
-#, fuzzy
 msgid "سجلات حالة المهام"
-msgstr "État vide"
+msgstr "Historiques des statuts de mission"
 
 msgid "بنكيلي"
-msgstr ""
+msgstr "Bankily"
 
 msgid "مصرفي"
-msgstr ""
+msgstr "Masrvi"
 
 msgid "سداد"
-msgstr ""
+msgstr "Sedad"
 
 msgid "كليك"
-msgstr ""
+msgstr "Click"
 
 msgid "تطبيق بنكي آخر"
-msgstr ""
+msgstr "Autre application bancaire"
 
 msgid "نقداً"
-msgstr ""
+msgstr "Espèces"
 
 msgid "بانتظار تأكيد الزبون"
-msgstr ""
+msgstr "En attente de confirmation du client"
 
 msgid "بانتظار تأكيد المزوّد"
-msgstr ""
+msgstr "En attente de confirmation du prestataire"
 
 msgid "مؤكد"
-msgstr ""
+msgstr "Confirmé"
 
 msgid "متنازع عليه"
-msgstr ""
+msgstr "En litige"
 
 msgid "المبلغ (أوقية)"
-msgstr ""
+msgstr "Montant (MRU)"
 
 msgid "طريقة الدفع"
 msgstr "Méthode de paiement"
@@ -659,18 +608,16 @@ msgid "إثبات الدفع"
 msgstr "Preuve de paiement"
 
 msgid "تأكيد الزبون"
-msgstr ""
+msgstr "Confirmation du client"
 
-#, fuzzy
 msgid "تأكيد المزوّد"
-msgstr "Meilleurs prestataires"
+msgstr "Confirmation du prestataire"
 
 msgid "مهلة الزبون"
-msgstr ""
+msgstr "Délai du client"
 
-#, fuzzy
 msgid "مهلة المزوّد"
-msgstr "Meilleurs prestataires"
+msgstr "Délai du prestataire"
 
 msgid "دفع"
 msgstr "Paiement"
@@ -679,121 +626,109 @@ msgid "المدفوعات"
 msgstr "Paiements"
 
 msgid "يرجى تعبئة الحقول المطلوبة."
-msgstr ""
+msgstr "Veuillez remplir les champs obligatoires."
 
 msgid "طلب جديد في مجالك"
-msgstr ""
+msgstr "Nouvelle demande dans votre métier"
 
 msgid "يجب أن يكون لديك ملف مزوّد خدمة."
-msgstr ""
+msgstr "Vous devez avoir un profil de prestataire."
 
 msgid "لا يمكن إرسال العروض قبل توثيق الحساب."
-msgstr ""
+msgstr "Impossible d'envoyer des offres avant la vérification du compte."
 
 msgid "لا يمكنك الرد على طلبك."
-msgstr ""
+msgstr "Vous ne pouvez pas répondre à votre propre demande."
 
-#, fuzzy
 msgid "هذا الطلب غير مفتوح."
-msgstr "Les mots de passe ne correspondent pas."
+msgstr "Cette demande n'est pas ouverte."
 
 msgid "هذا الطلب موجه لمزوّد آخر."
-msgstr ""
+msgstr "Cette demande est adressée à un autre prestataire."
 
-#, fuzzy
 msgid "لقد أرسلت عرضاً لهذا الطلب بالفعل."
-msgstr "Un compte avec ce numéro existe déjà."
+msgstr "Vous avez déjà envoyé une offre pour cette demande."
 
 msgid "عرض جديد على طلبك"
-msgstr ""
+msgstr "Nouvelle offre sur votre demande"
 
 msgid "لا يمكن تعديل هذا العرض."
-msgstr ""
+msgstr "Impossible de modifier cette offre."
 
 msgid "الطلب لم يعد مفتوحاً."
-msgstr ""
+msgstr "La demande n'est plus ouverte."
 
-#, fuzzy
 msgid "الطلب غير متاح."
-msgstr "Indisponible"
+msgstr "Demande indisponible."
 
-#, fuzzy
 msgid "العرض غير متاح."
-msgstr "Indisponible"
+msgstr "Offre indisponible."
 
 msgid "تم قبول عرضك"
-msgstr ""
+msgstr "Votre offre a été acceptée"
 
 msgid "لا يمكن إلغاء هذا الطلب."
-msgstr ""
+msgstr "Impossible d'annuler cette demande."
 
 msgid "لا يمكن الإلغاء بعد بدء التنفيذ. استخدم نزاعاً."
-msgstr ""
+msgstr "Annulation impossible après le début des travaux. Ouvrez un litige."
 
 msgid "لا يمكن بدء هذه المهمة."
-msgstr ""
+msgstr "Impossible de démarrer cette mission."
 
 msgid "لا يمكن تأكيد الإتمام الآن."
-msgstr ""
+msgstr "Impossible de confirmer la fin des travaux maintenant."
 
 msgid "تم إنهاء المهمة بانتظار تأكيدك"
 msgstr ""
 
 msgid "لا يمكن التأكيد الآن."
-msgstr ""
+msgstr "Impossible de confirmer maintenant."
 
 msgid "تم تأكيد الإتمام، بانتظار الدفع"
 msgstr ""
 
 msgid "لا يمكن فتح نزاع لهذه الحالة."
-msgstr ""
+msgstr "Impossible d'ouvrir un litige pour ce statut."
 
-#, fuzzy
 msgid "تم نشر طلبك."
-msgstr "Publier votre demande"
+msgstr "Votre demande a été publiée."
 
-#, fuzzy
 msgid "تم إرسال العرض."
-msgstr "Déconnexion réussie."
+msgstr "Offre envoyée."
 
 msgid "تحقق من بيانات العرض."
-msgstr ""
+msgstr "Vérifiez les informations de l'offre."
 
-#, fuzzy
 msgid "تم تعديل العرض."
-msgstr "Déconnexion réussie."
+msgstr "Offre modifiée."
 
-#, fuzzy
 msgid "تم قبول العرض وإنشاء المهمة."
-msgstr "Cartes et tuiles de métiers"
+msgstr "Offre acceptée et mission créée."
 
-#, fuzzy
 msgid "إجراء غير صالح."
-msgstr "Indisponible"
+msgstr "Action invalide."
 
-#, fuzzy
 msgid "تم تحديث حالة المهمة."
-msgstr "État vide"
+msgstr "Statut de la mission mis à jour."
 
-#, fuzzy
 msgid "تم إلغاء الطلب."
-msgstr "Votre demande a bien été enregistrée."
+msgstr "Demande annulée."
 
 msgid "الكاتب"
-msgstr ""
+msgstr "Auteur"
 
-#, fuzzy
 msgid "المستهدف"
-msgstr "Utilisateurs"
+msgstr "Destinataire"
 
 msgid "التقييم"
-msgstr ""
+msgstr "Note"
 
 msgid "التعليق"
-msgstr ""
+msgstr "Commentaire"
 
 msgid "الرد"
-msgstr ""
+msgstr "Réponse"
 
 msgid "تقييم"
 msgstr "Avis"
@@ -802,20 +737,19 @@ msgid "التقييمات"
 msgstr "Avis"
 
 msgid "تمت المعالجة"
-msgstr ""
+msgstr "Traité"
 
 msgid "المبلّغ"
-msgstr ""
+msgstr "Signalant"
 
 msgid "المبلّغ عنه"
-msgstr ""
+msgstr "Utilisateur signalé"
 
 msgid "السبب"
-msgstr ""
+msgstr "Motif"
 
-#, fuzzy
 msgid "ملاحظة الإدارة"
-msgstr "État vide"
+msgstr "Note de l'administration"
 
 msgid "بلاغ"
 msgstr "Signalement"
@@ -823,9 +757,8 @@ msgstr "Signalement"
 msgid "البلاغات"
 msgstr "Signalements"
 
-#, fuzzy
 msgid "تسجيل الدخول"
-msgstr "Date d'inscription"
+msgstr "Connexion"
 
 msgid "دخول"
 msgstr "Se connecter"
@@ -839,17 +772,14 @@ msgstr "Créer un compte"
 msgid "حسابي"
 msgstr "Mon compte"
 
-#, fuzzy
 msgid "الوضع الحالي"
-msgstr "Mode"
+msgstr "Mode actuel"
 
-#, fuzzy
 msgid "تغيير الوضع"
-msgstr "Mode"
+msgstr "Changer de mode"
 
-#, fuzzy
 msgid "تسجيل الخروج"
-msgstr "Date d'inscription"
+msgstr "Déconnexion"
 
 msgid "إنشاء الحساب"
 msgstr "Créer le compte"
@@ -908,33 +838,26 @@ msgstr "À partir de"
 msgid "أوقية"
 msgstr "MRU"
 
-#, fuzzy
 msgid "البحث عن مزوّد"
-msgstr "Rechercher un métier ou un service"
+msgstr "Rechercher un prestataire"
 
-#, fuzzy
 msgid "البحث عن مزوّد خدمة"
-msgstr "Rechercher un métier ou un service"
+msgstr "Rechercher un prestataire"
 
-#, fuzzy
 msgid "كلمة البحث"
-msgstr "Mot de passe"
+msgstr "Mot-clé de recherche"
 
-#, fuzzy
 msgid "مهنة، اسم، أو كلمة مفتاحية"
-msgstr "Vérifiez le numéro de téléphone avant de continuer."
+msgstr "Métier, nom ou mot-clé"
 
-#, fuzzy
 msgid "كل المهن"
-msgstr "Voir tous les métiers"
+msgstr "Tous les métiers"
 
-#, fuzzy
 msgid "كل المقاطعات"
-msgstr "Guide de style"
+msgstr "Toutes les moughataas"
 
-#, fuzzy
 msgid "كل الأحياء"
-msgstr "Guide de style"
+msgstr "Tous les quartiers"
 
 msgid "أقل تقييم"
 msgstr "Note minimale"
@@ -960,21 +883,20 @@ msgstr "Plus de missions"
 msgid "الأقدم خبرة"
 msgstr "Plus d'expérience"
 
-#, fuzzy
 msgid "موثّق فقط"
-msgstr "Vérifié"
+msgstr "Vérifiés uniquement"
 
-#, fuzzy
 msgid "مسح"
-msgstr "Disponible"
+msgstr "Effacer"
 
 #, python-format
 msgid "لا توجد نتائج في مدينتك. عرض نتائج من %(city)s (%(distance)s كم)."
 msgstr "Aucun résultat dans votre ville. Résultats depuis %(city)s (%(distance)s km)."
 
-#, python-format
 msgid "%(count)s نتيجة"
-msgstr ""
+msgid_plural "%(count)s نتائج"
+msgstr[0] "%(count)s résultat"
+msgstr[1] "%(count)s résultats"
 
 msgid "كم"
 msgstr "km"
@@ -988,30 +910,26 @@ msgstr "Enregistré"
 msgid "لا توجد نتائج. جرّب تغيير المدينة أو المهنة أو الفلاتر."
 msgstr "Aucun résultat. Essayez de changer la ville, le métier ou les filtres."
 
-#, fuzzy
 msgid "متابعة المهمة"
-msgstr "Choisissez un métier"
+msgstr "Suivi de la mission"
 
-#, fuzzy
 msgid "المزوّد"
-msgstr "Meilleurs prestataires"
+msgstr "Prestataire"
 
-#, fuzzy
 msgid "المبلغ المتفق عليه"
-msgstr "Meilleurs prestataires"
+msgstr "Montant convenu"
 
 msgid "واتساب"
-msgstr ""
+msgstr "WhatsApp"
 
 msgid "إجراءات"
 msgstr ""
 
 msgid "بدء التنفيذ"
-msgstr ""
+msgstr "Démarrer les travaux"
 
-#, fuzzy
 msgid "تم التنفيذ"
-msgstr "Le numéro de téléphone est obligatoire"
+msgstr "Travaux terminés"
 
 #, fuzzy
 msgid "تأكيد الإتمام"
@@ -1020,108 +938,90 @@ msgstr "Date d'inscription"
 msgid "إلغاء"
 msgstr "Annuler"
 
-#, fuzzy
 msgid "سبب النزاع"
-msgstr "Annuler"
+msgstr "Motif du litige"
 
 msgid "فتح نزاع"
-msgstr ""
+msgstr "Ouvrir un litige"
 
 #, fuzzy
 msgid "سجل الحالات"
 msgstr "État vide"
 
-#, fuzzy
 msgid "لا يوجد سجل بعد."
-msgstr "Aucun prestataire pour le moment"
+msgstr "Aucun historique pour le moment."
 
-#, fuzzy
 msgid "طلب جديد"
-msgstr "Prestataire"
+msgstr "Nouvelle demande"
 
-#, fuzzy
 msgid "انشر طلب خدمة"
-msgstr "Publier votre demande"
+msgstr "Publier une demande de service"
 
 msgid "الخطوة 1: التفاصيل — الخطوة 2: الموقع — الخطوة 3: الميزانية والصور"
-msgstr ""
+msgstr "Étape 1 : Détails — Étape 2 : Lieu — Étape 3 : Budget et photos"
 
 msgid "1. التفاصيل"
-msgstr ""
+msgstr "1. Détails"
 
-#, fuzzy
 msgid "2. الموقع"
-msgstr "Voir tous les métiers"
+msgstr "2. Lieu"
 
-#, fuzzy
 msgid "3. الميزانية والموعد"
-msgstr "Date d'inscription"
+msgstr "3. Budget et date"
 
-#, fuzzy
 msgid "صور (اختياري)"
-msgstr "Mes demandes"
+msgstr "Photos (facultatif)"
 
-#, fuzzy
 msgid "نشر الطلب"
-msgstr "Publier votre demande"
+msgstr "Publier la demande"
 
 msgid "الميزانية"
-msgstr ""
+msgstr "Budget"
 
 msgid "يمكن تنفيذه عن بُعد"
-msgstr ""
+msgstr "Peut être réalisé à distance"
 
-#, fuzzy
 msgid "إلغاء الطلب"
-msgstr "Créer le compte"
+msgstr "Annuler la demande"
 
 msgid "تم قبول عرض"
-msgstr ""
+msgstr "Offre acceptée"
 
 msgid "تواصل عبر واتساب"
-msgstr ""
+msgstr "Contacter via WhatsApp"
 
-#, fuzzy
 msgid "تفاصيل المهمة"
-msgstr "Choisissez un métier"
+msgstr "Détails de la mission"
 
-#, fuzzy
 msgid "يوم"
-msgstr "Avis"
+msgstr "jour"
 
-#, fuzzy
 msgid "قبول العرض"
-msgstr "Arabe"
+msgstr "Accepter l'offre"
 
-#, fuzzy
 msgid "لا توجد عروض بعد."
-msgstr "Aucun prestataire pour le moment"
+msgstr "Aucune offre pour le moment."
 
 msgid "تعديل عرضك"
-msgstr ""
+msgstr "Modifier votre offre"
 
 msgid "أرسل عرضاً"
-msgstr ""
+msgstr "Envoyer une offre"
 
-#, fuzzy
 msgid "حفظ التعديل"
-msgstr "Date d'inscription"
+msgstr "Enregistrer les modifications"
 
-#, fuzzy
 msgid "إرسال العرض"
-msgstr "Arabe"
+msgstr "Envoyer l'offre"
 
-#, fuzzy
 msgid "الطلبات"
-msgstr "Mes demandes"
+msgstr "Demandes"
 
-#, fuzzy
 msgid "كل المدن"
-msgstr "Voir tous les métiers"
+msgstr "Toutes les villes"
 
-#, fuzzy
 msgid "لا توجد طلبات بعد."
-msgstr "Aucun résultat"
+msgstr "Aucune demande pour le moment."
 
 msgid "الألوان والخطوط والمكوّنات المشتركة لواجهة خدمتي"
 msgstr "Couleurs, polices et composants communs de l'interface Khidmeti"
@@ -1422,3 +1322,210 @@ msgstr "de"
 
 msgid "فتح نزاع على المهمة"
 msgstr "Litige ouvert pour la mission"
+
+msgid "اكتب رسالتك هنا..."
+msgstr "Écrivez votre message ici..."
+
+msgid "صورة (اختياري)"
+msgstr "Photo (facultatif)"
+
+msgid "اكتب نص الرسالة أو أرفق صورة."
+msgstr "Écrivez le texte du message ou joignez une image."
+
+msgid "حجم الصورة كبير جداً (الحد الأقصى 5 ميجابايت)."
+msgstr "Image trop volumineuse (maximum 5 Mo)."
+
+msgid "تاريخ القراءة"
+msgstr "Date de lecture"
+
+msgid "المحادثة متاحة بعد قبول أحد العروض."
+msgstr "La conversation est disponible après l'acceptation d'une offre."
+
+msgid "المحادثة متاحة بعد قبول العرض."
+msgstr "La conversation est disponible après l'acceptation de l'offre."
+
+msgid "الرسالة طويلة جداً (الحد الأقصى 5000 حرف)."
+msgstr "Message trop long (5000 caractères maximum)."
+
+msgid "أرسل صورة"
+msgstr "Image envoyée"
+
+msgid "رسالة جديدة من %(name)s"
+msgstr "Nouveau message de %(name)s"
+
+msgid "تم إرسال الرسالة."
+msgstr "Message envoyé."
+
+msgid "تم تعليم جميع الإشعارات كمقروءة."
+msgstr "Toutes les notifications ont été marquées comme lues."
+
+msgid "التعليق (اختياري)"
+msgstr "Commentaire (facultatif)"
+
+msgid "ردك على التقييم"
+msgstr "Votre réponse à l'évaluation"
+
+msgid "سبب البلاغ"
+msgstr "Motif du signalement"
+
+msgid "مثال: كلام مسيء أو غير صحيح"
+msgstr "Exemple : propos injurieux ou faux"
+
+msgid "تفاصيل إضافية (اختياري)"
+msgstr "Détails supplémentaires (facultatif)"
+
+msgid "تاريخ الرد"
+msgstr "Date de réponse"
+
+msgid "سجّل الدخول للتقييم."
+msgstr "Connectez-vous pour évaluer."
+
+msgid "فقط طرفا المهمة يمكنهما التقييم."
+msgstr "Seules les deux parties de la mission peuvent évaluer."
+
+msgid "التقييم متاح فقط بعد اكتمال المهمة وتأكيد الدفع من الطرفين."
+msgstr "L'évaluation est disponible uniquement après l'achèvement de la mission et la confirmation du paiement par les deux parties."
+
+msgid "لقد قيّمت هذه المهمة مسبقاً."
+msgstr "Vous avez déjà évalué cette mission."
+
+msgid "التقييم يجب أن يكون رقماً بين 1 و5."
+msgstr "La note doit être un nombre entre 1 et 5."
+
+msgid "التقييم يجب أن يكون رقماً صحيحاً بين 1 و5."
+msgstr "La note doit être un entier entre 1 et 5."
+
+msgid "التقييم يجب أن يكون بين 1 و5 نجوم."
+msgstr "La note doit être comprise entre 1 et 5 étoiles."
+
+msgid "التعليق طويل جداً (الحد الأقصى 2000 حرف)."
+msgstr "Commentaire trop long (2000 caractères maximum)."
+
+msgid "إضافة تقييم للمهمة"
+msgstr "Ajout d'une évaluation à la mission"
+
+msgid "تلقّيت تقييماً جديداً: %(rating)s/5"
+msgstr "Vous avez reçu une nouvelle évaluation : %(rating)s/5"
+
+msgid "نص الرد مطلوب."
+msgstr "Le texte de la réponse est obligatoire."
+
+msgid "الرد طويل جداً (الحد الأقصى 2000 حرف)."
+msgstr "Réponse trop longue (2000 caractères maximum)."
+
+msgid "ردّ على تقييمك"
+msgstr "Réponse à votre évaluation"
+
+msgid "لا يمكنك الإبلاغ عن تقييمك بنفسك."
+msgstr "Vous ne pouvez pas signaler votre propre évaluation."
+
+msgid "سبب البلاغ مطلوب."
+msgstr "Le motif du signalement est obligatoire."
+
+msgid "سبب البلاغ طويل جداً."
+msgstr "Le motif du signalement est trop long."
+
+msgid "وصف البلاغ طويل جداً."
+msgstr "La description du signalement est trop longue."
+
+msgid "لقد أبلغت عن هذا التقييم بالفعل وهو قيد المراجعة."
+msgstr "Vous avez déjà signalé cette évaluation et elle est en cours d'examen."
+
+msgid "بلاغ جديد عن تقييم"
+msgstr "Nouveau signalement d'évaluation"
+
+msgid "يرجى اختيار تقييم من 1 إلى 5 نجوم."
+msgstr "Veuillez choisir une note de 1 à 5 étoiles."
+
+msgid "شكراً لك! تم نشر تقييمك."
+msgstr "Merci ! Votre évaluation a été publiée."
+
+msgid "تم نشر ردك على التقييم."
+msgstr "Votre réponse à l'évaluation a été publiée."
+
+msgid "شكراً لك، تم استلام بلاغك وسيقوم المسؤول بمراجعته."
+msgstr "Merci, votre signalement a été reçu et sera examiné par un administrateur."
+
+msgid "يرجى كتابة سبب البلاغ."
+msgstr "Veuillez indiquer le motif du signalement."
+
+msgid "كل الرسائل"
+msgstr "Tous les messages"
+
+msgid "صفحة المهمة"
+msgstr "Page de la mission"
+
+msgid "تمت القراءة"
+msgstr "Lu"
+
+msgid "أُرسلت"
+msgstr "Envoyé"
+
+msgid "صورة في الرسالة"
+msgstr "Image du message"
+
+msgid "ابدأ المحادثة بإرسال أول رسالة."
+msgstr "Commencez la conversation en envoyant le premier message."
+
+msgid "إرسال"
+msgstr "Envoyer"
+
+msgid "تواصل مع الطرف الآخر نصياً أو بالصور. تتوفر المحادثة بعد قبول العرض."
+msgstr "Échangez avec l'autre partie par texte ou par images. La conversation est disponible après l'acceptation de l'offre."
+
+msgid "أنت:"
+msgstr "Vous :"
+
+msgid "لا توجد محادثات بعد. تبدأ المحادثة بعد قبول أحد العروض."
+msgstr "Aucune conversation pour le moment. Elle commence après l'acceptation d'une offre."
+
+msgid "تعليم الكل كمقروء"
+msgstr "Tout marquer comme lu"
+
+msgid "جديد"
+msgstr "Nouveau"
+
+msgid "فتح"
+msgstr "Ouvrir"
+
+msgid "لا توجد إشعارات حالياً."
+msgstr "Aucune notification pour le moment."
+
+msgid "لا يوجد تقييم بعد"
+msgstr "Aucune évaluation pour le moment"
+
+msgid "آراء الزبائن"
+msgstr "Avis des clients"
+
+msgid "لا توجد تقييمات منشورة بعد."
+msgstr "Aucune évaluation publiée pour le moment."
+
+msgid "مراسلة عبر الموقع"
+msgstr "Messagerie du site"
+
+msgid "النظام"
+msgstr "Système"
+
+msgid "لم يتم نشر تقييمات لهذه المهمة بعد."
+msgstr "Aucune évaluation publiée pour cette mission."
+
+msgid "قيّم الطرف الآخر (من 1 إلى 5)"
+msgstr "Évaluez l'autre partie (de 1 à 5)"
+
+msgid "إرسال التقييم"
+msgstr "Envoyer l'évaluation"
+
+msgid "رد:"
+msgstr "Réponse :"
+
+msgid "كتابة رد"
+msgstr "Écrire une réponse"
+
+msgid "نشر الرد"
+msgstr "Publier la réponse"
+
+msgid "الإبلاغ عن تقييم مسيء"
+msgstr "Signaler une évaluation abusive"
+
+msgid "إرسال البلاغ"
+msgstr "Envoyer le signalement"

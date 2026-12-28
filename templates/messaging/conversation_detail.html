@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "محادثة" %} — {{ other_user.name }} | Khidmeti{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container-khidmeti" style="max-width:800px;">
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+      <a class="btn btn-sm btn-outline-secondary" href="{% url 'messaging:list' %}">{% trans "كل الرسائل" %}</a>
+      {% if mission %}
+      <a class="btn btn-sm btn-outline-primary" href="{% url 'requests_offers:mission_detail' mission.pk %}">{% trans "صفحة المهمة" %}</a>
+      {% endif %}
+    </div>
+
+    <div class="card-khidmeti mb-3">
+      <h1 class="h5 mb-1">{{ other_user.name }}</h1>
+      <p class="small text-muted mb-0">{% trans "الطلب" %}: <a href="{% url 'requests_offers:detail' conversation.request_id %}">{{ conversation.request.title }}</a></p>
+    </div>
+
+    <div class="card-khidmeti mb-3">
+      <div class="d-grid gap-3">
+        {% for msg in chat_messages %}
+        <div class="p-3 rounded {% if msg.sender_id == request.user.id %}text-white ms-auto{% else %}bg-light me-auto{% endif %}" style="max-width:85%; {% if msg.sender_id == request.user.id %}background-color:#0d6efd;{% endif %}">
+          <div class="small mb-1 {% if msg.sender_id == request.user.id %}text-white-50{% else %}text-muted{% endif %}">
+            {{ msg.sender.name }} — {{ msg.created_at|date:"Y-m-d H:i" }}
+            {% if msg.sender_id == request.user.id %}
+              — {% if msg.is_read %}{% trans "تمت القراءة" %}{% else %}{% trans "أُرسلت" %}{% endif %}
+            {% endif %}
+          </div>
+          {% if msg.image %}
+          <div class="mb-2">
+            <a href="{{ msg.image.url }}" target="_blank" rel="noopener">
+              <img src="{{ msg.image.url }}" alt="{% trans 'صورة في الرسالة' %}" loading="lazy" style="max-width:240px;width:100%;height:auto;border-radius:8px;">
+            </a>
+          </div>
+          {% endif %}
+          {% if msg.body %}<div style="white-space:pre-wrap;">{{ msg.body }}</div>{% endif %}
+        </div>
+        {% empty %}
+        <p class="text-muted mb-0 text-center">{% trans "ابدأ المحادثة بإرسال أول رسالة." %}</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card-khidmeti">
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+        <div class="mb-2">
+          <label class="form-label" for="{{ form.body.id_for_label }}">{{ form.body.label }}</label>
+          {{ form.body }}
+          {{ form.body.errors }}
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="{{ form.image.id_for_label }}">{{ form.image.label }}</label>
+          {{ form.image }}
+          {{ form.image.errors }}
+        </div>
+        <button class="btn btn-primary" type="submit">{% trans "إرسال" %}</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

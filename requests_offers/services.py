@@ -348,6 +348,7 @@ def client_mark_paid(*, user, mission, method, transaction_reference="", proof_i
         title=str(_("أكّد الزبون أنه دفع — تحقّق من حسابك خلال 24 ساعة")),
         body=locked.request.title, url=f"/requests/missions/{locked.pk}/",
     )
+    mission.refresh_from_db()
     return payment
 
 
@@ -379,6 +380,7 @@ def provider_confirm_payment(*, user, mission):
         title=str(_("أكّد المزوّد استلام المبلغ — اكتملت المهمة")),
         body=locked.request.title, url=f"/requests/missions/{locked.pk}/",
     )
+    mission.refresh_from_db()
     return payment
 
 
