@@ -1,0 +1,3 @@
+# Install into /etc/cron.d/khidmeti-backup (permissions 0644, owned by root).
+# Runs daily at 02:15 server time and appends output to a log.
+15 2 * * * khidmeti /srv/khidmeti/scripts/backup_daily.sh >> /var/log/khidmeti-backup.log 2>&1

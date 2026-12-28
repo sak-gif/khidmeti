@@ -24,6 +24,18 @@ def home(request):
     )
 
 
+def privacy_policy(request):
+    return render(request, "accounts/privacy_policy.html")
+
+
+def health(request):
+    from django.http import JsonResponse
+
+    response = JsonResponse({"status": "ok"})
+    response["Cache-Control"] = "no-store"
+    return response
+
+
 def style_guide(request):
     return render(
         request,

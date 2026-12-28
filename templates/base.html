@@ -36,7 +36,10 @@
   <footer class="site-footer">
     <div class="container-khidmeti d-flex flex-wrap justify-content-between align-items-center gap-2">
       <span>{% trans "خدمتي — خدمات قريبة منك" %}</span>
-      <a href="{% url 'style_guide' %}">{% trans "دليل الأنماط" %}</a>
+      <div class="d-flex flex-wrap gap-3">
+        <a href="{% url 'privacy_policy' %}">{% trans "سياسة الخصوصية" %}</a>
+        <a href="{% url 'style_guide' %}">{% trans "دليل الأنماط" %}</a>
+      </div>
     </div>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>

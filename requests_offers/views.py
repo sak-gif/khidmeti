@@ -1,6 +1,8 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied, ValidationError
+from django.db.models import Q
+from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
@@ -33,6 +35,11 @@ from .services import (
 def request_list_view(request):
     expire_old_requests()
     qs = Request.objects.select_related("profession","city","client","target_provider").order_by("-created_at")
+    marketplace_q = Q(status=Request.Status.OPEN, target_provider__isnull=True)
+    if request.user.is_authenticated:
+        qs = qs.filter(marketplace_q | Q(client=request.user) | Q(target_provider__user=request.user))
+    else:
+        qs = qs.filter(marketplace_q)
     profession = request.GET.get("profession") or ""
     city = request.GET.get("city") or ""
     if profession:
@@ -80,14 +87,30 @@ def request_detail_view(request, pk):
             my_offer = offers.filter(provider=my_profile).first()
     offer_form = OfferForm(instance=my_offer)
     mission = Mission.objects.filter(request=req).select_related("provider__user","client").first()
-    contact_visible = bool(
+    is_owner = bool(request.user.is_authenticated and request.user.id == req.client_id)
+    is_staff_viewer = bool(
+        request.user.is_authenticated and request.user.is_active and (request.user.is_staff or request.user.is_superuser)
+    )
+    is_mission_participant = bool(
         mission and request.user.is_authenticated and (
             request.user.id == mission.client_id or (my_profile and mission.provider_id == my_profile.id)
         )
     )
+    is_target_provider = bool(
+        request.user.is_authenticated and req.target_provider_id and my_profile and req.target_provider_id == my_profile.id
+    )
+    public_open = req.status == Request.Status.OPEN and not req.target_provider_id
+    if not (public_open or is_owner or is_staff_viewer or is_mission_participant or is_target_provider or my_offer is not None):
+        raise Http404()
+
+    can_view_all_offers = is_owner or is_staff_viewer
+    visible_offers = offers if can_view_all_offers else (offers.filter(pk=my_offer.pk) if my_offer else offers.none())
+    location_visible = bool(is_owner or is_staff_viewer or is_mission_participant or is_target_provider or my_offer)
+    contact_visible = bool(is_mission_participant and mission and mission.status != Mission.Status.CANCELLED)
     return render(request, "requests_offers/request_detail.html", {
-        "req": req, "offers": offers, "offer_form": offer_form, "can_offer": can_offer, "offer_error": offer_error,
+        "req": req, "offers": visible_offers, "offer_form": offer_form, "can_offer": can_offer, "offer_error": offer_error,
         "my_offer": my_offer, "mission": mission, "contact_visible": contact_visible, "my_profile": my_profile,
+        "can_view_all_offers": can_view_all_offers, "location_visible": location_visible,
     })
 
 
@@ -142,8 +165,8 @@ def mission_detail_view(request, pk):
     if request.user.id != mission.client_id and not (my_profile and mission.provider_id == my_profile.id) and not request.user.is_staff:
         raise PermissionDenied
     history = mission.status_history.select_related("changed_by").all()
-    contact_visible = mission.status != Mission.Status.CANCELLED
     payment_ctx = get_payment_context(request.user, mission)
+    contact_visible = payment_ctx["is_participant"] and mission.status != Mission.Status.CANCELLED
     payment_form = PaymentForm(initial={"method": Payment.Method.BANKILY})
     from reviews.forms import ReviewForm
     from reviews.services import get_mission_review_panel

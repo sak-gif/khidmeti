@@ -137,6 +137,8 @@ def user_list(request):
         qs = qs.filter(active_suspension_q())
     elif status_filter == "staff":
         qs = qs.filter(Q(is_staff=True) | Q(is_superuser=True))
+    elif status_filter == "deletion":
+        qs = qs.filter(deletion_requests__status="pending").distinct()
     elif status_filter == "inactive":
         qs = qs.filter(is_active=False)
     elif status_filter == "active":
@@ -178,6 +180,8 @@ def user_detail(request, pk):
         "unsuspend_form": UnsuspendUserForm(),
         "password_form": AdminPasswordResetForm(),
         "delete_form": DeleteUserForm(),
+        "deletion_requests": target.deletion_requests.select_related("processed_by")[:10],
+        "pending_deletion_requests": target.deletion_requests.filter(status="pending")[:5],
     })
 
 
@@ -521,6 +525,32 @@ def verification_reject(request, pk):
 
 
 @staff_required
+@require_POST
+def user_deletion_request_action(request, pk, req_id):
+    from accounts.models import AccountDeletionRequest
+    from accounts.services import admin_reject_deletion_request, complete_deletion_request
+
+    get_object_or_404(User, pk=pk)
+    req = get_object_or_404(AccountDeletionRequest, pk=req_id, user_id=pk)
+    action = request.POST.get("action") or ""
+    note = request.POST.get("note") or ""
+    try:
+        if action == "complete":
+            complete_deletion_request(admin=request.user, req=req, note=note)
+            messages.success(request, _("تم تنفيذ طلب حذف الحساب."))
+            return redirect("dashboard:user_list")
+        elif action == "reject":
+            admin_reject_deletion_request(admin=request.user, req=req, note=note)
+            messages.success(request, _("تم رفض طلب حذف الحساب مع إشعار المستخدم."))
+        else:
+            messages.error(request, _("إجراء غير صالح."))
+    except (ValidationError, PermissionDenied) as exc:
+        for m in (getattr(exc, "messages", None) or [str(exc)]):
+            messages.error(request, m)
+    return redirect("dashboard:user_detail", pk=pk)
+
+
+@staff_required
 def dispute_list(request):
     show = request.GET.get("show") or "open"
     qs = (
@@ -543,7 +573,9 @@ def dispute_list(request):
 @staff_required
 def dispute_detail(request, pk):
     mission = get_object_or_404(
-        Mission.objects.select_related("request", "client", "provider__user", "dispute_resolved_by"),
+        Mission.objects.select_related("request", "client", "provider__user", "dispute_resolved_by").filter(
+            Q(status=Mission.Status.DISPUTED) | Q(dispute_opened_at__isnull=False)
+        ),
         pk=pk,
     )
     history = mission.status_history.select_related("changed_by").all()

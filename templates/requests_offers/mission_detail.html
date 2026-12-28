@@ -7,11 +7,13 @@
     <h1 class="section-title">{% trans "متابعة المهمة" %} #{{ mission.pk }}</h1>
     <div class="card-khidmeti mb-3">
       <p class="mb-1"><strong>{% trans "الطلب" %}:</strong> <a href="{% url 'requests_offers:detail' mission.request_id %}">{{ mission.request.title }}</a></p>
-      <p class="mb-1"><strong>{% trans "الزبون" %}:</strong> {{ mission.client.name }} ({{ mission.client.phone }})</p>
-      <p class="mb-1"><strong>{% trans "المزوّد" %}:</strong> {{ mission.provider.user.name }} ({{ mission.provider.user.phone }})</p>
+      <p class="mb-1"><strong>{% trans "الزبون" %}:</strong> {{ mission.client.name }}{% if contact_visible %} (<a href="tel:{{ mission.client.phone }}" dir="ltr">{{ mission.client.phone }}</a>){% endif %}</p>
+      <p class="mb-1"><strong>{% trans "المزوّد" %}:</strong> {{ mission.provider.user.name }}{% if contact_visible %} (<a href="tel:{{ mission.provider.user.phone }}" dir="ltr">{{ mission.provider.user.phone }}</a>){% endif %}</p>
       <p class="mb-1"><strong>{% trans "المبلغ المتفق عليه" %}:</strong> {{ mission.agreed_price }} {% trans "أوقية" %}</p>
       <p class="mb-0"><strong>{% trans "الحالة" %}:</strong> {{ mission.get_status_display }}</p>
+      {% if contact_visible %}
       <a class="btn btn-success btn-sm mt-2" target="_blank" rel="noopener" href="https://wa.me/{{ mission.provider.user.phone|cut:'+' }}">{% trans "واتساب" %}</a>
+      {% endif %}
       {% if payment_ctx.is_participant %}
       <a class="btn btn-primary btn-sm mt-2" href="{% url 'messaging:from_mission' mission.pk %}">{% trans "مراسلة عبر الموقع" %}</a>
       {% endif %}
@@ -36,7 +38,7 @@
         {% if mission.status == 'assigned' and payment_ctx.is_participant %}
           <form method="post" action="{% url 'requests_offers:mission_action' mission.pk 'cancel' %}" class="d-flex gap-2">
             {% csrf_token %}
-            <input class="form-control form-control-sm" name="reason" placeholder="{% trans 'سبب الإلغاء' %}">
+            <input class="form-control form-control-sm" name="reason" maxlength="500" required placeholder="{% trans 'سبب الإلغاء' %}">
             <button class="btn btn-outline-danger btn-sm">{% trans "إلغاء" %}</button>
           </form>
         {% endif %}
@@ -44,7 +46,7 @@
         {% if mission.status != 'cancelled' and mission.status != 'rated' and mission.status != 'disputed' and mission.status != 'assigned' and payment_ctx.is_participant %}
           <form method="post" action="{% url 'requests_offers:mission_action' mission.pk 'dispute' %}" class="d-flex gap-2">
             {% csrf_token %}
-            <input class="form-control form-control-sm" name="reason" placeholder="{% trans 'سبب النزاع' %}">
+            <input class="form-control form-control-sm" name="reason" maxlength="500" required placeholder="{% trans 'سبب النزاع' %}">
             <button class="btn btn-outline-warning btn-sm">{% trans "فتح نزاع" %}</button>
           </form>
         {% endif %}

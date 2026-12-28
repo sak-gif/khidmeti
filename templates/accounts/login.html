@@ -7,6 +7,7 @@
     <h1 class="section-title">{% trans "تسجيل الدخول" %}</h1>
     <form method="post" class="card card-body gap-3">
       {% csrf_token %}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
       {% if auth_error %}<div class="alert alert-danger">{{ auth_error }}</div>{% endif %}
       {{ form.non_field_errors }}
       {% for field in form %}

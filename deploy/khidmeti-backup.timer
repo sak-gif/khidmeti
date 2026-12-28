@@ -1,0 +1,11 @@
+[Unit]
+Description=Run Khidmeti database backup daily
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+RandomizedDelaySec=300
+Unit=khidmeti-backup.service
+
+[Install]
+WantedBy=timers.target

@@ -3,7 +3,7 @@ from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.utils.translation import gettext_lazy as _
 
-from .models import ModerationAction, User
+from .models import AccountDeletionRequest, ModerationAction, User
 from .services import suspend_user, unsuspend_user, warn_user
 
 
@@ -15,7 +15,7 @@ class UserAdmin(BaseUserAdmin):
     search_fields = ("phone", "name")
     fieldsets = (
         (None, {"fields": ("phone", "password")}),
-        (_("المعلومات الشخصية"), {"fields": ("name", "language", "mode")}),
+        (_("المعلومات الشخصية"), {"fields": ("name", "language", "mode", "consent_at")}),
         (
             _("الصلاحيات"),
             {"fields": ("is_active", "is_staff", "is_superuser", "groups", "user_permissions")},
@@ -103,4 +103,15 @@ class ModerationActionAdmin(admin.ModelAdmin):
         return False
 
     def has_delete_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(AccountDeletionRequest)
+class AccountDeletionRequestAdmin(admin.ModelAdmin):
+    list_display = ("user_phone", "status", "requested_at", "processed_at", "processed_by")
+    list_filter = ("status", "requested_at")
+    search_fields = ("user_phone", "reason", "admin_note")
+    readonly_fields = ("requested_at",)
+
+    def has_add_permission(self, request):
         return False

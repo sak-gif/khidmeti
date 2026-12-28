@@ -8,6 +8,7 @@ __pycache__/
 htmlcov/
 staticfiles/
 media/
+backups/
 db.sqlite3
 .idea/
 .vscode/

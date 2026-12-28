@@ -9,11 +9,20 @@
       {% csrf_token %}
       {{ form.non_field_errors }}
       {% for field in form %}
+      {% if field.name == "consent" %}
+      <div class="form-check">
+        {{ field }}
+        <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+        <div class="form-text"><a href="{% url 'privacy_policy' %}" target="_blank" rel="noopener">{% trans "قراءة سياسة الخصوصية" %}</a></div>
+        {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
+      </div>
+      {% else %}
       <div>
         <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
         {{ field }}
         {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
       </div>
+      {% endif %}
       {% endfor %}
       <button class="btn btn-primary" type="submit">{% trans "إنشاء الحساب" %}</button>
       <p class="mb-0">{% trans "لديك حساب؟" %} <a href="{% url 'accounts:login' %}">{% trans "تسجيل الدخول" %}</a></p>

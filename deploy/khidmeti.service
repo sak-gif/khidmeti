@@ -1,0 +1,32 @@
+[Unit]
+Description=Khidmeti Gunicorn WSGI service
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=notify
+User=khidmeti
+Group=www-data
+WorkingDirectory=/srv/khidmeti
+EnvironmentFile=/srv/khidmeti/.env
+Environment=DJANGO_SETTINGS_MODULE=khidmeti.settings
+Environment=PYTHONUNBUFFERED=1
+RuntimeDirectory=khidmeti
+RuntimeDirectoryMode=0775
+ExecStart=/srv/khidmeti/.venv/bin/gunicorn khidmeti.wsgi:application \
+    --bind unix:/run/khidmeti/khidmeti.sock \
+    --workers 3 \
+    --threads 2 \
+    --timeout 60 \
+    --max-requests 1000 \
+    --max-requests-jitter 100 \
+    --access-logfile - \
+    --error-logfile -
+Restart=always
+RestartSec=3
+TimeoutStopSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

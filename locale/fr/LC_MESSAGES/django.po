@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: khidmeti 1.0\nReport-Msgid-Bugs-To: \nPOT-Creation-Date: 2026-12-28 16:44+0000\nPO-Revision-Date: 2026-12-27 16:30+0000\nLast-Translator: Khidmeti Team\nLanguage-Team: French\nLanguage: fr\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\n"
+msgstr "Project-Id-Version: khidmeti 1.0\nReport-Msgid-Bugs-To: \nPOT-Creation-Date: 2026-12-28 17:35+0000\nPO-Revision-Date: 2026-12-27 16:30+0000\nLast-Translator: Khidmeti Team\nLanguage-Team: French\nLanguage: fr\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #: accounts/admin.py:18
 msgid "المعلومات الشخصية"
@@ -26,11 +26,11 @@ msgstr "Action : %(verb)s — %(ok)s compte(s) traité(s), %(failed)s échec(s).
 msgid "إرسال تحذير للحسابات المحددة"
 msgstr "Envoyer un avertissement aux comptes sélectionnés"
 
-#: accounts/admin.py:61 accounts/services.py:196
+#: accounts/admin.py:61 accounts/services.py:276
 msgid "تحذير من إدارة المنصة"
 msgstr "Avertissement de l'administration de la plateforme"
 
-#: accounts/admin.py:62 accounts/models.py:88 reviews/models.py:98
+#: accounts/admin.py:62 accounts/models.py:91 reviews/models.py:98
 msgid "تحذير"
 msgstr "Avertissement"
 
@@ -54,7 +54,7 @@ msgstr "Lever la suspension des comptes sélectionnés"
 msgid "رفع التعليق من طرف الإدارة"
 msgstr "Suspension levée par l'administration"
 
-#: accounts/admin.py:80 accounts/models.py:90
+#: accounts/admin.py:80 accounts/models.py:93
 #: templates/dashboard/user_detail.html:75
 #: templates/dashboard/user_detail.html:80
 msgid "رفع التعليق"
@@ -68,7 +68,7 @@ msgstr "Déverrouiller les tentatives de connexion des comptes sélectionnés"
 msgid "تم فك قفل الحسابات المحددة."
 msgstr "Les comptes sélectionnés ont été déverrouillés."
 
-#: accounts/forms.py:10 accounts/forms.py:47
+#: accounts/forms.py:10 accounts/forms.py:53
 msgid "كلمة المرور"
 msgstr "Mot de passe"
 
@@ -76,31 +76,47 @@ msgstr "Mot de passe"
 msgid "تأكيد كلمة المرور"
 msgstr "Confirmer le mot de passe"
 
-#: accounts/forms.py:17 accounts/models.py:45 catalog/models.py:6
-#: catalog/models.py:28 catalog/models.py:44 catalog/models.py:70
-#: catalog/models.py:90 dashboard/forms.py:80 templates/accounts/profile.html:9
-#: templates/dashboard/user_list.html:32
+#: accounts/forms.py:13
+msgid "أوافق على سياسة الخصوصية وجمع البيانات اللازمة لتقديم الخدمة."
+msgstr "J'accepte la politique de confidentialité et la collecte des données nécessaires à la fourniture du service."
+
+#: accounts/forms.py:15
+msgid "الموافقة على سياسة الخصوصية مطلوبة لإنشاء الحساب."
+msgstr "Le consentement à la politique de confidentialité est requis pour créer un compte."
+
+#: accounts/forms.py:23 accounts/forms.py:67 accounts/models.py:45
+#: catalog/models.py:6 catalog/models.py:28 catalog/models.py:44
+#: catalog/models.py:70 catalog/models.py:90 dashboard/forms.py:80
+#: templates/accounts/profile.html:9 templates/dashboard/user_list.html:33
 msgid "الاسم"
 msgstr "Nom"
 
-#: accounts/forms.py:18 accounts/forms.py:46 accounts/models.py:40
+#: accounts/forms.py:24 accounts/forms.py:52 accounts/models.py:40
 #: templates/accounts/profile.html:10 templates/dashboard/user_detail.html:11
 msgid "رقم الهاتف"
 msgstr "Numéro de téléphone"
 
-#: accounts/forms.py:19
+#: accounts/forms.py:25
 msgid "أنا"
 msgstr "Je suis"
 
-#: accounts/forms.py:35 dashboard/forms.py:59
+#: accounts/forms.py:41 dashboard/forms.py:59
 msgid "كلمتا المرور غير متطابقتين."
 msgstr "Les mots de passe ne correspondent pas."
 
-#: accounts/forms.py:54 accounts/models.py:53
+#: accounts/forms.py:60 accounts/models.py:53
 #: templates/dashboard/user_detail.html:12
-#: templates/dashboard/user_list.html:34
+#: templates/dashboard/user_list.html:35
 msgid "الوضع"
 msgstr "Mode"
+
+#: accounts/forms.py:67
+msgid "اللغة المفضلة"
+msgstr "Langue préférée"
+
+#: accounts/forms.py:76
+msgid "الاسم مطلوب."
+msgstr "Le nom est obligatoire."
 
 #: accounts/middleware.py:25
 #, python-format
@@ -144,7 +160,7 @@ msgstr "Langue"
 #: catalog/models.py:52 dashboard/forms.py:97
 #: templates/dashboard/category_list.html:66
 #: templates/dashboard/category_list.html:83
-#: templates/dashboard/user_list.html:15 templates/dashboard/user_list.html:52
+#: templates/dashboard/user_list.html:15 templates/dashboard/user_list.html:53
 msgid "نشط"
 msgstr "Actif"
 
@@ -153,7 +169,7 @@ msgid "موظف إداري"
 msgstr "Personnel administratif"
 
 #: accounts/models.py:60 templates/dashboard/user_detail.html:13
-#: templates/dashboard/user_list.html:36
+#: templates/dashboard/user_list.html:37
 msgid "تاريخ التسجيل"
 msgstr "Date d'inscription"
 
@@ -166,7 +182,7 @@ msgid "مقفل حتى"
 msgstr "Verrouillé jusqu'au"
 
 #: accounts/models.py:63 templates/dashboard/user_list.html:16
-#: templates/dashboard/user_list.html:48
+#: templates/dashboard/user_list.html:49
 msgid "معلّق"
 msgstr "Suspendu"
 
@@ -179,163 +195,303 @@ msgstr "Suspendu jusqu'au"
 msgid "سبب التعليق"
 msgstr "Motif de la suspension"
 
-#: accounts/models.py:73
+#: accounts/models.py:67
+msgid "تاريخ الموافقة على سياسة الخصوصية"
+msgstr "Date de consentement à la politique de confidentialité"
+
+#: accounts/models.py:76
 msgid "مستخدم"
 msgstr "Utilisateur"
 
-#: accounts/models.py:74 templates/dashboard/base_dashboard.html:14
+#: accounts/models.py:77 templates/dashboard/base_dashboard.html:14
 msgid "المستخدمون"
 msgstr "Utilisateurs"
 
-#: accounts/models.py:89 reviews/models.py:99
+#: accounts/models.py:92 reviews/models.py:99
 #: templates/dashboard/user_detail.html:68
 msgid "تعليق الحساب"
 msgstr "Suspension du compte"
 
-#: accounts/models.py:91 reviews/models.py:100
+#: accounts/models.py:94 reviews/models.py:100
 msgid "حذف الحساب"
 msgstr "Suppression du compte"
 
-#: accounts/models.py:92 templates/dashboard/user_detail.html:87
+#: accounts/models.py:95 templates/dashboard/user_detail.html:87
 msgid "إعادة تعيين كلمة المرور"
 msgstr "Réinitialisation du mot de passe"
 
-#: accounts/models.py:100 notifications/models.py:19 profiles/models.py:22
-#: profiles/models.py:129
+#: accounts/models.py:103 accounts/models.py:152 notifications/models.py:19
+#: profiles/models.py:22 profiles/models.py:129
 msgid "المستخدم"
 msgstr "Utilisateur"
 
-#: accounts/models.py:102
+#: accounts/models.py:105 accounts/models.py:154
 msgid "هاتف المستخدم"
 msgstr "Téléphone de l'utilisateur"
 
-#: accounts/models.py:103
+#: accounts/models.py:106
 msgid "اسم المستخدم"
 msgstr "Nom de l'utilisateur"
 
-#: accounts/models.py:110
+#: accounts/models.py:113
 msgid "الموظف المسؤول"
 msgstr "Membre du personnel responsable"
 
-#: accounts/models.py:118
+#: accounts/models.py:121
 msgid "البلاغ المرتبط"
 msgstr "Signalement associé"
 
-#: accounts/models.py:120
+#: accounts/models.py:123
 msgid "الإجراء"
 msgstr "Action"
 
-#: accounts/models.py:121
+#: accounts/models.py:124
 msgid "السبب أو الملاحظة"
 msgstr "Motif ou note"
 
-#: accounts/models.py:122 requests_offers/models.py:239
+#: accounts/models.py:125 requests_offers/models.py:239
+#: templates/accounts/privacy_center.html:69
+#: templates/dashboard/user_detail.html:144
 msgid "التاريخ"
 msgstr "Date"
 
-#: accounts/models.py:126
+#: accounts/models.py:129
 msgid "إجراء إداري"
 msgstr "Action administrative"
 
-#: accounts/models.py:127
+#: accounts/models.py:130
 msgid "الإجراءات الإدارية"
 msgstr "Actions administratives"
 
-#: accounts/services.py:20
+#: accounts/models.py:141
+msgid "بانتظار المراجعة"
+msgstr "En attente de révision"
+
+#: accounts/models.py:142
+msgid "تم حذف الحساب"
+msgstr "Suppression effectuée"
+
+#: accounts/models.py:143
+msgid "ألغاه المستخدم"
+msgstr "Annulé par l'utilisateur"
+
+#: accounts/models.py:144 profiles/models.py:16 requests_offers/models.py:108
+#: reviews/models.py:59 templates/dashboard/report_list.html:9
+#: templates/dashboard/verification_list.html:8
+msgid "مرفوض"
+msgstr "Refusé"
+
+#: accounts/models.py:155
+msgid "سبب الحذف"
+msgstr "Motif de la suppression"
+
+#: accounts/models.py:157 requests_offers/models.py:62
+#: requests_offers/models.py:127 requests_offers/models.py:189
+#: requests_offers/models.py:278 reviews/models.py:94
+#: templates/accounts/privacy_center.html:69
+#: templates/dashboard/dispute_list.html:20
+#: templates/dashboard/report_list.html:23
+#: templates/dashboard/request_list.html:35
+#: templates/dashboard/user_detail.html:15
+#: templates/dashboard/user_detail.html:144
+#: templates/dashboard/user_list.html:12 templates/dashboard/user_list.html:36
+#: templates/requests_offers/mission_detail.html:13
+msgid "الحالة"
+msgstr "Statut"
+
+#: accounts/models.py:159
+msgid "تاريخ الطلب"
+msgstr "Date de la demande"
+
+#: accounts/models.py:160 reviews/models.py:115
+msgid "تاريخ المعالجة"
+msgstr "Date de traitement"
+
+#: accounts/models.py:167
+msgid "عالجه"
+msgstr "Traité"
+
+#: accounts/models.py:169 dashboard/forms.py:175 reviews/models.py:102
+#: templates/accounts/privacy_center.html:69
+#: templates/dashboard/report_detail.html:62
+msgid "ملاحظة الإدارة"
+msgstr "Note de l'administration"
+
+#: accounts/models.py:173
+msgid "طلب حذف حساب"
+msgstr "Demande de suppression de compte"
+
+#: accounts/models.py:174 templates/dashboard/user_list.html:19
+msgid "طلبات حذف الحساب"
+msgstr "Demandes de suppression de compte"
+
+#: accounts/services.py:61
 msgid "أدخل رقم هاتف موريتاني يبدأ بـ +222"
 msgstr "Saisissez un numéro mauritanien commençant par +222"
 
-#: accounts/services.py:27
+#: accounts/services.py:68
 msgid "رقم الهاتف يجب أن يبدأ بـ +222 ويتبعه 8 أرقام"
 msgstr "Le numéro doit commencer par +222 suivi de 8 chiffres"
 
-#: accounts/services.py:38
+#: accounts/services.py:79
 msgid "يوجد حساب بهذا الرقم بالفعل."
 msgstr "Un compte avec ce numéro existe déjà."
 
-#: accounts/services.py:74
+#: accounts/services.py:94
+msgid "الاسم مطلوب وبحد أقصى 120 حرفاً."
+msgstr "Le nom est obligatoire et ne doit pas dépasser 120 caractères."
+
+#: accounts/services.py:96
+msgid "اللغة غير صالحة."
+msgstr "Langue non valide."
+
+#: accounts/services.py:130
+msgid "محاولات كثيرة جداً من هذا الجهاز. يرجى المحاولة بعد قليل."
+msgstr "Trop de tentatives depuis cet appareil. Veuillez réessayer dans quelques instants."
+
+#: accounts/services.py:139 accounts/services.py:156
 msgid "تم قفل الحساب مؤقتاً بسبب محاولات كثيرة. حاول لاحقاً."
 msgstr "Compte temporairement verrouillé après trop de tentatives. Réessayez plus tard."
 
-#: accounts/services.py:76 accounts/services.py:91
+#: accounts/services.py:144 accounts/services.py:170
 msgid "هذا الحساب معلّق من طرف الإدارة."
 msgstr "Ce compte est suspendu par l'administration."
 
-#: accounts/services.py:88
+#: accounts/services.py:164
 msgid "رقم الهاتف أو كلمة المرور غير صحيحة."
 msgstr "Numéro de téléphone ou mot de passe incorrect."
 
-#: accounts/services.py:102
+#: accounts/services.py:182
 msgid "وضع غير صالح."
 msgstr "Mode invalide."
 
-#: accounts/services.py:122
+#: accounts/services.py:202
 msgid "لا يمكنك اتخاذ إجراء إداري ضد حسابك الخاص."
 msgstr "Vous ne pouvez pas prendre de mesure administrative contre votre propre compte."
 
-#: accounts/services.py:166 accounts/services.py:170
+#: accounts/services.py:246 accounts/services.py:250
 msgid "مدة التعليق غير صالحة."
 msgstr "Durée de suspension invalide."
 
-#: accounts/services.py:172
+#: accounts/services.py:252
 msgid "مدة التعليق يجب أن تكون بين 1 و365 يوماً."
 msgstr "La durée de suspension doit être comprise entre 1 et 365 jours."
 
-#: accounts/services.py:183 dashboard/forms.py:13
+#: accounts/services.py:263 dashboard/forms.py:13
 msgid "سبب التحذير مطلوب."
 msgstr "Le motif de l'avertissement est requis."
 
-#: accounts/services.py:211 dashboard/forms.py:22
+#: accounts/services.py:291 dashboard/forms.py:22
 msgid "سبب التعليق مطلوب."
 msgstr "Le motif de la suspension est requis."
 
-#: accounts/services.py:229
+#: accounts/services.py:309
 msgid "تم تعليق حسابك"
 msgstr "Votre compte a été suspendu"
 
-#: accounts/services.py:258
+#: accounts/services.py:338
 msgid "تم رفع التعليق عن حسابك"
 msgstr "La suspension de votre compte a été levée"
 
-#: accounts/services.py:259
+#: accounts/services.py:339
 msgid "يمكنك تسجيل الدخول واستخدام المنصة من جديد."
 msgstr "Vous pouvez de nouveau vous connecter et utiliser la plateforme."
 
-#: accounts/services.py:283
+#: accounts/services.py:363
 msgid "إعادة تعيين كلمة المرور بعد التحقق من الهوية عبر الهاتف"
 msgstr "Réinitialisation du mot de passe après vérification de l'identité par téléphone"
 
-#: accounts/services.py:288
+#: accounts/services.py:368
 msgid "تمت إعادة تعيين كلمة مرور حسابك"
 msgstr "Le mot de passe de votre compte a été réinitialisé"
 
-#: accounts/services.py:289
+#: accounts/services.py:369
 msgid "قام المسؤول بإعادة تعيين كلمة المرور بعد التحقق من هاتفك. استخدم كلمة المرور الجديدة للدخول."
 msgstr "L'administrateur a réinitialisé le mot de passe après avoir vérifié votre numéro de téléphone. Utilisez le nouveau mot de passe pour vous connecter."
 
-#: accounts/services.py:344 dashboard/forms.py:68
+#: accounts/services.py:426
+msgid "هذا الحساب غير نشط."
+msgstr "Ce compte est inactif."
+
+#: accounts/services.py:428
+msgid "كلمة المرور غير صحيحة."
+msgstr "Mot de passe incorrect."
+
+#: accounts/services.py:432
+msgid "لديك طلب حذف حساب قيد المراجعة بالفعل."
+msgstr "Vous avez déjà une demande de suppression de compte en cours d'examen."
+
+#: accounts/services.py:449
+msgid "طلب حذف حساب من المستخدم"
+msgstr "Demande de suppression de compte de l'utilisateur"
+
+#: accounts/services.py:450
+msgid "بدون سبب مذكور"
+msgstr "Sans motif indiqué"
+
+#: accounts/services.py:465
+msgid "لا يوجد طلب حذف حساب قيد المراجعة."
+msgstr "Aucune demande de suppression de compte n'est en cours d'examen."
+
+#: accounts/services.py:481 accounts/services.py:506
+msgid "هذا الطلب تمت معالجته مسبقاً."
+msgstr "Cette demande a déjà été traitée."
+
+#: accounts/services.py:482
+msgid "ملاحظة الرفض مطلوبة لتوضيح السبب للمستخدم."
+msgstr "Une note de refus est requise pour expliquer le motif à l'utilisateur."
+
+#: accounts/services.py:492
+msgid "بشأن طلب حذف حسابك"
+msgstr "Concernant votre demande de suppression de compte"
+
+#: accounts/services.py:509
+msgid "حذف بناءً على طلب المستخدم"
+msgstr "Suppression à la demande de l'utilisateur"
+
+#: accounts/services.py:531
+msgid "نسخة من بياناتك الشخصية المحفوظة لدى خدمتي وفق القانون الموريتاني 2017-020."
+msgstr "Copie de vos données personnelles conservées par Khidmeti conformément à la loi mauritanienne n° 2017-020."
+
+#: accounts/services.py:626 dashboard/forms.py:68
 msgid "سبب حذف الحساب مطلوب."
 msgstr "Le motif de suppression du compte est requis."
 
-#: accounts/services.py:360
+#: accounts/services.py:651
 msgid "مستخدم محذوف"
 msgstr "Utilisateur supprimé"
 
-#: accounts/views.py:28
+#: accounts/views.py:51
+msgid "تم تجاوز الحد المسموح من محاولات التسجيل. حاول لاحقاً."
+msgstr "Limite autorisée de tentatives d'inscription dépassée. Réessayez plus tard."
+
+#: accounts/views.py:70
 msgid "تم إنشاء الحساب بنجاح."
 msgstr "Compte créé avec succès."
 
-#: accounts/views.py:46
+#: accounts/views.py:89
 msgid "مرحباً بك."
 msgstr "Bienvenue."
 
-#: accounts/views.py:63
+#: accounts/views.py:106
 msgid "تم تغيير الوضع."
 msgstr "Mode changé."
 
-#: accounts/views.py:71
+#: accounts/views.py:114
 msgid "تم تسجيل الخروج."
 msgstr "Déconnexion réussie."
+
+#: accounts/views.py:143
+msgid "تم تحديث بياناتك الشخصية."
+msgstr "Vos données personnelles ont été mises à jour."
+
+#: accounts/views.py:183
+msgid "تم تسجيل طلب حذف حسابك. ستقوم الإدارة بمراجعته والرد عليك."
+msgstr "Votre demande de suppression de compte a été enregistrée. L'administration l'examinera et vous répondra."
+
+#: accounts/views.py:196
+msgid "تم إلغاء طلب حذف الحساب."
+msgstr "La demande de suppression du compte a été annulée."
 
 #: catalog/models.py:7 catalog/models.py:29 catalog/models.py:45
 #: catalog/models.py:71 catalog/models.py:91
@@ -552,11 +708,12 @@ msgstr "Veuillez confirmer la suppression du compte."
 
 #: dashboard/forms.py:106 requests_offers/models.py:194
 #: templates/dashboard/request_list.html:57
-#: templates/requests_offers/mission_detail.html:39
+#: templates/requests_offers/mission_detail.html:41
 msgid "سبب الإلغاء"
 msgstr "Motif d'annulation"
 
-#: dashboard/forms.py:109 requests_offers/services.py:324
+#: dashboard/forms.py:109 requests_offers/services.py:194
+#: requests_offers/services.py:346
 msgid "سبب الإلغاء مطلوب."
 msgstr "Le motif de l'annulation est requis."
 
@@ -564,7 +721,7 @@ msgstr "Le motif de l'annulation est requis."
 msgid "سبب الرفض"
 msgstr "Motif du refus"
 
-#: dashboard/forms.py:127 dashboard/views.py:519 profiles/services.py:272
+#: dashboard/forms.py:127 dashboard/views.py:523 profiles/services.py:324
 msgid "سبب الرفض مطلوب."
 msgstr "Le motif du refus est requis."
 
@@ -576,7 +733,7 @@ msgstr "Décision de résolution du litige"
 msgid "ملاحظة الحل"
 msgstr "Note de résolution"
 
-#: dashboard/forms.py:141 requests_offers/services.py:259
+#: dashboard/forms.py:141 requests_offers/services.py:281
 msgid "ملاحظة الحل مطلوبة."
 msgstr "La note de résolution est requise."
 
@@ -604,11 +761,6 @@ msgstr "Durée de suspension en jours (laisser vide pour une durée indétermin�
 msgid "حذف التقييم المخالف أيضاً"
 msgstr "Supprimer également l'avis signalé"
 
-#: dashboard/forms.py:175 reviews/models.py:102
-#: templates/dashboard/report_detail.html:62
-msgid "ملاحظة الإدارة"
-msgstr "Note de l'administration"
-
 #: dashboard/forms.py:178 reviews/services.py:196
 msgid "ملاحظة الإدارة مطلوبة عند معالجة البلاغ."
 msgstr "La note de l'administration est requise lors du traitement du signalement."
@@ -617,85 +769,109 @@ msgstr "La note de l'administration est requise lors du traitement du signalemen
 msgid "يرجى اختيار عقوبة."
 msgstr "Veuillez choisir une sanction."
 
-#: dashboard/views.py:97 dashboard/views.py:285
+#: dashboard/views.py:97 dashboard/views.py:289
 msgid "ليس لديك صلاحية لتنفيذ هذا الإجراء."
 msgstr "Vous n'avez pas la permission d'effectuer cette action."
 
-#: dashboard/views.py:194
+#: dashboard/views.py:198
 msgid "تم إرسال التحذير للمستخدم."
 msgstr "L'avertissement a été envoyé à l'utilisateur."
 
-#: dashboard/views.py:216
+#: dashboard/views.py:220
 msgid "تم تعليق الحساب."
 msgstr "Le compte a été suspendu."
 
-#: dashboard/views.py:237
+#: dashboard/views.py:241
 msgid "تم رفع التعليق عن الحساب."
 msgstr "La suspension du compte a été levée."
 
-#: dashboard/views.py:257
+#: dashboard/views.py:261
 msgid "تمت إعادة تعيين كلمة المرور بنجاح."
 msgstr "Le mot de passe a été réinitialisé avec succès."
 
-#: dashboard/views.py:288
+#: dashboard/views.py:292
 msgid "تم حذف الحساب نهائياً."
 msgstr "Le compte a été définitivement supprimé."
 
-#: dashboard/views.py:290
+#: dashboard/views.py:294
 msgid "تم إخفاء بيانات الحساب وتعطيله مع الحفاظ على سجل المهام."
 msgstr "Les données du compte ont été anonymisées et le compte désactivé, tout en conservant l'historique des missions."
 
-#: dashboard/views.py:320
+#: dashboard/views.py:324
 msgid "تم إضافة التصنيف."
 msgstr "La catégorie a été ajoutée."
 
-#: dashboard/views.py:339
+#: dashboard/views.py:343
 msgid "تم تعديل التصنيف."
 msgstr "La catégorie a été modifiée."
 
-#: dashboard/views.py:356
+#: dashboard/views.py:360
 msgid "تم تحديث حالة التصنيف."
 msgstr "L'état de la catégorie a été mis à jour."
 
-#: dashboard/views.py:371
+#: dashboard/views.py:375
 msgid "تم إضافة المهنة."
 msgstr "Le métier a été ajouté."
 
-#: dashboard/views.py:390
+#: dashboard/views.py:394
 msgid "تم تعديل المهنة."
 msgstr "Le métier a été modifié."
 
-#: dashboard/views.py:407
+#: dashboard/views.py:411
 msgid "تم تحديث حالة المهنة."
 msgstr "L'état du métier a été mis à jour."
 
-#: dashboard/views.py:448 requests_offers/views.py:209
+#: dashboard/views.py:452 requests_offers/views.py:232
 msgid "تم إلغاء الطلب."
 msgstr "Demande annulée."
 
-#: dashboard/views.py:497
+#: dashboard/views.py:501
 msgid "تم توثيق حساب المزوّد."
 msgstr "Le compte du prestataire a été vérifié."
 
-#: dashboard/views.py:500
+#: dashboard/views.py:504
 msgid "تعذّر اعتماد التوثيق."
 msgstr "Impossible de valider la vérification."
 
-#: dashboard/views.py:516
+#: dashboard/views.py:520
 msgid "تم رفض طلب التوثيق."
 msgstr "La demande de vérification a été refusée."
 
-#: dashboard/views.py:579
+#: dashboard/views.py:540
+msgid "تم تنفيذ طلب حذف الحساب."
+msgstr "La demande de suppression de compte a été exécutée."
+
+#: dashboard/views.py:544
+msgid "تم رفض طلب حذف الحساب مع إشعار المستخدم."
+msgstr "La demande de suppression de compte a été refusée et l'utilisateur notifié."
+
+#: dashboard/views.py:546 requests_offers/views.py:218
+msgid "إجراء غير صالح."
+msgstr "Action invalide."
+
+#: dashboard/views.py:611
 msgid "تم حل النزاع وإشعار الطرفين."
 msgstr "Le litige a été résolu et les deux parties ont été notifiées."
 
-#: dashboard/views.py:654
+#: dashboard/views.py:686
 msgid "تمت معالجة البلاغ."
 msgstr "Le signalement a été traité."
 
 #: khidmeti/context_processors.py:30
 msgid "نواكشوط، تفرغ زينة"
 msgstr "Nouakchott, Tfrg Zina"
+
+#: khidmeti/images.py:40
+msgid "حجم الملف كبير جداً (الحد الأقصى 5 ميجابايت)."
+msgstr "Fichier trop volumineux (5 Mo maximum)."
+
+#: khidmeti/images.py:44
+msgid "يُسمح فقط بصور JPG أو PNG أو WebP أو GIF."
+msgstr "Seules les images JPG, PNG, WebP ou GIF sont autorisées."
+
+#: khidmeti/images.py:45
+msgid "نوع الملف غير مسموح لأسباب أمنية. يُرجى رفع صورة صالحة."
+msgstr "Ce type de fichier n'est pas autorisé pour des raisons de sécurité. Veuillez téléverser une image valide."
 
 #: messaging/forms.py:11 requests_offers/models.py:125
 msgid "الرسالة"
@@ -709,11 +885,11 @@ msgstr "Écrivez votre message ici..."
 msgid "صورة (اختياري)"
 msgstr "Photo (facultatif)"
 
-#: messaging/forms.py:25 messaging/services.py:130
+#: messaging/forms.py:25 messaging/services.py:135
 msgid "اكتب نص الرسالة أو أرفق صورة."
 msgstr "Écrivez le texte du message ou joignez une image."
 
-#: messaging/forms.py:27 messaging/services.py:128
+#: messaging/forms.py:27 messaging/services.py:132
 msgid "حجم الصورة كبير جداً (الحد الأقصى 5 ميجابايت)."
 msgstr "Image trop volumineuse (maximum 5 Mo)."
 
@@ -800,23 +976,23 @@ msgstr "Message"
 msgid "الرسائل"
 msgstr "Messages"
 
-#: messaging/services.py:41
+#: messaging/services.py:43
 msgid "المحادثة متاحة بعد قبول أحد العروض."
 msgstr "La conversation est disponible après l'acceptation d'une offre."
 
-#: messaging/services.py:47
+#: messaging/services.py:49
 msgid "المحادثة متاحة بعد قبول العرض."
 msgstr "La conversation est disponible après l'acceptation de l'offre."
 
-#: messaging/services.py:125
+#: messaging/services.py:127
 msgid "الرسالة طويلة جداً (الحد الأقصى 5000 حرف)."
 msgstr "Message trop long (5000 caractères maximum)."
 
-#: messaging/services.py:147
+#: messaging/services.py:152
 msgid "أرسل صورة"
 msgstr "Image envoyée"
 
-#: messaging/services.py:151
+#: messaging/services.py:156
 #, python-format
 msgid "رسالة جديدة من %(name)s"
 msgstr "Nouveau message de %(name)s"
@@ -937,12 +1113,6 @@ msgstr "En cours de vérification"
 msgid "موثّق"
 msgstr "Vérifié"
 
-#: profiles/models.py:16 requests_offers/models.py:108 reviews/models.py:59
-#: templates/dashboard/report_list.html:9
-#: templates/dashboard/verification_list.html:8
-msgid "مرفوض"
-msgstr "Refusé"
-
 #: profiles/models.py:24 profiles/models.py:111 requests_offers/models.py:92
 msgid "الصورة"
 msgstr "Photo"
@@ -1049,55 +1219,55 @@ msgstr "Favori"
 msgid "المفضلات"
 msgstr "Favoris"
 
-#: profiles/services.py:220
+#: profiles/services.py:271
 msgid "يرجى رفع وثيقة الهوية."
 msgstr "Veuillez téléverser une pièce d'identité."
 
-#: profiles/services.py:245
+#: profiles/services.py:297
 msgid "لا توجد وثيقة هوية لمراجعتها."
 msgstr "Aucune pièce d'identité à examiner."
 
-#: profiles/services.py:255
+#: profiles/services.py:307
 msgid "تم توثيق حسابك"
 msgstr "Votre compte a été vérifié"
 
-#: profiles/services.py:256
+#: profiles/services.py:308
 msgid "أصبح بإمكانك إرسال العروض الآن."
 msgstr "Vous pouvez désormais envoyer des offres."
 
-#: profiles/services.py:274
+#: profiles/services.py:326
 msgid "سبب الرفض طويل جداً (الحد الأقصى 1000 حرف)."
 msgstr "Le motif du refus est trop long (1000 caractères maximum)."
 
-#: profiles/services.py:288
+#: profiles/services.py:340
 msgid "تم رفض طلب التوثيق"
 msgstr "Demande de vérification refusée"
 
-#: profiles/views.py:78
+#: profiles/views.py:88
 msgid "تم حفظ الملف الشخصي."
 msgstr "Profil enregistré."
 
-#: profiles/views.py:99
+#: profiles/views.py:109
 msgid "تمت إضافة الصورة."
 msgstr "Photo ajoutée."
 
-#: profiles/views.py:101
+#: profiles/views.py:111
 msgid "تعذر إضافة الصورة."
 msgstr "Impossible d'ajouter la photo."
 
-#: profiles/views.py:109
+#: profiles/views.py:119
 msgid "تم حذف الصورة."
 msgstr "Photo supprimée."
 
-#: profiles/views.py:111
+#: profiles/views.py:121
 msgid "تعذر حذف الصورة."
 msgstr "Impossible de supprimer la photo."
 
-#: profiles/views.py:127
+#: profiles/views.py:137
 msgid "تم إرسال طلب التوثيق للمراجعة."
 msgstr "Demande de vérification envoyée."
 
-#: profiles/views.py:131
+#: profiles/views.py:141
 msgid "يرجى التحقق من الملفات المرفوعة."
 msgstr "Veuillez vérifier les fichiers envoyés."
 
@@ -1195,17 +1365,6 @@ msgstr "Date souhaitée"
 msgid "الميزانية التقديرية (أوقية)"
 msgstr "Budget estimatif (MRU)"
 
-#: requests_offers/models.py:62 requests_offers/models.py:127
-#: requests_offers/models.py:189 requests_offers/models.py:278
-#: reviews/models.py:94 templates/dashboard/dispute_list.html:20
-#: templates/dashboard/report_list.html:23
-#: templates/dashboard/request_list.html:35
-#: templates/dashboard/user_detail.html:15
-#: templates/dashboard/user_list.html:12 templates/dashboard/user_list.html:35
-#: templates/requests_offers/mission_detail.html:13
-msgid "الحالة"
-msgstr "Statut"
-
 #: requests_offers/models.py:70
 msgid "مزوّد محدد"
 msgstr "Prestataire précis"
@@ -1246,7 +1405,7 @@ msgstr "Clôturée"
 msgid "السعر (أوقية)"
 msgstr "Prix (MRU)"
 
-#: requests_offers/models.py:134 templates/dashboard/user_detail.html:156
+#: requests_offers/models.py:134 templates/dashboard/user_detail.html:185
 msgid "عرض"
 msgstr "Offre"
 
@@ -1317,7 +1476,7 @@ msgstr "Date d'annulation"
 
 #: requests_offers/models.py:195 templates/dashboard/dispute_detail.html:32
 #: templates/dashboard/dispute_list.html:18
-#: templates/requests_offers/mission_detail.html:47
+#: templates/requests_offers/mission_detail.html:49
 msgid "سبب النزاع"
 msgstr "Motif du litige"
 
@@ -1360,7 +1519,7 @@ msgstr "Nouveau statut"
 msgid "تم التغيير بواسطة"
 msgstr "Modifié par"
 
-#: requests_offers/models.py:238
+#: requests_offers/models.py:238 templates/dashboard/user_detail.html:144
 msgid "ملاحظة"
 msgstr "Note"
 
@@ -1449,235 +1608,244 @@ msgstr "Paiement"
 msgid "المدفوعات"
 msgstr "Paiements"
 
-#: requests_offers/services.py:38
+#: requests_offers/services.py:41
 msgid "يرجى تعبئة الحقول المطلوبة."
 msgstr "Veuillez remplir les champs obligatoires."
 
-#: requests_offers/services.py:71
+#: requests_offers/services.py:44
+#, python-format
+msgid "الحد الأقصى %(count)d صور لكل طلب."
+msgstr "Maximum %(count)d images par demande."
+
+#: requests_offers/services.py:80
 msgid "طلب جديد في مجالك"
 msgstr "Nouvelle demande dans votre métier"
 
-#: requests_offers/services.py:89
+#: requests_offers/services.py:98
 msgid "حسابك معلّق ولا يمكنه إرسال العروض."
 msgstr "Votre compte est suspendu et ne peut pas envoyer d'offres."
 
-#: requests_offers/services.py:92
+#: requests_offers/services.py:101
 msgid "يجب أن يكون لديك ملف مزوّد خدمة."
 msgstr "Vous devez avoir un profil de prestataire."
 
-#: requests_offers/services.py:94
+#: requests_offers/services.py:103
 msgid "لا يمكن إرسال العروض قبل توثيق الحساب."
 msgstr "Impossible d'envoyer des offres avant la vérification du compte."
 
-#: requests_offers/services.py:96
+#: requests_offers/services.py:105
 msgid "لا يمكنك الرد على طلبك."
 msgstr "Vous ne pouvez pas répondre à votre propre demande."
 
-#: requests_offers/services.py:98
+#: requests_offers/services.py:107
 msgid "هذا الطلب غير مفتوح."
 msgstr "Cette demande n'est pas ouverte."
 
-#: requests_offers/services.py:100
+#: requests_offers/services.py:109
 msgid "هذا الطلب موجه لمزوّد آخر."
 msgstr "Cette demande est adressée à un autre prestataire."
 
-#: requests_offers/services.py:110
+#: requests_offers/services.py:119
 msgid "لقد أرسلت عرضاً لهذا الطلب بالفعل."
 msgstr "Vous avez déjà envoyé une offre pour cette demande."
 
-#: requests_offers/services.py:118
+#: requests_offers/services.py:127
 msgid "عرض جديد على طلبك"
 msgstr "Nouvelle offre sur votre demande"
 
-#: requests_offers/services.py:127
+#: requests_offers/services.py:136
 msgid "لا يمكن تعديل هذا العرض."
 msgstr "Impossible de modifier cette offre."
 
-#: requests_offers/services.py:129
+#: requests_offers/services.py:138
 msgid "الطلب لم يعد مفتوحاً."
 msgstr "La demande n'est plus ouverte."
 
-#: requests_offers/services.py:143
+#: requests_offers/services.py:152
 msgid "الطلب غير متاح."
 msgstr "Demande indisponible."
 
-#: requests_offers/services.py:145
+#: requests_offers/services.py:154
 msgid "العرض غير متاح."
 msgstr "Offre indisponible."
 
-#: requests_offers/services.py:162
+#: requests_offers/services.py:171
 msgid "تم قبول عرضك"
 msgstr "Votre offre a été acceptée"
 
-#: requests_offers/services.py:170 requests_offers/services.py:328
+#: requests_offers/services.py:179 requests_offers/services.py:350
 msgid "لا يمكن إلغاء هذا الطلب."
 msgstr "Impossible d'annuler cette demande."
 
-#: requests_offers/services.py:180
+#: requests_offers/services.py:191
 msgid "لا يمكن الإلغاء بعد بدء التنفيذ. استخدم نزاعاً."
 msgstr "Annulation impossible après le début des travaux. Ouvrez un litige."
 
-#: requests_offers/services.py:195
+#: requests_offers/services.py:215
 msgid "لا يمكن بدء هذه المهمة."
 msgstr "Impossible de démarrer cette mission."
 
-#: requests_offers/services.py:226
+#: requests_offers/services.py:248
 msgid "خلاف بين الطرفين"
 msgstr "Désaccord entre les parties"
 
-#: requests_offers/services.py:238
+#: requests_offers/services.py:260
 msgid "فتح نزاع على المهمة"
 msgstr "Litige ouvert pour la mission"
 
-#: requests_offers/services.py:245
+#: requests_offers/services.py:267
 msgid "نزاع جديد يحتاج مراجعة"
 msgstr "Nouveau litige à examiner"
 
-#: requests_offers/services.py:256
+#: requests_offers/services.py:278
 msgid "قرار حل النزاع غير صالح."
 msgstr "Décision de résolution du litige invalide."
 
-#: requests_offers/services.py:261
+#: requests_offers/services.py:283
 msgid "ملاحظة الحل طويلة جداً (الحد الأقصى 1000 حرف)."
 msgstr "La note de résolution est trop longue (1000 caractères maximum)."
 
-#: requests_offers/services.py:266
+#: requests_offers/services.py:288
 msgid "لا يوجد نزاع مفتوح لهذه المهمة."
 msgstr "Aucun litige ouvert pour cette mission."
 
-#: requests_offers/services.py:289
+#: requests_offers/services.py:311
 msgid "تم حل النزاع وتأكيد اكتمال المهمة"
 msgstr "Litige résolu : achèvement de la mission confirmé"
 
-#: requests_offers/services.py:303
+#: requests_offers/services.py:325
 msgid "تم حل النزاع بإلغاء المهمة"
 msgstr "Litige résolu par l'annulation de la mission"
 
-#: requests_offers/services.py:338
+#: requests_offers/services.py:360
 msgid "أُلغي طلبك من طرف الإدارة"
 msgstr "Votre demande a été annulée par l'administration"
 
-#: requests_offers/services.py:352
+#: requests_offers/services.py:374
 msgid "لا يمكن تأكيد الإتمام الآن."
 msgstr "Impossible de confirmer la fin des travaux maintenant."
 
-#: requests_offers/services.py:369
+#: requests_offers/services.py:391
 msgid "أنهى المزوّد العمل — لديك 72 ساعة للتأكيد"
 msgstr "Le prestataire a terminé le travail — vous avez 72 heures pour confirmer"
 
-#: requests_offers/services.py:384
+#: requests_offers/services.py:406
 msgid "لا يمكن التأكيد الآن."
 msgstr "Impossible de confirmer maintenant."
 
-#: requests_offers/services.py:393
+#: requests_offers/services.py:415
 msgid "انتهت مهلة 72 ساعة دون تأكيد إتمام العمل"
 msgstr "Le délai de 72 heures a expiré sans confirmation de fin du travail"
 
-#: requests_offers/services.py:403
+#: requests_offers/services.py:425
 msgid "انتهت مهلة الـ72 ساعة للتأكيد؛ تم فتح نزاع."
 msgstr "Le délai de 72 heures pour confirmer est écoulé ; un litige a été ouvert."
 
-#: requests_offers/services.py:407
+#: requests_offers/services.py:429
 msgid "أكّد الزبون إتمام العمل — بانتظار الدفع خلال 24 ساعة"
 msgstr "Le client a confirmé la fin du travail — paiement attendu sous 24 heures"
 
-#: requests_offers/services.py:417
+#: requests_offers/services.py:439
 msgid "طريقة الدفع غير صالحة."
 msgstr "Méthode de paiement invalide."
 
-#: requests_offers/services.py:426
+#: requests_offers/services.py:448
 msgid "لا يمكن تأكيد الدفع في هذه المرحلة."
 msgstr "Impossible de confirmer le paiement à cette étape."
 
-#: requests_offers/services.py:429
+#: requests_offers/services.py:451
 msgid "انتهت مهلة 24 ساعة لإرسال الدفع"
 msgstr "Le délai de 24 heures pour effectuer le paiement a expiré"
 
-#: requests_offers/services.py:435
+#: requests_offers/services.py:459
 msgid "لتطبيقات الدفع يجب إدخال رقم العملية وإرفاق صورة إثبات الدفع."
 msgstr "Pour les applications de paiement, le numéro de transaction et une capture d'écran de preuve sont obligatoires."
 
-#: requests_offers/services.py:453
+#: requests_offers/services.py:480
 msgid "أكّد الزبون الدفع"
 msgstr "Le client a confirmé le paiement"
 
-#: requests_offers/services.py:457
+#: requests_offers/services.py:484
 msgid "انتهت مهلة 24 ساعة للدفع؛ تم فتح نزاع."
 msgstr "Le délai de 24 heures pour payer est écoulé ; un litige a été ouvert."
 
-#: requests_offers/services.py:461
+#: requests_offers/services.py:488
 msgid "أكّد الزبون أنه دفع — تحقّق من حسابك خلال 24 ساعة"
 msgstr "Le client indique avoir payé — vérifiez votre compte sous 24 heures"
 
-#: requests_offers/services.py:477
+#: requests_offers/services.py:504
 msgid "لا يمكن تأكيد استلام المبلغ قبل أن يؤكد الزبون الدفع."
 msgstr "Impossible de confirmer la réception avant que le client n'ait confirmé le paiement."
 
-#: requests_offers/services.py:480
+#: requests_offers/services.py:507
 msgid "انتهت مهلة 24 ساعة لتأكيد استلام المبلغ"
 msgstr "Le délai de 24 heures pour confirmer la réception a expiré"
 
-#: requests_offers/services.py:486
+#: requests_offers/services.py:513
 msgid "تأكيد استلام المبلغ من المزوّد"
 msgstr "Réception du paiement confirmée par le prestataire"
 
-#: requests_offers/services.py:489
+#: requests_offers/services.py:516
 msgid "انتهت مهلة 24 ساعة لتأكيد الاستلام؛ تم فتح نزاع."
 msgstr "Le délai de 24 heures pour confirmer la réception est écoulé ; un litige a été ouvert."
 
-#: requests_offers/services.py:493
+#: requests_offers/services.py:520
 msgid "أكّد المزوّد استلام المبلغ — اكتملت المهمة"
 msgstr "Le prestataire a confirmé la réception — mission terminée"
 
-#: requests_offers/services.py:516
+#: requests_offers/services.py:543
 msgid "انتهت مهلة الزبون دون تأكيد إتمام العمل أو الدفع"
 msgstr "Le délai du client a expiré sans confirmation du travail ni paiement"
 
-#: requests_offers/services.py:519
+#: requests_offers/services.py:546
 msgid "انتهت مهلة المزوّد (24 ساعة) دون تأكيد استلام المبلغ"
 msgstr "Le délai du prestataire (24 heures) a expiré sans confirmation de réception"
 
-#: requests_offers/services.py:530
+#: requests_offers/services.py:562
 msgid "لا يمكن فتح نزاع لهذه الحالة."
 msgstr "Impossible d'ouvrir un litige pour ce statut."
 
-#: requests_offers/views.py:65
+#: requests_offers/services.py:565
+msgid "سبب النزاع مطلوب."
+msgstr "Le motif du litige est obligatoire."
+
+#: requests_offers/services.py:567
+msgid "سبب النزاع طويل جداً (الحد الأقصى 500 حرف)."
+msgstr "Le motif du litige est trop long (500 caractères maximum)."
+
+#: requests_offers/views.py:72
 msgid "تم نشر طلبك."
 msgstr "Votre demande a été publiée."
 
-#: requests_offers/views.py:102
+#: requests_offers/views.py:125
 msgid "تم إرسال العرض."
 msgstr "Offre envoyée."
 
-#: requests_offers/views.py:106
+#: requests_offers/views.py:129
 msgid "تحقق من بيانات العرض."
 msgstr "Vérifiez les informations de l'offre."
 
-#: requests_offers/views.py:118
+#: requests_offers/views.py:141
 msgid "تم تعديل العرض."
 msgstr "Offre modifiée."
 
-#: requests_offers/views.py:130
+#: requests_offers/views.py:153
 msgid "تم قبول العرض وإنشاء المهمة."
 msgstr "Offre acceptée et mission créée."
 
-#: requests_offers/views.py:182
+#: requests_offers/views.py:205
 msgid "تحقق من بيانات الدفع."
 msgstr "Vérifiez les informations de paiement."
 
-#: requests_offers/views.py:184
+#: requests_offers/views.py:207
 msgid "تم تسجيل أنك دفعت — بانتظار تأكيد المزوّد استلام المبلغ."
 msgstr "Paiement enregistré — en attente de la confirmation de réception du prestataire."
 
-#: requests_offers/views.py:188
+#: requests_offers/views.py:211
 msgid "تم تأكيد استلام المبلغ — اكتملت المهمة."
 msgstr "Réception confirmée — mission terminée."
 
-#: requests_offers/views.py:195
-msgid "إجراء غير صالح."
-msgstr "Action invalide."
-
-#: requests_offers/views.py:196
+#: requests_offers/views.py:219
 msgid "تم تحديث حالة المهمة."
 msgstr "Statut de la mission mis à jour."
 
@@ -1772,10 +1940,6 @@ msgstr "Avis signalé supprimé"
 #: reviews/models.py:113 templates/dashboard/report_detail.html:63
 msgid "عولج بواسطة"
 msgstr "Traité par"
-
-#: reviews/models.py:115
-msgid "تاريخ المعالجة"
-msgstr "Date de traitement"
 
 #: reviews/models.py:121
 msgid "بلاغ"
@@ -1911,22 +2075,220 @@ msgid "يرجى كتابة سبب البلاغ."
 msgstr "Veuillez indiquer le motif du signalement."
 
 #: templates/accounts/login.html:3 templates/accounts/login.html:7
-#: templates/accounts/register.html:19 templates/components/header.html:20
+#: templates/accounts/register.html:28 templates/components/header.html:20
 msgid "تسجيل الدخول"
 msgstr "Connexion"
 
-#: templates/accounts/login.html:19
+#: templates/accounts/login.html:20
 msgid "دخول"
 msgstr "Se connecter"
 
-#: templates/accounts/login.html:20
+#: templates/accounts/login.html:21
 msgid "ليس لديك حساب؟"
 msgstr "Vous n'avez pas de compte ?"
 
-#: templates/accounts/login.html:20 templates/accounts/register.html:3
+#: templates/accounts/login.html:21 templates/accounts/register.html:3
 #: templates/accounts/register.html:7
 msgid "إنشاء حساب"
 msgstr "Créer un compte"
+
+#: templates/accounts/privacy_center.html:3
+#: templates/accounts/privacy_center.html:8 templates/accounts/profile.html:23
+msgid "بياناتي وخصوصيتي"
+msgstr "Mes données et ma confidentialité"
+
+#: templates/accounts/privacy_center.html:9 templates/base.html:40
+msgid "سياسة الخصوصية"
+msgstr "Politique de confidentialité"
+
+#: templates/accounts/privacy_center.html:13
+msgid "تعديل بياناتي الشخصية"
+msgstr "Modifier mes informations personnelles"
+
+#: templates/accounts/privacy_center.html:14
+msgid "رقم هاتفك محفوظ لاستخدامه في تسجيل الدخول: "
+msgstr "Votre numéro de téléphone est conservé pour la connexion : "
+
+#: templates/accounts/privacy_center.html:14
+msgid "تاريخ الموافقة على الخصوصية:"
+msgstr "Date du consentement à la confidentialité :"
+
+#: templates/accounts/privacy_center.html:25
+#: templates/dashboard/category_list.html:69
+msgid "حفظ التعديلات"
+msgstr "Enregistrer les modifications"
+
+#: templates/accounts/privacy_center.html:31
+msgid "حق الوصول وتنزيل بياناتك"
+msgstr "Droit d'accès et de téléchargement de vos données"
+
+#: templates/accounts/privacy_center.html:32
+msgid "يمكنك تنزيل نسخة كاملة من بياناتك الشخصية (الحساب، الملف المهني، الطلبات، العروض، التقييمات) بصيغة JSON. لا تشمل هذه النسخة كلمة المرور أو بيانات المستخدمين الآخرين."
+msgstr "Vous pouvez télécharger une copie complète de vos données personnelles (compte, profil professionnel, demandes, offres, avis) au format JSON. Cette copie n'inclut ni votre mot de passe ni les données des autres utilisateurs."
+
+#: templates/accounts/privacy_center.html:33
+msgid "تنزيل نسخة بياناتي (JSON)"
+msgstr "Télécharger une copie de mes données (JSON)"
+
+#: templates/accounts/privacy_center.html:37
+msgid "حق حذف الحساب"
+msgstr "Droit à la suppression du compte"
+
+#: templates/accounts/privacy_center.html:40
+msgid "لديك طلب حذف حساب قيد مراجعة الإدارة."
+msgstr "Vous avez une demande de suppression de compte en cours d'examen par l'administration."
+
+#: templates/accounts/privacy_center.html:41
+msgid "تاريخ الطلب:"
+msgstr "Date de la demande :"
+
+#: templates/accounts/privacy_center.html:44
+msgid "إلغاء طلب الحذف والاحتفاظ بحسابي"
+msgstr "Annuler la demande de suppression et conserver mon compte"
+
+#: templates/accounts/privacy_center.html:48
+msgid "عند حذف حسابك ستُحذف بياناتك الشخصية أو تُحذف هويتك منها (استبدال الاسم والرقم وتعطيل الحساب) مع الالتزام بحفظ سجلات المهام والمدفوعات اللازمة قانوناً. لا يمكن التراجع بعد تنفيذ الحذف من الإدارة."
+msgstr "Lors de la suppression de votre compte, vos données personnelles seront supprimées ou anonymisées (remplacement du nom et du numéro et désactivation du compte), tout en conservant les registres de missions et de paiements exigés par la loi. L'action est irréversible une fois la suppression exécutée par l'administration."
+
+#: templates/accounts/privacy_center.html:52
+msgid "كلمة المرور الحالية (لتأكيد هويتك)"
+msgstr "Mot de passe actuel (pour confirmer votre identité)"
+
+#: templates/accounts/privacy_center.html:56
+msgid "سبب الحذف (اختياري)"
+msgstr "Motif de la suppression (facultatif)"
+
+#: templates/accounts/privacy_center.html:60
+msgid "طلب حذف حسابي"
+msgstr "Demander la suppression de mon compte"
+
+#: templates/accounts/privacy_center.html:66
+msgid "سجل طلبات الحذف"
+msgstr "Historique des demandes de suppression"
+
+#: templates/accounts/privacy_policy.html:3
+msgid "سياسة الخصوصية وحماية البيانات"
+msgstr "Politique de confidentialité et protection des données"
+
+#: templates/accounts/privacy_policy.html:7
+msgid "سياسة الخصوصية وحماية البيانات الشخصية"
+msgstr "Politique de confidentialité et protection des données personnelles"
+
+#: templates/accounts/privacy_policy.html:8
+msgid "منصة خدمتي ملتزمة باحترام القانون الموريتاني رقم 2017-020 المتعلق بحماية الأشخاص تجاه معالجة المعطيات ذات الطابع الشخصي ومتطلبات السلطة الوطنية لحماية المعطيات (APD)."
+msgstr "La plateforme Khidmeti s'engage à respecter la loi mauritanienne n° 2017-020 relative à la protection des personnes contre le traitement des données à caractère personnel et les exigences de l'Autorité de Protection des Données à caractère personnel (APD)."
+
+#: templates/accounts/privacy_policy.html:11
+msgid "1. المسؤول عن المعالجة"
+msgstr "1. Responsable du traitement"
+
+#: templates/accounts/privacy_policy.html:12
+msgid "إدارة منصة خدمتي (موريتانيا) هي المسؤولة عن معالجة بياناتك الشخصية عبر المنصة. لأي استفسار يتعلق بحماية البيانات أو لتقديم شكوى، تواصل معنا عبر صفحة التواصل الرسمية أو البريد الإلكتروني للدعم المنشور على المنصة."
+msgstr "La direction de la plateforme Khidmeti (Mauritanie) est responsable du traitement de vos données personnelles sur la plateforme. Pour toute question relative à la protection des données ou pour déposer une réclamation, contactez-nous via la page de contact officielle ou l'adresse e-mail d'assistance publiée sur la plateforme."
+
+#: templates/accounts/privacy_policy.html:16
+msgid "2. تقليل جمع البيانات والغرض منها"
+msgstr "2. Minimisation de la collecte des données et finalité"
+
+#: templates/accounts/privacy_policy.html:17
+msgid "نجمع الحد الأدنى من البيانات اللازمة فقط لتشغيل الخدمة:"
+msgstr "Nous ne collectons que le minimum de données nécessaire au fonctionnement du service :"
+
+#: templates/accounts/privacy_policy.html:19
+msgid "رقم الهاتف الموريتاني والاسم لإنشاء الحساب والتواصل بشأن الخدمة."
+msgstr "Le numéro de téléphone mauritanien et le nom pour créer le compte et communiquer au sujet du service."
+
+#: templates/accounts/privacy_policy.html:20
+msgid "المدينة والمقاطعة والحي الاختياري ومجال الخدمة لعرض النتائج القريبة منك (لا نتتبع موقعك الجغرافي الدقيق تلقائياً)."
+msgstr "La ville, le département (moughataa), le quartier (facultatif) et le domaine d'activité pour afficher les résultats proches de vous (aucune géolocalisation précise automatique)."
+
+#: templates/accounts/privacy_policy.html:21
+msgid "وثيقة الهوية والشهادة المهنية للمزوّد تُجمعان حصرياً لغرض التحقق من الهوية ولا تُعرضان للعموم أبداً."
+msgstr "La pièce d'identité et le diplôme professionnel du prestataire sont collectés exclusivement à des fins de vérification d'identité et ne sont jamais affichés publiquement."
+
+#: templates/accounts/privacy_policy.html:22
+msgid "لقطات شاشة إثبات الدفع تُستخدم فقط للتحقق من الدفع المباشر بين الزبون والمزوّد أو لحل النزاعات."
+msgstr "Les captures d'écran de preuve de paiement servent uniquement à vérifier le paiement direct entre le client et le prestataire ou à résoudre les litiges."
+
+#: templates/accounts/privacy_policy.html:23
+msgid "رسائل الدردشة والتقييمات لإتمام التعاملات وضمان الأمان على المنصة."
+msgstr "Les messages de discussion et les avis pour réaliser les échanges et assurer la sécurité sur la plateforme."
+
+#: templates/accounts/privacy_policy.html:25
+msgid "لا نبيع بياناتك ولا نؤجرها لأي طرف ثالث، ولا نستخدم أدوات تتبع إعلانية."
+msgstr "Nous ne vendons ni ne louons vos données à des tiers et n'utilisons aucun outil de pistage publicitaire."
+
+#: templates/accounts/privacy_policy.html:29
+msgid "3. من يطّلع على بياناتك"
+msgstr "3. Qui peut consulter vos données"
+
+#: templates/accounts/privacy_policy.html:31
+msgid "الزوّار والعموم يرون ملف المزوّد العام (الاسم، المهنة، المدينة، التقييمات، الصور) فقط."
+msgstr "Les visiteurs et le public voient uniquement le profil public du prestataire (nom, métier, ville, avis, photos)."
+
+#: templates/accounts/privacy_policy.html:32
+msgid "رقم الهاتف وزر واتساب لا يظهران لطرفي التعامل إلا بعد قبول العرض، ولا يظهران بعد إلغاء المهمة."
+msgstr "Le numéro de téléphone et le bouton WhatsApp n'apparaissent pour les parties à l'échange qu'après l'acceptation de l'offre, et disparaissent après l'annulation de la mission."
+
+#: templates/accounts/privacy_policy.html:33
+msgid "العروض المرسلة على الطلب لا تُعرض كاملة إلا لصاحب الطلب، ويرى كل مزوّد عرضه الخاص فقط."
+msgstr "Les offres envoyées sur une demande ne sont affichées en totalité que pour le demandeur ; chaque prestataire ne voit que sa propre offre."
+
+#: templates/accounts/privacy_policy.html:34
+msgid "وثائق التوثيق وإثباتات الدفع محمية بصلاحيات وصول وتُخزّن في مسارات خاصة غير مكشوفة بروابط مباشرة للعموم."
+msgstr "Les documents de vérification et les preuves de paiement sont protégés par des contrôles d'accès et stockés dans des chemins privés non exposés par des liens publics directs."
+
+#: templates/accounts/privacy_policy.html:35
+msgid "يقتصر وصول فريق الإدارة على البيانات اللازمة لمراجعة التوثيق وإدارة الحسابات وحل النزاعات المفتوحة فقط."
+msgstr "L'accès de l'équipe d'administration se limite aux données nécessaires à la vérification des dossiers, à la gestion des comptes et à la résolution des litiges ouverts."
+
+#: templates/accounts/privacy_policy.html:40
+msgid "4. الحفظ والأمن"
+msgstr "4. Conservation et sécurité"
+
+#: templates/accounts/privacy_policy.html:41
+msgid "كلمات المرور تُحفظ مشفّرة (مجزأة) ولا يطّلع عليها أحد. تُفعّل الاتصالات المشفرة عبر HTTPS في بيئة الإنتاج، مع حماية ضد الهجمات (CSRF وXSS وSQL injection) ومراقبة محاولات الدخول وتعليق الحسابات المخالفة."
+msgstr "Les mots de passe sont stockés de manière chiffrée (hachée) et ne sont consultables par personne. Les communications chiffrées via HTTPS sont activées en production, avec protection contre les attaques (CSRF, XSS et injection SQL), surveillance des tentatives de connexion et suspension des comptes en infraction."
+
+#: templates/accounts/privacy_policy.html:42
+msgid "نحتفظ بالبيانات طالما كان الحساب نشطاً أو للمدة اللازمة للوفاء بالالتزامات القانونية وحفظ سجل المعاملات المالي والنزاعات. عند حذف الحساب، تُحذف البيانات الشخصية نهائياً أو تُعمّم (إزالة الهوية واستبدال الرقم والاسم) مع الإبقاء فقط على الإحصائيات غير المعرّفة وسجل المهام القانوني."
+msgstr "Nous conservons les données tant que le compte est actif ou pendant la durée nécessaire au respect des obligations légales et à la conservation des registres financiers et des litiges. Lors de la suppression du compte, les données personnelles sont supprimées définitivement ou anonymisées (suppression de l'identité et remplacement du numéro et du nom), en ne conservant que les statistiques non identifiantes et le registre légal des missions."
+
+#: templates/accounts/privacy_policy.html:46
+msgid "5. ملفات الارتباط (Cookies)"
+msgstr "5. Cookies"
+
+#: templates/accounts/privacy_policy.html:47
+msgid "تستخدم المنصة فقط ملفات ارتباط تقنية ضرورية لتشغيل الموقع: ملف الجلسة (sessionid) لتسجيل الدخول، وملف الحماية (csrftoken) لحماية النماذج، وملف اللغة (khidmeti_language) لحفظ اختيارك بين العربية والفرنسية. لا توجد ملفات تتبع إشهارية."
+msgstr "La plateforme n'utilise que des cookies techniques strictement nécessaires au fonctionnement du site : le cookie de session (sessionid) pour la connexion, le cookie de protection (csrftoken) pour sécuriser les formulaires, et le cookie de langue (khidmeti_language) pour mémoriser votre choix entre l'arabe et le français. Il n'y a aucun cookie de pistage publicitaire."
+
+#: templates/accounts/privacy_policy.html:51
+msgid "6. حقوقك على بياناتك"
+msgstr "6. Vos droits sur vos données"
+
+#: templates/accounts/privacy_policy.html:52
+msgid "يمنحك القانون 2017-020 حقوق الوصول إلى بياناتك، وتصحيحها، وطلب حذف حسابك وبياناتك، والاعتراض على معالجتها غير المبررة، وسحب موافقتك:"
+msgstr "La loi n° 2017-020 vous accorde les droits d'accès à vos données, de rectification, de demande de suppression de votre compte et de vos données, d'opposition à un traitement non justifié et de retrait de votre consentement :"
+
+#: templates/accounts/privacy_policy.html:54
+msgid "تحديث الاسم واللغة المفضلة مباشرة من مركز الخصوصية."
+msgstr "Mettez à jour votre nom et votre langue préférée directement depuis le centre de confidentialité."
+
+#: templates/accounts/privacy_policy.html:55
+msgid "تحميل نسخة كاملة من بياناتك بصيغة JSON قابلة للقراءة في أي وقت."
+msgstr "Télécharger à tout moment une copie complète de vos données au format JSON lisible."
+
+#: templates/accounts/privacy_policy.html:56
+msgid "تقديم طلب حذف حساب من مركز الخصوصية (مع تأكيد كلمة المرور)، ويمكنك إلغاء الطلب طالما لم تتم مراجعته."
+msgstr "Soumettre une demande de suppression de compte depuis le centre de confidentialité (avec confirmation du mot de passe), et l'annuler tant qu'elle n'a pas été traitée."
+
+#: templates/accounts/privacy_policy.html:57
+msgid "كما يمكنك التظلم لدى السلطة الوطنية لحماية المعطيات ذات الطابع الشخصي (APD) في موريتانيا إذا رأيت أن حقوقك لم تُحترم."
+msgstr "Vous pouvez également introduire une réclamation auprès de l'Autorité de Protection des Données à caractère personnel (APD) en Mauritanie si vous estimez que vos droits n'ont pas été respectés."
+
+#: templates/accounts/privacy_policy.html:59
+msgid "الانتقال إلى مركز الخصوصية وبياناتي"
+msgstr "Aller au centre de confidentialité et à mes données"
 
 #: templates/accounts/profile.html:3 templates/accounts/profile.html:7
 #: templates/components/bottom_bar.html:6 templates/components/header.html:15
@@ -1952,20 +2314,24 @@ msgstr "Profil prestataire"
 msgid "طلباتي"
 msgstr "Mes demandes"
 
-#: templates/accounts/profile.html:24 templates/dashboard/base_dashboard.html:3
+#: templates/accounts/profile.html:25 templates/dashboard/base_dashboard.html:3
 #: templates/dashboard/base_dashboard.html:9 templates/dashboard/index.html:3
 msgid "لوحة الإدارة"
 msgstr "Tableau de bord"
 
-#: templates/accounts/profile.html:28
+#: templates/accounts/profile.html:29
 msgid "تسجيل الخروج"
 msgstr "Déconnexion"
 
-#: templates/accounts/register.html:18
+#: templates/accounts/register.html:16
+msgid "قراءة سياسة الخصوصية"
+msgstr "Lire la politique de confidentialité"
+
+#: templates/accounts/register.html:27
 msgid "إنشاء الحساب"
 msgstr "Créer le compte"
 
-#: templates/accounts/register.html:19
+#: templates/accounts/register.html:28
 msgid "لديك حساب؟"
 msgstr "Vous avez déjà un compte ?"
 
@@ -1986,7 +2352,7 @@ msgstr "Aller au contenu"
 msgid "خدمتي — خدمات قريبة منك"
 msgstr "Khidmeti — des services près de chez vous"
 
-#: templates/base.html:39 templates/style_guide.html:4
+#: templates/base.html:41 templates/style_guide.html:4
 #: templates/style_guide.html:8
 msgid "دليل الأنماط"
 msgstr "Guide de style"
@@ -2028,11 +2394,13 @@ msgstr "Passer en arabe"
 msgid "التنقل بين الصفحات"
 msgstr "Navigation entre les pages"
 
-#: templates/components/pagination.html:6
+#: templates/components/pagination.html:6 templates/profiles/search.html:156
+#: templates/profiles/search.html:158
 msgid "السابق"
 msgstr "Précédent"
 
-#: templates/components/pagination.html:9
+#: templates/components/pagination.html:9 templates/profiles/search.html:162
+#: templates/profiles/search.html:164
 msgid "التالي"
 msgstr "Suivant"
 
@@ -2102,10 +2470,6 @@ msgstr "Nom de la catégorie"
 msgid "رمز الأيقونة"
 msgstr "Nom de l'icône"
 
-#: templates/dashboard/category_list.html:69
-msgid "حفظ التعديلات"
-msgstr "Enregistrer les modifications"
-
 #: templates/dashboard/category_list.html:73
 msgid "المهن ضمن هذا التصنيف"
 msgstr "Métiers de cette catégorie"
@@ -2161,7 +2525,7 @@ msgstr "Montant convenu"
 #: templates/requests_offers/_payment_card.html:45
 #: templates/requests_offers/mission_detail.html:12
 #: templates/requests_offers/request_detail.html:13
-#: templates/requests_offers/request_detail.html:50
+#: templates/requests_offers/request_detail.html:53
 msgid "أوقية"
 msgstr "MRU"
 
@@ -2258,22 +2622,22 @@ msgid "لا توجد رسائل متبادلة لهذا الطلب."
 msgstr "Aucun message échangé pour cette demande."
 
 #: templates/dashboard/dispute_detail.html:120
-#: templates/requests_offers/mission_detail.html:55
+#: templates/requests_offers/mission_detail.html:57
 msgid "الجدول الزمني للحالات"
 msgstr "Historique des états"
 
 #: templates/dashboard/dispute_detail.html:126
-#: templates/requests_offers/mission_detail.html:61
+#: templates/requests_offers/mission_detail.html:63
 msgid "من"
 msgstr "de"
 
 #: templates/dashboard/dispute_detail.html:130
-#: templates/requests_offers/mission_detail.html:65
+#: templates/requests_offers/mission_detail.html:67
 msgid "النظام"
 msgstr "Système"
 
 #: templates/dashboard/dispute_detail.html:135
-#: templates/requests_offers/mission_detail.html:70
+#: templates/requests_offers/mission_detail.html:72
 msgid "لا يوجد سجل بعد."
 msgstr "Aucun historique pour le moment."
 
@@ -2537,7 +2901,7 @@ msgid "حالة الطلب"
 msgstr "Statut de la demande"
 
 #: templates/dashboard/request_list.html:21
-#: templates/dashboard/user_list.html:22
+#: templates/dashboard/user_list.html:23
 msgid "تصفية"
 msgstr "Filtrer"
 
@@ -2551,7 +2915,7 @@ msgid "إجراء"
 msgstr "Action"
 
 #: templates/dashboard/request_list.html:58
-#: templates/requests_offers/mission_detail.html:40
+#: templates/requests_offers/mission_detail.html:42
 #: templates/style_guide.html:38
 msgid "إلغاء"
 msgstr "Annuler"
@@ -2634,30 +2998,51 @@ msgid "لا يملك هذا الحساب سجلاً تجارياً؛ سيتم ح
 msgstr "Ce compte n'a aucun historique commercial ; il sera définitivement supprimé avec ses fichiers téléversés."
 
 #: templates/dashboard/user_detail.html:118
+#: templates/dashboard/user_detail.html:134
 msgid "تنفيذ الحذف"
 msgstr "Confirmer la suppression"
 
-#: templates/dashboard/user_detail.html:129
+#: templates/dashboard/user_detail.html:127
+msgid "طلبات حذف الحساب (حق الحذف)"
+msgstr "Demandes de suppression de compte (droit à l'effacement)"
+
+#: templates/dashboard/user_detail.html:130
+msgid "طلب معلّق بتاريخ"
+msgstr "Demande en attente datée du"
+
+#: templates/dashboard/user_detail.html:133
+msgid "ملاحظة الإدارة (مطلوبة عند الرفض)"
+msgstr "Note de l'administration (requise en cas de refus)"
+
+#: templates/dashboard/user_detail.html:135
+msgid "رفض الطلب"
+msgstr "Refuser la demande"
+
+#: templates/dashboard/user_detail.html:139
+msgid "لا توجد طلبات حذف معلّقة لهذا الحساب."
+msgstr "Aucune demande de suppression en attente pour ce compte."
+
+#: templates/dashboard/user_detail.html:158
 msgid "سجل الإجراءات الإدارية"
 msgstr "Historique des actions administratives"
 
-#: templates/dashboard/user_detail.html:138
+#: templates/dashboard/user_detail.html:167
 msgid "بواسطة"
 msgstr "Par"
 
-#: templates/dashboard/user_detail.html:138
+#: templates/dashboard/user_detail.html:167
 msgid "مسؤول محذوف"
 msgstr "Administrateur supprimé"
 
-#: templates/dashboard/user_detail.html:141
+#: templates/dashboard/user_detail.html:170
 msgid "لا توجد إجراءات إدارية مسجّلة."
 msgstr "Aucune action administrative enregistrée."
 
-#: templates/dashboard/user_detail.html:148
+#: templates/dashboard/user_detail.html:177
 msgid "البلاغات المقدّمة ضد هذا الحساب"
 msgstr "Signalements déposés contre ce compte"
 
-#: templates/dashboard/user_detail.html:159
+#: templates/dashboard/user_detail.html:188
 msgid "لا توجد بلاغات ضد هذا الحساب."
 msgstr "Aucun signalement contre ce compte."
 
@@ -2669,24 +3054,24 @@ msgstr "Gestion des utilisateurs"
 msgid "بحث بالاسم أو رقم الهاتف"
 msgstr "Rechercher par nom ou numéro de téléphone"
 
-#: templates/dashboard/user_list.html:17 templates/dashboard/user_list.html:50
+#: templates/dashboard/user_list.html:17 templates/dashboard/user_list.html:51
 msgid "غير نشط"
 msgstr "Inactif"
 
-#: templates/dashboard/user_list.html:33
+#: templates/dashboard/user_list.html:34
 #: templates/dashboard/verification_detail.html:12
 msgid "الهاتف"
 msgstr "Téléphone"
 
-#: templates/dashboard/user_list.html:55
+#: templates/dashboard/user_list.html:56
 msgid "إداري"
 msgstr "Administrateur"
 
-#: templates/dashboard/user_list.html:59
+#: templates/dashboard/user_list.html:60
 msgid "إدارة"
 msgstr "Gérer"
 
-#: templates/dashboard/user_list.html:62
+#: templates/dashboard/user_list.html:63
 msgid "لا يوجد مستخدمون مطابقون."
 msgstr "Aucun utilisateur correspondant."
 
@@ -3004,6 +3389,10 @@ msgstr "Enregistré"
 msgid "لا توجد نتائج. جرّب تغيير المدينة أو المهنة أو الفلاتر."
 msgstr "Aucun résultat. Essayez de changer la ville, le métier ou les filtres."
 
+#: templates/profiles/search.html:153
+msgid "صفحات النتائج"
+msgstr "Pages de résultats"
+
 #: templates/requests_offers/_payment_card.html:3
 msgid "الدفع المباشر"
 msgstr "Paiement direct"
@@ -3105,29 +3494,29 @@ msgstr "Ce paiement est en litige. Il ne sera jamais confirmé automatiquement e
 msgid "متابعة المهمة"
 msgstr "Suivi de la mission"
 
-#: templates/requests_offers/mission_detail.html:14
+#: templates/requests_offers/mission_detail.html:15
 msgid "واتساب"
 msgstr "WhatsApp"
 
-#: templates/requests_offers/mission_detail.html:16
+#: templates/requests_offers/mission_detail.html:18
 #: templates/requests_offers/request_detail.html:35
 msgid "مراسلة عبر الموقع"
 msgstr "Messagerie du site"
 
-#: templates/requests_offers/mission_detail.html:27
+#: templates/requests_offers/mission_detail.html:29
 msgid "إجراءات المهمة"
 msgstr "Actions de la mission"
 
-#: templates/requests_offers/mission_detail.html:30
+#: templates/requests_offers/mission_detail.html:32
 msgid "بدء التنفيذ"
 msgstr "Démarrer les travaux"
 
-#: templates/requests_offers/mission_detail.html:31
 #: templates/requests_offers/mission_detail.html:33
+#: templates/requests_offers/mission_detail.html:35
 msgid "تم التنفيذ"
 msgstr "Travaux terminés"
 
-#: templates/requests_offers/mission_detail.html:48
+#: templates/requests_offers/mission_detail.html:50
 msgid "فتح نزاع"
 msgstr "Ouvrir un litige"
 
@@ -3183,31 +3572,39 @@ msgstr "Contacter via WhatsApp"
 msgid "تفاصيل المهمة"
 msgstr "Détails de la mission"
 
-#: templates/requests_offers/request_detail.html:50
+#: templates/requests_offers/request_detail.html:42
+msgid "عروضك على هذا الطلب"
+msgstr "Vos offres sur cette demande"
+
+#: templates/requests_offers/request_detail.html:44
+msgid "لحماية الخصوصية، تُعرض العروض كاملة لصاحب الطلب فقط. ترى هنا عرضك الخاص إن أرسلته."
+msgstr "Pour protéger la confidentialité, les offres complètes ne sont affichées qu'au demandeur. Vous voyez ici votre propre offre si vous en avez envoyé une."
+
+#: templates/requests_offers/request_detail.html:53
 msgid "يوم"
 msgstr "jour"
 
-#: templates/requests_offers/request_detail.html:56
+#: templates/requests_offers/request_detail.html:59
 msgid "قبول العرض"
 msgstr "Accepter l'offre"
 
-#: templates/requests_offers/request_detail.html:60
+#: templates/requests_offers/request_detail.html:64
 msgid "لا توجد عروض بعد."
 msgstr "Aucune offre pour le moment."
 
-#: templates/requests_offers/request_detail.html:68
+#: templates/requests_offers/request_detail.html:73
 msgid "تعديل عرضك"
 msgstr "Modifier votre offre"
 
-#: templates/requests_offers/request_detail.html:68
+#: templates/requests_offers/request_detail.html:73
 msgid "أرسل عرضاً"
 msgstr "Envoyer une offre"
 
-#: templates/requests_offers/request_detail.html:74
+#: templates/requests_offers/request_detail.html:79
 msgid "حفظ التعديل"
 msgstr "Enregistrer les modifications"
 
-#: templates/requests_offers/request_detail.html:74
+#: templates/requests_offers/request_detail.html:79
 msgid "إرسال العرض"
 msgstr "Envoyer l'offre"
 

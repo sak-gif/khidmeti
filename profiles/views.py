@@ -3,12 +3,13 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.core.files.storage import default_storage
+from django.core.paginator import Paginator
 from django.http import FileResponse, Http404
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
-from django.views.static import serve as static_serve
 
 from catalog.models import City, Profession
 from .forms import GalleryItemForm, ProviderProfileForm, VerificationForm
@@ -43,6 +44,15 @@ def search_providers_view(request):
         "sort": request.GET.get("sort") or "proximity",
     }
     context = search_providers(**params)
+    paginator = Paginator(context["results"], 24)
+    page_obj = paginator.get_page(request.GET.get("page"))
+    query_params = request.GET.copy()
+    query_params.pop("page", None)
+    context["results"] = page_obj
+    context["page_obj"] = page_obj
+    context["paginator"] = paginator
+    context["total_count"] = paginator.count
+    context["querystring"] = query_params.urlencode()
     context["selected"] = params
     context["professions"] = Profession.objects.filter(is_active=True).order_by("order", "name")
     context["cities"] = City.objects.filter(is_active=True).order_by("name")
@@ -135,15 +145,58 @@ def verification_submit_view(request):
 @login_required
 @require_POST
 def toggle_favorite_view(request, provider_id):
+    get_object_or_404(ProviderProfile, pk=provider_id)
     toggle_favorite(user=request.user, provider_id=provider_id)
-    next_url = request.POST.get("next") or reverse("profiles:search")
+    candidate = request.POST.get("next") or ""
+    if (
+        candidate
+        and url_has_allowed_host_and_scheme(
+            url=candidate,
+            allowed_hosts={request.get_host()},
+            require_https=request.is_secure(),
+        )
+        and candidate.startswith("/")
+        and not candidate.startswith("//")
+    ):
+        next_url = candidate
+    else:
+        next_url = reverse("profiles:search")
     return redirect(next_url)
 
 
 def _serve_private_storage_file(relative_path):
     if not default_storage.exists(relative_path):
         raise Http404()
-    return FileResponse(default_storage.open(relative_path, "rb"))
+    from khidmeti.images import SAFE_INLINE_IMAGE_TYPES, file_extension
+
+    ext = file_extension(relative_path)
+    storage_file = default_storage.open(relative_path, "rb")
+    filename = relative_path.rsplit("/", 1)[-1]
+    if ext in SAFE_INLINE_IMAGE_TYPES:
+        response = FileResponse(
+            storage_file,
+            content_type=SAFE_INLINE_IMAGE_TYPES[ext],
+            as_attachment=False,
+            filename=filename,
+        )
+    elif ext == ".pdf":
+        response = FileResponse(
+            storage_file,
+            content_type="application/pdf",
+            as_attachment=True,
+            filename=filename,
+        )
+    else:
+        response = FileResponse(
+            storage_file,
+            content_type="application/octet-stream",
+            as_attachment=True,
+            filename=filename,
+        )
+    response["X-Content-Type-Options"] = "nosniff"
+    response["Cache-Control"] = "private, no-store"
+    response["Content-Security-Policy"] = "default-src 'none'; sandbox"
+    return response
 
 
 @login_required
@@ -180,6 +233,25 @@ def media_view(request, path):
         return protected_payment_proof_view(request, normalized)
     if normalized == "messages/images" or normalized.startswith("messages/images/"):
         return protected_message_image_view(request, normalized)
-    if not settings.DEBUG:
+    from khidmeti.images import SAFE_INLINE_IMAGE_TYPES, file_extension
+
+    if (
+        not settings.DEBUG
+        or file_extension(normalized) not in SAFE_INLINE_IMAGE_TYPES
+        or ".." in str(path or "").split("/")
+    ):
         raise Http404()
-    return static_serve(request, normalized, document_root=settings.MEDIA_ROOT)
+    from pathlib import Path
+
+    root = Path(settings.MEDIA_ROOT).resolve()
+    candidate = (root / normalized).resolve()
+    if root not in candidate.parents or not candidate.is_file():
+        raise Http404()
+    response = FileResponse(
+        candidate.open("rb"),
+        content_type=SAFE_INLINE_IMAGE_TYPES[file_extension(normalized)],
+        as_attachment=False,
+    )
+    response["X-Content-Type-Options"] = "nosniff"
+    response["Cache-Control"] = "public, max-age=86400"
+    return response

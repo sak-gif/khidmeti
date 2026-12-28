@@ -55,8 +55,37 @@ def _base_queryset():
     )
 
 
+def _safe_int(value, *, minimum=1):
+    if value in (None, ""):
+        return None
+    if isinstance(value, bool):
+        return None
+    try:
+        parsed = int(str(value).strip())
+    except (TypeError, ValueError):
+        return None
+    return parsed if parsed >= minimum else None
+
+
+def _safe_float(value, *, minimum=0.0):
+    if value in (None, "") or isinstance(value, bool):
+        return None
+    try:
+        parsed = float(str(value).strip())
+    except (TypeError, ValueError):
+        return None
+    if parsed != parsed or parsed in (float("inf"), float("-inf")) or parsed < minimum:
+        return None
+    return parsed
+
+
 def _apply_filters(qs, *, profession=None, q=None, moughataa=None, neighborhood=None,
                    min_rating=None, max_price=None, availability=None, verified=None):
+    moughataa_id = _safe_int(moughataa)
+    neighborhood_id = _safe_int(neighborhood)
+    min_rating_val = _safe_float(min_rating)
+    max_price_val = _safe_float(max_price)
+
     if profession:
         qs = qs.filter(Q(professions__slug=profession) | Q(professions__name__icontains=profession)).distinct()
     if q:
@@ -68,19 +97,19 @@ def _apply_filters(qs, *, profession=None, q=None, moughataa=None, neighborhood=
             | Q(professions__slug__icontains=q)
             | Q(professions__category__name__icontains=q)
         ).distinct()
-    if moughataa:
-        qs = qs.filter(moughataa_id=moughataa)
-    if neighborhood:
-        qs = qs.filter(neighborhood_id=neighborhood)
-    if min_rating:
-        qs = qs.filter(avg_rating__gte=min_rating)
-    if max_price:
+    if moughataa_id is not None:
+        qs = qs.filter(moughataa_id=moughataa_id)
+    if neighborhood_id is not None:
+        qs = qs.filter(neighborhood_id=neighborhood_id)
+    if min_rating_val is not None:
+        qs = qs.filter(avg_rating__gte=min_rating_val)
+    if max_price_val is not None:
         qs = qs.filter(
-            Q(starting_price__lte=max_price)
-            | Q(hourly_rate__lte=max_price)
-            | Q(daily_rate__lte=max_price)
+            Q(starting_price__lte=max_price_val)
+            | Q(hourly_rate__lte=max_price_val)
+            | Q(daily_rate__lte=max_price_val)
         )
-    if availability:
+    if availability in dict(ProviderProfile.Availability.choices):
         qs = qs.filter(availability=availability)
     if verified in ("1", "true", "True", True):
         qs = qs.filter(verification_status=ProviderProfile.VerificationStatus.VERIFIED)
@@ -152,12 +181,14 @@ def search_providers(*, user=None, city=None, profession="", q="", moughataa="",
         "professions": Profession.objects.filter(is_active=True).order_by("order", "name"),
         "cities": City.objects.filter(is_active=True).order_by("name"),
         "moughataas": Moughataa.objects.filter(city=origin).order_by("name") if origin else Moughataa.objects.none(),
-        "neighborhoods": Neighborhood.objects.filter(moughataa_id=moughataa).order_by("name") if moughataa else Neighborhood.objects.none(),
+        "neighborhoods": Neighborhood.objects.filter(moughataa_id=_safe_int(moughataa)).order_by("name") if _safe_int(moughataa) else Neighborhood.objects.none(),
     }
 
 
 def toggle_favorite(*, user, provider_id):
-    provider = ProviderProfile.objects.get(pk=provider_id)
+    provider = ProviderProfile.objects.filter(pk=_safe_int(provider_id, minimum=1)).first()
+    if not provider:
+        raise ProviderProfile.DoesNotExist
     fav = Favorite.objects.filter(user=user, provider=provider)
     if fav.exists():
         fav.delete()
@@ -172,10 +203,25 @@ def get_or_create_profile(user):
 
 
 def get_public_profile(pk):
-    return ProviderProfile.objects.select_related("user", "city", "moughataa", "neighborhood").prefetch_related("professions", "gallery_items").get(pk=pk)
+    from accounts.models import User
+    from accounts.services import active_suspension_q
+
+    clean_pk = _safe_int(pk)
+    if clean_pk is None:
+        raise ProviderProfile.DoesNotExist
+    suspended_ids = User.objects.filter(active_suspension_q()).values("pk")
+    return (
+        ProviderProfile.objects.filter(user__is_active=True)
+        .exclude(user_id__in=suspended_ids)
+        .select_related("user", "city", "moughataa", "neighborhood")
+        .prefetch_related("professions", "gallery_items")
+        .get(pk=clean_pk)
+    )
 
 
 def update_profile(*, user, data, photo=None):
+    from khidmeti.images import prepare_raster_upload
+
     profile = get_or_create_profile(user)
     fields = [
         "bio", "experience_years", "city", "moughataa", "neighborhood",
@@ -189,7 +235,7 @@ def update_profile(*, user, data, photo=None):
             profile.photo.delete(save=False)
         profile.photo = None
     elif photo:
-        profile.photo = photo
+        profile.photo = prepare_raster_upload(photo, max_side=1200, quality=85)
     profile.save()
     if "professions" in data:
         profile.professions.set(data["professions"])
@@ -197,8 +243,11 @@ def update_profile(*, user, data, photo=None):
 
 
 def add_gallery_item(*, user, image, description=""):
+    from khidmeti.images import prepare_raster_upload
+
     profile = get_or_create_profile(user)
-    return profile.gallery_items.create(image=image, description=(description or "").strip())
+    prepared = prepare_raster_upload(image, max_side=1600, quality=82)
+    return profile.gallery_items.create(image=prepared, description=(description or "").strip()[:255])
 
 
 def remove_gallery_item(*, user, item_id):
@@ -213,18 +262,21 @@ def remove_gallery_item(*, user, item_id):
 
 
 def submit_verification(*, user, id_document=None, diploma_document=None):
+    from khidmeti.images import prepare_verification_doc
+
     profile = get_or_create_profile(user)
     if not id_document and not profile.id_document:
         from django.core.exceptions import ValidationError
         from django.utils.translation import gettext_lazy as _
         raise ValidationError(_("يرجى رفع وثيقة الهوية."))
     if id_document:
-        profile.id_document = id_document
+        profile.id_document = prepare_verification_doc(id_document)
     if diploma_document:
-        profile.diploma_document = diploma_document
-    if profile.verification_status != ProviderProfile.VerificationStatus.VERIFIED:
+        profile.diploma_document = prepare_verification_doc(diploma_document)
+    if id_document or profile.verification_status != ProviderProfile.VerificationStatus.VERIFIED:
         profile.verification_status = ProviderProfile.VerificationStatus.PENDING
         profile.verification_note = ""
+        profile.verified_at = None
     profile.save()
     return profile
 
@@ -303,7 +355,14 @@ def is_verification_path(path):
 
 
 def user_can_view_private_file(user, path):
-    if not getattr(user, "is_authenticated", False):
+    from accounts.services import is_user_suspended
+
+    if (
+        not user
+        or not getattr(user, "is_authenticated", False)
+        or not user.is_active
+        or is_user_suspended(user)
+    ):
         return False
     if user.is_staff or user.is_superuser:
         return is_verification_path(path)

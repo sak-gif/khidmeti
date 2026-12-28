@@ -16,6 +16,7 @@
         <option value="suspended" {% if status_filter == 'suspended' %}selected{% endif %}>{% trans "معلّق" %}</option>
         <option value="inactive" {% if status_filter == 'inactive' %}selected{% endif %}>{% trans "غير نشط" %}</option>
         <option value="staff" {% if status_filter == 'staff' %}selected{% endif %}>{% trans "الإدارة" %}</option>
+        <option value="deletion" {% if status_filter == 'deletion' %}selected{% endif %}>{% trans "طلبات حذف الحساب" %}</option>
       </select>
     </div>
     <div class="col-5 col-md-2">

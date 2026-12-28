@@ -29,7 +29,7 @@
           {% if msg.image %}
           <div class="mb-2">
             <a href="{{ msg.image.url }}" target="_blank" rel="noopener">
-              <img src="{{ msg.image.url }}" alt="{% trans 'صورة في الرسالة' %}" loading="lazy" style="max-width:240px;width:100%;height:auto;border-radius:8px;">
+              <img src="{{ msg.image.url }}" alt="{% trans 'صورة في الرسالة' %}" loading="lazy" decoding="async" style="max-width:240px;width:100%;height:auto;border-radius:8px;">
             </a>
           </div>
           {% endif %}

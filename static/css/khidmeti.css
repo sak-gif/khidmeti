@@ -652,3 +652,142 @@ main .section:first-child {
     padding-bottom: 72px;
   }
 }
+
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img, svg, video {
+  max-width: 100%;
+}
+
+p, li, td, th, dd, dt, .alert, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+pre, code, a[href^="tel:"], a[href^="mailto:"] {
+  overflow-wrap: anywhere;
+}
+
+.form-control, .form-select {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.d-flex > .form-control, .d-flex > .form-select {
+  min-width: 0;
+}
+
+.row > *, .card-khidmeti, .card, .d-flex > * {
+  min-width: 0;
+}
+
+.card-khidmeti {
+  max-width: 100%;
+}
+
+.table-responsive {
+  width: 100%;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+.btn {
+  white-space: normal;
+  text-align: center;
+}
+
+.btn-sm {
+  min-height: 36px;
+}
+
+.bottom-bar {
+  gap: 2px;
+  padding-inline: 4px;
+}
+
+.bottom-bar a {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-inline: 2px;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+@media (max-width: 767.98px) {
+  .bottom-bar {
+    padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .bottom-bar a {
+    font-size: 13px;
+  }
+
+  body {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .site-header .container-khidmeti {
+    padding-block: 16px;
+    gap: 10px;
+  }
+
+  .header-top {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .card-khidmeti {
+    padding: 14px;
+  }
+
+  .card-khidmeti form.d-flex {
+    flex-wrap: wrap;
+  }
+
+  .card-khidmeti form.d-flex .form-control,
+  .card-khidmeti form.d-flex .form-select {
+    flex: 1 1 140px;
+    width: auto;
+  }
+
+  .card-khidmeti .d-flex.gap-2 {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 380px) {
+  .container-khidmeti {
+    padding-inline: 12px;
+  }
+
+  .bottom-bar a {
+    font-size: 12px;
+  }
+
+  .btn-sm {
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container-khidmeti {
+    padding-inline: 24px;
+  }
+}
+
+.privacy-policy h2 {
+  font-size: 20px;
+  margin-top: 24px;
+  margin-bottom: 10px;
+}
+
+.privacy-policy p, .privacy-policy li {
+  line-height: 1.85;
+}

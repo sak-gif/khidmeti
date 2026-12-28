@@ -11,14 +11,14 @@
           <p class="text-muted mb-1">{{ req.profession.name }}{% if req.city %} — {{ req.city.name }}{% endif %}{% if req.moughataa %} / {{ req.moughataa.name }}{% endif %}</p>
           <p class="mb-2">{{ req.description }}</p>
           {% if req.budget %}<p class="small mb-1">{% trans "الميزانية" %}: {{ req.budget }} {% trans "أوقية" %}</p>{% endif %}
-          {% if req.location_text %}<p class="small mb-1">{% trans "الموقع" %}: {{ req.location_text }}</p>{% endif %}
+          {% if location_visible and req.location_text %}<p class="small mb-1">{% trans "الموقع" %}: {{ req.location_text }}</p>{% endif %}
           {% if req.is_remote %}<p class="small mb-1">{% trans "يمكن تنفيذه عن بُعد" %}</p>{% endif %}
         </div>
         <span class="badge text-bg-secondary align-self-start">{{ req.get_status_display }}</span>
       </div>
       {% if req.images.all %}
       <div class="d-flex flex-wrap gap-2 mt-2">
-        {% for img in req.images.all %}<img src="{{ img.image.url }}" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:8px;">{% endfor %}
+        {% for img in req.images.all %}<img src="{{ img.image.url }}" alt="" loading="lazy" decoding="async" style="width:96px;height:96px;object-fit:cover;border-radius:8px;">{% endfor %}
       </div>
       {% endif %}
       {% if request.user == req.client and req.status == 'open' %}
@@ -39,14 +39,17 @@
 
     <div class="row g-3">
       <div class="col-lg-7">
-        <h2 class="h5">{% trans "العروض" %}</h2>
+        <h2 class="h5">{% if can_view_all_offers %}{% trans "العروض" %}{% else %}{% trans "عروضك على هذا الطلب" %}{% endif %}</h2>
+        {% if not can_view_all_offers %}
+        <p class="small text-muted">{% trans "لحماية الخصوصية، تُعرض العروض كاملة لصاحب الطلب فقط. ترى هنا عرضك الخاص إن أرسلته." %}</p>
+        {% endif %}
         <div class="d-grid gap-3">
           {% for offer in offers %}
           <div class="card-khidmeti">
             <div class="d-flex justify-content-between gap-2">
               <div>
                 <strong><a href="{% url 'profiles:detail' offer.provider_id %}">{{ offer.provider.user.name }}</a></strong>
-                <div class="small text-muted">{{ offer.provider.city.name }}</div>
+                {% if offer.provider.city %}<div class="small text-muted">{{ offer.provider.city.name }}</div>{% endif %}
                 <div class="mt-1">{{ offer.price }} {% trans "أوقية" %}{% if offer.duration_days %} — {{ offer.duration_days }} {% trans "يوم" %}{% endif %}</div>
                 {% if offer.message %}<p class="small mt-2 mb-0">{{ offer.message }}</p>{% endif %}
               </div>
@@ -57,7 +60,9 @@
             {% endif %}
           </div>
           {% empty %}
+          {% if can_view_all_offers %}
           <div class="empty-state"><p class="mb-0">{% trans "لا توجد عروض بعد." %}</p></div>
+          {% endif %}
           {% endfor %}
         </div>
       </div>

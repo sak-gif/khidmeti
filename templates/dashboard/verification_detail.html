@@ -24,7 +24,7 @@
       <h3 class="h6">{% trans "بطاقة التعريف الوطنية" %}</h3>
       {% if profile.id_document %}
         {% if id_is_image %}
-          <img src="{{ profile.id_document.url }}" alt="{% trans 'بطاقة التعريف' %}" class="img-fluid rounded border mb-2" style="max-height:360px;object-fit:contain;">
+          <img src="{{ profile.id_document.url }}" alt="{% trans 'بطاقة التعريف' %}" class="img-fluid rounded border mb-2" loading="lazy" decoding="async" style="max-height:360px;object-fit:contain;">
         {% endif %}
         <div><a class="btn btn-sm btn-outline-primary" href="{{ profile.id_document.url }}" target="_blank" rel="noopener">{% trans "فتح وثيقة التعريف" %}</a></div>
       {% else %}
@@ -37,7 +37,7 @@
       <h3 class="h6">{% trans "الشهادة أو الدبلوم (إن وُجد)" %}</h3>
       {% if profile.diploma_document %}
         {% if diploma_is_image %}
-          <img src="{{ profile.diploma_document.url }}" alt="{% trans 'الشهادة' %}" class="img-fluid rounded border mb-2" style="max-height:360px;object-fit:contain;">
+          <img src="{{ profile.diploma_document.url }}" alt="{% trans 'الشهادة' %}" class="img-fluid rounded border mb-2" loading="lazy" decoding="async" style="max-height:360px;object-fit:contain;">
         {% endif %}
         <div><a class="btn btn-sm btn-outline-primary" href="{{ profile.diploma_document.url }}" target="_blank" rel="noopener">{% trans "فتح الشهادة" %}</a></div>
       {% else %}

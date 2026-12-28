@@ -32,10 +32,19 @@ def _ensure_client(user):
         raise PermissionDenied("auth required")
 
 
+@transaction.atomic
 def create_request(*, client, data, files=None):
+    from khidmeti.images import MAX_REQUEST_IMAGES, prepare_raster_upload
+
     _ensure_client(client)
     if not data.get("title") or not data.get("description") or not data.get("profession"):
         raise ValidationError(_("يرجى تعبئة الحقول المطلوبة."))
+    file_list = list(files or [])
+    if len(file_list) > MAX_REQUEST_IMAGES:
+        raise ValidationError(_("الحد الأقصى %(count)d صور لكل طلب.") % {"count": MAX_REQUEST_IMAGES})
+    prepared_files = [
+        prepare_raster_upload(f, max_side=1600, quality=82) for f in file_list
+    ]
     profession = data["profession"]
     if not isinstance(profession, Profession):
         profession = Profession.objects.get(pk=profession)
@@ -59,7 +68,7 @@ def create_request(*, client, data, files=None):
         expires_at=timezone.now() + timedelta(days=REQUEST_EXPIRY_DAYS),
     )
 
-    for f in (files or []):
+    for f in prepared_files:
         RequestImage.objects.create(request=req, image=f)
 
     providers = ProviderProfile.objects.filter(professions=profession, user__is_active=True).exclude(user=client)
@@ -173,31 +182,44 @@ def cancel_request(*, client, req, reason=""):
     return req
 
 
+@transaction.atomic
 def cancel_mission(*, user, mission, reason=""):
-    if user.id not in (mission.client_id, mission.provider.user_id):
+    locked = _lock_mission(mission.pk)
+    if user.id not in (locked.client_id, locked.provider.user_id):
         raise PermissionDenied("not participant")
-    if mission.status != Mission.Status.ASSIGNED:
+    if locked.status != Mission.Status.ASSIGNED:
         raise ValidationError(_("لا يمكن الإلغاء بعد بدء التنفيذ. استخدم نزاعاً."))
-    mission.status = Mission.Status.CANCELLED
-    mission.cancelled_at = timezone.now()
-    mission.cancellation_reason = (reason or "").strip()
-    mission.save(update_fields=["status", "cancelled_at", "cancellation_reason", "updated_at"])
-    MissionStatusHistory.objects.create(mission=mission, from_status=Mission.Status.ASSIGNED, to_status=Mission.Status.CANCELLED, changed_by=user, note=mission.cancellation_reason)
-    mission.request.status = Request.Status.CANCELLED
-    mission.request.save(update_fields=["status", "updated_at"])
+    reason_text = (reason or "").strip()
+    if not reason_text:
+        raise ValidationError(_("سبب الإلغاء مطلوب."))
+    reason_text = reason_text[:500]
+    now = timezone.now()
+    locked.status = Mission.Status.CANCELLED
+    locked.cancelled_at = now
+    locked.cancellation_reason = reason_text
+    locked.save(update_fields=["status", "cancelled_at", "cancellation_reason", "updated_at"])
+    MissionStatusHistory.objects.create(mission=locked, from_status=Mission.Status.ASSIGNED, to_status=Mission.Status.CANCELLED, changed_by=user, note=reason_text)
+    Request.objects.filter(pk=locked.request_id).update(status=Request.Status.CANCELLED, updated_at=now)
+    mission.status = locked.status
+    mission.cancelled_at = now
+    mission.cancellation_reason = reason_text
     return mission
 
 
+@transaction.atomic
 def start_mission(*, user, mission):
-    if user.id != mission.provider.user_id:
+    locked = _lock_mission(mission.pk)
+    if user.id != locked.provider.user_id:
         raise PermissionDenied("not provider")
-    if mission.status != Mission.Status.ASSIGNED:
+    if locked.status != Mission.Status.ASSIGNED:
         raise ValidationError(_("لا يمكن بدء هذه المهمة."))
-    from_status = mission.status
-    mission.status = Mission.Status.IN_PROGRESS
-    mission.started_at = timezone.now()
-    mission.save(update_fields=["status", "started_at", "updated_at"])
-    MissionStatusHistory.objects.create(mission=mission, from_status=from_status, to_status=mission.status, changed_by=user)
+    now = timezone.now()
+    locked.status = Mission.Status.IN_PROGRESS
+    locked.started_at = now
+    locked.save(update_fields=["status", "started_at", "updated_at"])
+    MissionStatusHistory.objects.create(mission=locked, from_status=Mission.Status.ASSIGNED, to_status=Mission.Status.IN_PROGRESS, changed_by=user)
+    mission.status = locked.status
+    mission.started_at = now
     return mission
 
 
@@ -430,12 +452,17 @@ def client_mark_paid(*, user, mission, method, transaction_reference="", proof_i
             expired = True
         else:
             reference = (transaction_reference or "").strip()
+            ref_max = Payment._meta.get_field("transaction_reference").max_length or 255
+            reference = reference[:ref_max]
             if method != Payment.Method.CASH:
                 if not reference or not proof_image:
                     raise ValidationError(_("لتطبيقات الدفع يجب إدخال رقم العملية وإرفاق صورة إثبات الدفع."))
+                from khidmeti.images import prepare_raster_upload
+
+                prepared_proof = prepare_raster_upload(proof_image, max_side=2000, quality=85)
                 payment.method = method
                 payment.transaction_reference = reference
-                payment.proof_image = proof_image
+                payment.proof_image = prepared_proof
             else:
                 payment.method = Payment.Method.CASH
                 payment.transaction_reference = ""
@@ -526,10 +553,20 @@ def dispute_mission(*, user, mission, reason=""):
     locked = _lock_mission(mission.pk)
     if user.id not in (locked.client_id, locked.provider.user_id):
         raise PermissionDenied("not participant")
-    if locked.status in (Mission.Status.CANCELLED, Mission.Status.RATED, Mission.Status.DISPUTED):
+    if locked.status not in (
+        Mission.Status.IN_PROGRESS,
+        Mission.Status.AWAITING_CONFIRMATION,
+        Mission.Status.AWAITING_PAYMENT,
+        Mission.Status.COMPLETED,
+    ):
         raise ValidationError(_("لا يمكن فتح نزاع لهذه الحالة."))
+    reason_text = (reason or "").strip()
+    if not reason_text:
+        raise ValidationError(_("سبب النزاع مطلوب."))
+    if len(reason_text) > 500:
+        raise ValidationError(_("سبب النزاع طويل جداً (الحد الأقصى 500 حرف)."))
     payment = Payment.objects.select_for_update().filter(mission=locked).first()
-    _open_dispute_locked(locked, payment, user=user, reason=reason)
+    _open_dispute_locked(locked, payment, user=user, reason=reason_text)
     mission.refresh_from_db()
     return mission
 
@@ -571,7 +608,7 @@ def get_payment_context(user, mission, *, now=None):
     if active_deadline:
         remaining_seconds = max(0, int((active_deadline - now).total_seconds()))
 
-    show_payment_details = payment is not None and mission.status in (
+    show_payment_details = (is_client or is_provider) and payment is not None and mission.status in (
         Mission.Status.AWAITING_PAYMENT,
         Mission.Status.COMPLETED,
         Mission.Status.RATED,
@@ -596,8 +633,14 @@ def get_payment_context(user, mission, *, now=None):
 
 
 def user_can_view_payment_proof(user, path):
+    from accounts.services import is_user_suspended
     from profiles.services import normalize_media_path
-    if not getattr(user, "is_authenticated", False):
+    if (
+        not user
+        or not getattr(user, "is_authenticated", False)
+        or not user.is_active
+        or is_user_suspended(user)
+    ):
         return False
     normalized = normalize_media_path(path)
     if not normalized.startswith("payments/proofs/"):

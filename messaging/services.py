@@ -15,7 +15,9 @@ MAX_IMAGE_BYTES = 5 * 1024 * 1024
 
 
 def user_can_access_conversation(user, conversation):
-    if not user or not user.is_authenticated:
+    from accounts.services import is_user_suspended
+
+    if not user or not user.is_authenticated or not user.is_active or is_user_suspended(user):
         return False
     return user.id in (conversation.client_id, conversation.provider.user_id)
 
@@ -124,8 +126,11 @@ def send_message(*, sender, conversation, body="", image=None):
     if len(body) > MAX_MESSAGE_LENGTH:
         raise ValidationError(_("الرسالة طويلة جداً (الحد الأقصى 5000 حرف)."))
     if image is not None:
+        from khidmeti.images import prepare_raster_upload
+
         if getattr(image, "size", 0) > MAX_IMAGE_BYTES:
             raise ValidationError(_("حجم الصورة كبير جداً (الحد الأقصى 5 ميجابايت)."))
+        image = prepare_raster_upload(image, max_side=1600, quality=82)
     if not body and image is None:
         raise ValidationError(_("اكتب نص الرسالة أو أرفق صورة."))
 
@@ -169,9 +174,13 @@ def unread_messages_count(user):
 
 
 def user_can_view_message_image(user, path):
-    if not user or not user.is_authenticated:
+    from accounts.services import is_user_suspended
+    from profiles.services import normalize_media_path
+
+    if not user or not user.is_authenticated or not user.is_active or is_user_suspended(user):
         return False
-    if not path or not path.startswith("messages/images/"):
+    path = normalize_media_path(path or "")
+    if not path.startswith("messages/images/"):
         return False
     messages = Message.objects.filter(image=path).select_related(
         "conversation", "conversation__client", "conversation__provider__user"

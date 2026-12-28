@@ -9,6 +9,12 @@ from .services import normalize_phone
 class RegistrationForm(forms.ModelForm):
     password1 = forms.CharField(label=_("كلمة المرور"), widget=forms.PasswordInput(attrs={"class":"form-control","autocomplete":"new-password"}), strip=False)
     password2 = forms.CharField(label=_("تأكيد كلمة المرور"), widget=forms.PasswordInput(attrs={"class":"form-control","autocomplete":"new-password"}), strip=False)
+    consent = forms.BooleanField(
+        label=_("أوافق على سياسة الخصوصية وجمع البيانات اللازمة لتقديم الخدمة."),
+        required=True,
+        error_messages={"required": _("الموافقة على سياسة الخصوصية مطلوبة لإنشاء الحساب.")},
+        widget=forms.CheckboxInput(attrs={"class": "form-check-input"}),
+    )
 
     class Meta:
         model = User
@@ -52,3 +58,20 @@ class LoginForm(forms.Form):
 
 class ModeSwitchForm(forms.Form):
     mode = forms.ChoiceField(label=_("الوضع"), choices=User.Mode.choices, widget=forms.RadioSelect)
+
+
+class PersonalInfoForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ["name", "language"]
+        labels = {"name": _("الاسم"), "language": _("اللغة المفضلة")}
+        widgets = {
+            "name": forms.TextInput(attrs={"class": "form-control", "maxlength": "120"}),
+            "language": forms.Select(attrs={"class": "form-select"}),
+        }
+
+    def clean_name(self):
+        name = (self.cleaned_data.get("name") or "").strip()
+        if not name:
+            raise forms.ValidationError(_("الاسم مطلوب."))
+        return name

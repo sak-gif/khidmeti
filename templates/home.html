@@ -57,7 +57,7 @@
         <a class="card-khidmeti provider-card d-block text-decoration-none h-100" href="{% url 'profiles:detail' provider.pk %}">
           <div class="d-flex align-items-center gap-3">
             {% if provider.photo %}
-            <img src="{{ provider.photo.url }}" alt="{{ provider.user.name }}" class="provider-avatar" style="object-fit:cover;">
+            <img src="{{ provider.photo.url }}" alt="{{ provider.user.name }}" class="provider-avatar" loading="lazy" decoding="async" style="object-fit:cover;">
             {% else %}
             <div class="provider-avatar"><svg class="icon"><use href="#icon-user"></use></svg></div>
             {% endif %}

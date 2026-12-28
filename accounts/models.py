@@ -63,6 +63,9 @@ class User(AbstractBaseUser, PermissionsMixin):
     is_suspended = models.BooleanField(_("معلّق"), default=False)
     suspended_until = models.DateTimeField(_("معلّق حتى"), null=True, blank=True)
     suspension_reason = models.CharField(_("سبب التعليق"), max_length=255, blank=True, default="")
+    consent_at = models.DateTimeField(
+        _("تاريخ الموافقة على سياسة الخصوصية"), null=True, blank=True
+    )
 
     objects = UserManager()
 
@@ -131,3 +134,54 @@ class ModerationAction(models.Model):
 
     def __str__(self):
         return f"{self.get_action_display()} — {self.user_phone}"
+
+
+class AccountDeletionRequest(models.Model):
+    class Status(models.TextChoices):
+        PENDING = "pending", _("بانتظار المراجعة")
+        COMPLETED = "completed", _("تم حذف الحساب")
+        CANCELLED = "cancelled", _("ألغاه المستخدم")
+        REJECTED = "rejected", _("مرفوض")
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="deletion_requests",
+        verbose_name=_("المستخدم"),
+    )
+    user_phone = models.CharField(_("هاتف المستخدم"), max_length=20, blank=True, default="")
+    reason = models.CharField(_("سبب الحذف"), max_length=500, blank=True, default="")
+    status = models.CharField(
+        _("الحالة"), max_length=20, choices=Status.choices, default=Status.PENDING
+    )
+    requested_at = models.DateTimeField(_("تاريخ الطلب"), auto_now_add=True)
+    processed_at = models.DateTimeField(_("تاريخ المعالجة"), null=True, blank=True)
+    processed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="processed_deletion_requests",
+        verbose_name=_("عالجه"),
+    )
+    admin_note = models.CharField(_("ملاحظة الإدارة"), max_length=500, blank=True, default="")
+
+    class Meta:
+        ordering = ["-requested_at"]
+        verbose_name = _("طلب حذف حساب")
+        verbose_name_plural = _("طلبات حذف الحساب")
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user"],
+                condition=models.Q(status="pending"),
+                name="uniq_pending_deletion_per_user",
+            ),
+        ]
+        indexes = [
+            models.Index(fields=["status", "-requested_at"], name="delreq_status_idx"),
+        ]
+
+    def __str__(self):
+        return f"{self.user_phone} — {self.get_status_display()}"

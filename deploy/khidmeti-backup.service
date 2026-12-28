@@ -1,0 +1,17 @@
+[Unit]
+Description=Khidmeti daily PostgreSQL database backup
+After=postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=oneshot
+User=khidmeti
+Group=khidmeti
+WorkingDirectory=/srv/khidmeti
+EnvironmentFile=/srv/khidmeti/.env
+Environment=DJANGO_SETTINGS_MODULE=khidmeti.settings
+ExecStart=/srv/khidmeti/.venv/bin/python /srv/khidmeti/manage.py backup_db
+Nice=10
+NoNewPrivileges=true
+PrivateTmp=true
+UMask=0077

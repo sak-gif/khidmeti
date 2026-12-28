@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "بياناتي وخصوصيتي" %} | Khidmeti{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container-khidmeti" style="max-width:820px;">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <h1 class="section-title mb-0">{% trans "بياناتي وخصوصيتي" %}</h1>
+      <a class="btn btn-outline-primary btn-sm" href="{% url 'privacy_policy' %}" target="_blank" rel="noopener">{% trans "سياسة الخصوصية" %}</a>
+    </div>
+
+    <div class="card-khidmeti mb-4">
+      <h2 class="h5 mb-3">{% trans "تعديل بياناتي الشخصية" %}</h2>
+      <p class="small text-muted">{% trans "رقم هاتفك محفوظ لاستخدامه في تسجيل الدخول: " %}{{ request.user.phone }}{% if request.user.consent_at %} · {% trans "تاريخ الموافقة على الخصوصية:" %} <span dir="ltr">{{ request.user.consent_at|date:"Y-m-d" }}</span>{% endif %}</p>
+      <form method="post" action="{% url 'accounts:update_personal_info' %}" class="row g-3">
+        {% csrf_token %}
+        {% for field in personal_form %}
+        <div class="col-md-6">
+          <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
+        </div>
+        {% endfor %}
+        <div class="col-12">
+          <button class="btn btn-primary" type="submit">{% trans "حفظ التعديلات" %}</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card-khidmeti mb-4">
+      <h2 class="h5">{% trans "حق الوصول وتنزيل بياناتك" %}</h2>
+      <p class="text-muted small">{% trans "يمكنك تنزيل نسخة كاملة من بياناتك الشخصية (الحساب، الملف المهني، الطلبات، العروض، التقييمات) بصيغة JSON. لا تشمل هذه النسخة كلمة المرور أو بيانات المستخدمين الآخرين." %}</p>
+      <a class="btn btn-outline-primary" href="{% url 'accounts:export_my_data' %}" download>{% trans "تنزيل نسخة بياناتي (JSON)" %}</a>
+    </div>
+
+    <div class="card-khidmeti mb-4">
+      <h2 class="h5">{% trans "حق حذف الحساب" %}</h2>
+      {% if pending_request %}
+        <div class="alert alert-warning">
+          <p class="mb-1"><strong>{% trans "لديك طلب حذف حساب قيد مراجعة الإدارة." %}</strong></p>
+          <p class="small mb-2">{% trans "تاريخ الطلب:" %} {{ pending_request.requested_at|date:"Y-m-d H:i" }}{% if pending_request.reason %} — {{ pending_request.reason }}{% endif %}</p>
+          <form method="post" action="{% url 'accounts:cancel_deletion' %}">
+            {% csrf_token %}
+            <button class="btn btn-sm btn-outline-primary" type="submit">{% trans "إلغاء طلب الحذف والاحتفاظ بحسابي" %}</button>
+          </form>
+        </div>
+      {% else %}
+        <p class="small text-muted">{% trans "عند حذف حسابك ستُحذف بياناتك الشخصية أو تُحذف هويتك منها (استبدال الاسم والرقم وتعطيل الحساب) مع الالتزام بحفظ سجلات المهام والمدفوعات اللازمة قانوناً. لا يمكن التراجع بعد تنفيذ الحذف من الإدارة." %}</p>
+        <form method="post" action="{% url 'accounts:request_deletion' %}" class="d-grid gap-3" style="max-width:520px;">
+          {% csrf_token %}
+          <div>
+            <label class="form-label" for="del-password">{% trans "كلمة المرور الحالية (لتأكيد هويتك)" %}</label>
+            <input type="password" name="password" id="del-password" class="form-control" required autocomplete="current-password">
+          </div>
+          <div>
+            <label class="form-label" for="del-reason">{% trans "سبب الحذف (اختياري)" %}</label>
+            <input type="text" name="reason" id="del-reason" class="form-control" maxlength="500">
+          </div>
+          <div>
+            <button class="btn btn-outline-danger" type="submit">{% trans "طلب حذف حسابي" %}</button>
+          </div>
+        </form>
+      {% endif %}
+
+      {% if recent_requests %}
+      <h3 class="h6 mt-4">{% trans "سجل طلبات الحذف" %}</h3>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle">
+          <thead><tr><th>{% trans "التاريخ" %}</th><th>{% trans "الحالة" %}</th><th>{% trans "ملاحظة الإدارة" %}</th></tr></thead>
+          <tbody>
+            {% for r in recent_requests %}
+            <tr>
+              <td dir="ltr">{{ r.requested_at|date:"Y-m-d H:i" }}</td>
+              <td>{{ r.get_status_display }}</td>
+              <td>{{ r.admin_note|default:"—" }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

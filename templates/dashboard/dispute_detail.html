@@ -51,7 +51,7 @@
         <p class="small text-muted mb-1">{% trans "تأكيد المزوّد" %}: {% if payment.provider_confirmed_at %}{{ payment.provider_confirmed_at|date:"Y-m-d H:i" }}{% else %}—{% endif %}</p>
         {% if payment.proof_image %}
           {% if proof_is_image %}
-          <img src="{{ payment.proof_image.url }}" alt="{% trans 'إيصال الدفع' %}" class="img-fluid rounded border mt-2 mb-2" style="max-height:240px;object-fit:contain;">
+          <img src="{{ payment.proof_image.url }}" alt="{% trans 'إيصال الدفع' %}" class="img-fluid rounded border mt-2 mb-2" loading="lazy" decoding="async" style="max-height:240px;object-fit:contain;">
           {% endif %}
           <div><a class="btn btn-sm btn-outline-primary mt-1" href="{{ payment.proof_image.url }}" target="_blank" rel="noopener">{% trans "عرض إيصال الدفع" %}</a></div>
         {% endif %}

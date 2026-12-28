@@ -123,6 +123,35 @@
 </div>
 {% endif %}
 
+<div class="card-khidmeti mb-3">
+  <h3 class="h6 mb-2">{% trans "طلبات حذف الحساب (حق الحذف)" %}</h3>
+  {% for dr in pending_deletion_requests %}
+  <div class="border rounded p-2 mb-2 bg-warning-subtle">
+    <div class="small"><strong>{% trans "طلب معلّق بتاريخ" %}:</strong> {{ dr.requested_at|date:"Y-m-d H:i" }}{% if dr.reason %} — {{ dr.reason }}{% endif %}</div>
+    <form method="post" action="{% url 'dashboard:user_deletion_request_action' target.pk dr.pk %}" class="d-flex flex-wrap gap-2 mt-2 align-items-center">
+      {% csrf_token %}
+      <input type="text" name="note" class="form-control form-control-sm" style="max-width:360px;" maxlength="500" placeholder="{% trans 'ملاحظة الإدارة (مطلوبة عند الرفض)' %}">
+      <button class="btn btn-sm btn-danger" type="submit" name="action" value="complete">{% trans "تنفيذ الحذف" %}</button>
+      <button class="btn btn-sm btn-outline-secondary" type="submit" name="action" value="reject">{% trans "رفض الطلب" %}</button>
+    </form>
+  </div>
+  {% empty %}
+  <p class="small text-muted mb-2">{% trans "لا توجد طلبات حذف معلّقة لهذا الحساب." %}</p>
+  {% endfor %}
+  {% if deletion_requests %}
+  <div class="table-responsive mt-2">
+    <table class="table table-sm mb-0">
+      <thead><tr><th>{% trans "التاريخ" %}</th><th>{% trans "الحالة" %}</th><th>{% trans "ملاحظة" %}</th></tr></thead>
+      <tbody>
+        {% for dr in deletion_requests %}
+        <tr><td dir="ltr">{{ dr.requested_at|date:"Y-m-d H:i" }}</td><td>{{ dr.get_status_display }}</td><td>{{ dr.admin_note|default:"—" }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</div>
+
 <div class="row g-3">
   <div class="col-lg-6">
     <div class="card-khidmeti h-100">

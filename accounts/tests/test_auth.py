@@ -12,11 +12,13 @@ def test_register_with_mr_phone(client):
         "mode": User.Mode.CLIENT,
         "password1": "StrongPass123!",
         "password2": "StrongPass123!",
+        "consent": "on",
     })
     assert res.status_code == 302
     user = User.objects.get(phone="+22234567890")
     assert user.name == "سالم"
     assert user.check_password("StrongPass123!")
+    assert user.consent_at is not None
 
 
 @pytest.mark.django_db
@@ -27,6 +29,7 @@ def test_register_rejects_non_mr_phone(client):
         "mode": User.Mode.CLIENT,
         "password1": "StrongPass123!",
         "password2": "StrongPass123!",
+        "consent": "on",
     })
     assert res.status_code == 200
     assert User.objects.count() == 0
