@@ -106,7 +106,7 @@
           <div class="d-flex align-items-start gap-3">
             <div class="provider-avatar"><svg class="icon"><use href="#icon-user"></use></svg></div>
             <div class="flex-grow-1">
-              <h2 class="h6 mb-1">{{ provider.user.name }}</h2>
+              <h2 class="h6 mb-1"><a class="text-decoration-none" href="{% url 'profiles:detail' provider.pk %}">{{ provider.user.name }}</a></h2>
               <p class="small text-muted mb-1">
                 {% for prof in provider.professions.all %}{{ prof.name }}{% if not forloop.last %}، {% endif %}{% empty %}{% trans "مزوّد خدمة" %}{% endfor %}
               </p>

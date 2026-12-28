@@ -15,10 +15,13 @@
       {{ mode_form.as_p }}
       <button class="btn btn-primary" type="submit">{% trans "تغيير الوضع" %}</button>
     </form>
-    <form method="post" action="{% url 'accounts:logout' %}" class="mt-3">
-      {% csrf_token %}
-      <button class="btn btn-outline-danger" type="submit">{% trans "تسجيل الخروج" %}</button>
-    </form>
+    <div class="d-flex gap-2 mt-3 flex-wrap">
+      <a class="btn btn-outline-primary" href="{% url 'profiles:my_profile' %}">{% trans "ملف المزوّد" %}</a>
+      <form method="post" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button class="btn btn-outline-danger" type="submit">{% trans "تسجيل الخروج" %}</button>
+      </form>
+    </div>
   </div>
 </section>
 {% endblock %}

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: khidmeti 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:15+0000\n"
+"POT-Creation-Date: 2026-12-28 15:26+0000\n"
 "PO-Revision-Date: 2026-12-27 16:30+0000\n"
 "Last-Translator: Khidmeti Team\n"
 "Language-Team: French\n"
@@ -224,8 +224,8 @@ msgstr ""
 msgid "المدن"
 msgstr ""
 
-#: catalog/models.py:68 profiles/models.py:39 requests_offers/models.py:33
-#: templates/profiles/search.html:25
+#: catalog/models.py:68 profiles/models.py:39 requests_offers/forms.py:30
+#: requests_offers/models.py:33 templates/profiles/search.html:25
 msgid "المدينة"
 msgstr "Ville"
 
@@ -237,8 +237,8 @@ msgstr ""
 msgid "المقاطعات"
 msgstr "Moughataas"
 
-#: catalog/models.py:88 profiles/models.py:47 requests_offers/models.py:41
-#: templates/profiles/search.html:33
+#: catalog/models.py:88 profiles/models.py:47 requests_offers/forms.py:31
+#: requests_offers/models.py:41 templates/profiles/search.html:33
 msgid "المقاطعة"
 msgstr "Moughataa"
 
@@ -304,7 +304,8 @@ msgstr "Voir tous les métiers"
 msgid "ابحث عن مهنة أو خدمة"
 msgstr "Rechercher un métier ou un service"
 
-#: catalog/services.py:113 templates/style_guide.html:36
+#: catalog/services.py:113 templates/requests_offers/request_list.html:9
+#: templates/style_guide.html:36
 msgid "انشر طلبك"
 msgstr "Publier votre demande"
 
@@ -330,11 +331,14 @@ msgstr "Nouakchott, Tfrg Zina"
 
 #: messaging/models.py:11 requests_offers/models.py:90
 #: requests_offers/models.py:115 requests_offers/models.py:161
+#: templates/requests_offers/mission_detail.html:9
 msgid "الطلب"
 msgstr ""
 
 #: messaging/models.py:17 requests_offers/models.py:17
 #: requests_offers/models.py:173
+#: templates/requests_offers/mission_detail.html:10
+#: templates/requests_offers/request_detail.html:33
 #, fuzzy
 #| msgid "زبون"
 msgid "الزبون"
@@ -492,8 +496,8 @@ msgstr "Vérifié"
 msgid "قيد المراجعة"
 msgstr ""
 
-#: profiles/models.py:15 templates/profiles/search.html:119
-#: templates/style_guide.html:50
+#: profiles/models.py:15 templates/profiles/provider_detail.html:14
+#: templates/profiles/search.html:119 templates/style_guide.html:50
 msgid "موثّق"
 msgstr "Vérifié"
 
@@ -515,8 +519,8 @@ msgstr "Bio"
 msgid "سنوات الخبرة"
 msgstr "Informations personnelles"
 
-#: profiles/models.py:55 requests_offers/models.py:49
-#: templates/profiles/search.html:42
+#: profiles/models.py:55 requests_offers/forms.py:32
+#: requests_offers/models.py:49 templates/profiles/search.html:42
 msgid "الحي"
 msgstr "Quartier"
 
@@ -542,7 +546,7 @@ msgstr "Prix de départ (MRU)"
 msgid "التوفر"
 msgstr "Dates"
 
-#: profiles/models.py:74
+#: profiles/models.py:74 templates/profiles/my_profile.html:34
 #, fuzzy
 #| msgid "تاريخ التسجيل"
 msgid "حالة التوثيق"
@@ -612,6 +616,101 @@ msgstr "Favori"
 msgid "المفضلات"
 msgstr "Favoris"
 
+#: profiles/services.py:201
+#, fuzzy
+#| msgid "وثيقة الهوية"
+msgid "يرجى رفع وثيقة الهوية."
+msgstr "Pièce d'identité"
+
+#: profiles/views.py:61
+#, fuzzy
+#| msgid "المعلومات الشخصية"
+msgid "تم حفظ الملف الشخصي."
+msgstr "Informations personnelles"
+
+#: profiles/views.py:82
+#, fuzzy
+#| msgid "الحالة الفارغة"
+msgid "تمت إضافة الصورة."
+msgstr "État vide"
+
+#: profiles/views.py:84
+msgid "تعذر إضافة الصورة."
+msgstr "Impossible d'ajouter la photo."
+
+#: profiles/views.py:92
+msgid "تم حذف الصورة."
+msgstr "Photo supprimée."
+
+#: profiles/views.py:108
+msgid "تم إرسال طلب التوثيق للمراجعة."
+msgstr "Demande de vérification envoyée."
+
+#: profiles/views.py:112
+msgid "يرجى التحقق من الملفات المرفوعة."
+msgstr "Veuillez vérifier les fichiers envoyés."
+
+#: requests_offers/forms.py:27
+#, fuzzy
+#| msgid "طلباتي"
+msgid "عنوان الطلب"
+msgstr "Mes demandes"
+
+#: requests_offers/forms.py:28 requests_offers/models.py:23
+#: templates/profiles/search.html:16
+#, fuzzy
+#| msgid "اختر المهنة"
+msgid "المهنة"
+msgstr "Choisissez un métier"
+
+#: requests_offers/forms.py:29
+#, fuzzy
+#| msgid "الحالة الفارغة"
+msgid "وصف الحاجة"
+msgstr "État vide"
+
+#: requests_offers/forms.py:33
+msgid "موقع تقريبي"
+msgstr ""
+
+#: requests_offers/forms.py:34
+msgid "يمكن عن بُعد"
+msgstr ""
+
+#: requests_offers/forms.py:35
+#, fuzzy
+#| msgid "تاريخ التسجيل"
+msgid "التاريخ المفضل"
+msgstr "Date d'inscription"
+
+#: requests_offers/forms.py:36
+#, fuzzy
+#| msgid "سعر ابتدائي (أوقية)"
+msgid "ميزانية تقديرية (أوقية)"
+msgstr "Prix de départ (MRU)"
+
+#: requests_offers/forms.py:37
+#, fuzzy
+#| msgid "مزوّد خدمة"
+msgid "مزوّد محدد (اختياري)"
+msgstr "Prestataire"
+
+#: requests_offers/forms.py:63
+#, fuzzy
+#| msgid "السعر بالساعة (أوقية)"
+msgid "السعر المقترح (أوقية)"
+msgstr "Tarif horaire (MRU)"
+
+#: requests_offers/forms.py:64 requests_offers/models.py:124
+msgid "المدة بالأيام"
+msgstr ""
+
+#: requests_offers/forms.py:65
+#, fuzzy
+#| msgid "زبون"
+msgid "رسالة للزبون"
+msgstr "Client"
+
 #: requests_offers/models.py:8 reviews/models.py:50
 msgid "مفتوح"
 msgstr ""
@@ -630,13 +729,8 @@ msgstr ""
 msgid "ملغي"
 msgstr ""
 
-#: requests_offers/models.py:23 templates/profiles/search.html:16
-#, fuzzy
-#| msgid "اختر المهنة"
-msgid "المهنة"
-msgstr "Choisissez un métier"
-
 #: requests_offers/models.py:51
+#: templates/requests_offers/request_detail.html:14
 msgid "الموقع"
 msgstr ""
 
@@ -656,7 +750,7 @@ msgstr ""
 
 #: requests_offers/models.py:62 requests_offers/models.py:127
 #: requests_offers/models.py:185 requests_offers/models.py:258
-#: reviews/models.py:88
+#: reviews/models.py:88 templates/requests_offers/mission_detail.html:13
 #, fuzzy
 #| msgid "الحالة الفارغة"
 msgid "الحالة"
@@ -680,7 +774,7 @@ msgstr "Date d'inscription"
 msgid "طلب خدمة"
 msgstr "Prestataire"
 
-#: requests_offers/models.py:79
+#: requests_offers/models.py:79 templates/requests_offers/request_list.html:8
 #, fuzzy
 #| msgid "المعلومات الشخصية"
 msgid "طلبات الخدمات"
@@ -714,10 +808,6 @@ msgstr ""
 msgid "السعر (أوقية)"
 msgstr ""
 
-#: requests_offers/models.py:124
-msgid "المدة بالأيام"
-msgstr ""
-
 #: requests_offers/models.py:125
 #, fuzzy
 #| msgid "الرسائل"
@@ -729,6 +819,7 @@ msgid "عرض"
 msgstr "Offre"
 
 #: requests_offers/models.py:135
+#: templates/requests_offers/request_detail.html:41
 #, fuzzy
 #| msgid "العربية"
 msgid "العروض"
@@ -795,6 +886,7 @@ msgid "تاريخ الإلغاء"
 msgstr "Date d'inscription"
 
 #: requests_offers/models.py:190
+#: templates/requests_offers/mission_detail.html:32
 #, fuzzy
 #| msgid "إلغاء"
 msgid "سبب الإلغاء"
@@ -810,6 +902,7 @@ msgstr "Missions"
 
 #: requests_offers/models.py:208 requests_offers/models.py:251
 #: reviews/models.py:12 reviews/models.py:75
+#: templates/requests_offers/mission_detail.html:3
 #, fuzzy
 #| msgid "اختر المهنة"
 msgid "المهمة"
@@ -935,6 +1028,148 @@ msgstr "Paiement"
 msgid "المدفوعات"
 msgstr "Paiements"
 
+#: requests_offers/services.py:27
+msgid "يرجى تعبئة الحقول المطلوبة."
+msgstr ""
+
+#: requests_offers/services.py:60
+msgid "طلب جديد في مجالك"
+msgstr ""
+
+#: requests_offers/services.py:77
+msgid "يجب أن يكون لديك ملف مزوّد خدمة."
+msgstr ""
+
+#: requests_offers/services.py:79
+msgid "لا يمكن إرسال العروض قبل توثيق الحساب."
+msgstr ""
+
+#: requests_offers/services.py:81
+msgid "لا يمكنك الرد على طلبك."
+msgstr ""
+
+#: requests_offers/services.py:83
+#, fuzzy
+#| msgid "كلمتا المرور غير متطابقتين."
+msgid "هذا الطلب غير مفتوح."
+msgstr "Les mots de passe ne correspondent pas."
+
+#: requests_offers/services.py:85
+msgid "هذا الطلب موجه لمزوّد آخر."
+msgstr ""
+
+#: requests_offers/services.py:95
+#, fuzzy
+#| msgid "يوجد حساب بهذا الرقم بالفعل."
+msgid "لقد أرسلت عرضاً لهذا الطلب بالفعل."
+msgstr "Un compte avec ce numéro existe déjà."
+
+#: requests_offers/services.py:103
+msgid "عرض جديد على طلبك"
+msgstr ""
+
+#: requests_offers/services.py:112
+msgid "لا يمكن تعديل هذا العرض."
+msgstr ""
+
+#: requests_offers/services.py:114
+msgid "الطلب لم يعد مفتوحاً."
+msgstr ""
+
+#: requests_offers/services.py:128
+#, fuzzy
+#| msgid "غير متاح"
+msgid "الطلب غير متاح."
+msgstr "Indisponible"
+
+#: requests_offers/services.py:130
+#, fuzzy
+#| msgid "غير متاح"
+msgid "العرض غير متاح."
+msgstr "Indisponible"
+
+#: requests_offers/services.py:147
+msgid "تم قبول عرضك"
+msgstr ""
+
+#: requests_offers/services.py:155
+msgid "لا يمكن إلغاء هذا الطلب."
+msgstr ""
+
+#: requests_offers/services.py:165
+msgid "لا يمكن الإلغاء بعد بدء التنفيذ. استخدم نزاعاً."
+msgstr ""
+
+#: requests_offers/services.py:180
+msgid "لا يمكن بدء هذه المهمة."
+msgstr ""
+
+#: requests_offers/services.py:193
+msgid "لا يمكن تأكيد الإتمام الآن."
+msgstr ""
+
+#: requests_offers/services.py:199
+msgid "تم إنهاء المهمة بانتظار تأكيدك"
+msgstr ""
+
+#: requests_offers/services.py:207
+msgid "لا يمكن التأكيد الآن."
+msgstr ""
+
+#: requests_offers/services.py:212
+msgid "تم تأكيد الإتمام، بانتظار الدفع"
+msgstr ""
+
+#: requests_offers/services.py:220
+msgid "لا يمكن فتح نزاع لهذه الحالة."
+msgstr ""
+
+#: requests_offers/views.py:61
+#, fuzzy
+#| msgid "انشر طلبك"
+msgid "تم نشر طلبك."
+msgstr "Publier votre demande"
+
+#: requests_offers/views.py:98
+#, fuzzy
+#| msgid "تم تسجيل الخروج."
+msgid "تم إرسال العرض."
+msgstr "Déconnexion réussie."
+
+#: requests_offers/views.py:102
+msgid "تحقق من بيانات العرض."
+msgstr ""
+
+#: requests_offers/views.py:114
+#, fuzzy
+#| msgid "تم تسجيل الخروج."
+msgid "تم تعديل العرض."
+msgstr "Déconnexion réussie."
+
+#: requests_offers/views.py:126
+#, fuzzy
+#| msgid "البطاقات وبلاط المهن"
+msgid "تم قبول العرض وإنشاء المهمة."
+msgstr "Cartes et tuiles de métiers"
+
+#: requests_offers/views.py:160
+#, fuzzy
+#| msgid "غير متاح"
+msgid "إجراء غير صالح."
+msgstr "Indisponible"
+
+#: requests_offers/views.py:161
+#, fuzzy
+#| msgid "الحالة الفارغة"
+msgid "تم تحديث حالة المهمة."
+msgstr "État vide"
+
+#: requests_offers/views.py:173
+#, fuzzy
+#| msgid "تم استلام طلبك بنجاح."
+msgid "تم إلغاء الطلب."
+msgstr "Votre demande a bien été enregistrée."
+
 #: reviews/models.py:18
 msgid "الكاتب"
 msgstr ""
@@ -1032,7 +1267,14 @@ msgstr "Mode"
 msgid "تغيير الوضع"
 msgstr "Mode"
 
-#: templates/accounts/profile.html:20
+#: templates/accounts/profile.html:19 templates/profiles/my_profile.html:3
+#: templates/profiles/my_profile.html:7
+#, fuzzy
+#| msgid "أفضل المزوّدين"
+msgid "ملف المزوّد"
+msgstr "Meilleurs prestataires"
+
+#: templates/accounts/profile.html:22
 #, fuzzy
 #| msgid "تاريخ التسجيل"
 msgid "تسجيل الخروج"
@@ -1105,9 +1347,89 @@ msgid "خدمتي — أي خدمة تحتاج اليوم؟"
 msgstr "خدمتي — Quel service recherchez-vous aujourd'hui ?"
 
 #: templates/home.html:29 templates/profiles/search.html:88
-#: templates/style_guide.html:37 templates/style_guide.html:81
+#: templates/requests_offers/request_list.html:24 templates/style_guide.html:37
+#: templates/style_guide.html:81
 msgid "بحث"
 msgstr "Rechercher"
+
+#: templates/profiles/my_profile.html:12
+#, fuzzy
+#| msgid "المعلومات الشخصية"
+msgid "المعلومات العامة"
+msgstr "Informations personnelles"
+
+#: templates/profiles/my_profile.html:28 templates/profiles/search.html:130
+msgid "حفظ"
+msgstr "Enregistrer"
+
+#: templates/profiles/my_profile.html:41
+#, fuzzy
+#| msgid "تاريخ التسجيل"
+msgid "إرسال طلب التوثيق"
+msgstr "Date d'inscription"
+
+#: templates/profiles/my_profile.html:43
+msgid "وثائق الهوية لا تُعرض للعامة."
+msgstr "Les pièces d'identité ne sont pas publiques."
+
+#: templates/profiles/my_profile.html:47
+#: templates/profiles/provider_detail.html:26
+#, fuzzy
+#| msgid "عرض كل المهن"
+msgid "معرض الأعمال"
+msgstr "Voir tous les métiers"
+
+#: templates/profiles/my_profile.html:52
+msgid "إضافة صورة"
+msgstr "Ajouter une photo"
+
+#: templates/profiles/my_profile.html:59
+#, fuzzy
+#| msgid "حفظ"
+msgid "حذف"
+msgstr "Enregistrer"
+
+#: templates/profiles/my_profile.html:62
+#: templates/profiles/provider_detail.html:31
+#, fuzzy
+#| msgid "لا توجد نتائج"
+msgid "لا توجد صور بعد."
+msgstr "Aucun résultat"
+
+#: templates/profiles/provider_detail.html:14
+#, fuzzy
+#| msgid "الأقدم خبرة"
+msgid "الخبرة"
+msgstr "Plus d'expérience"
+
+#: templates/profiles/provider_detail.html:14
+#, fuzzy
+#| msgid "المعلومات الشخصية"
+msgid "سنوات"
+msgstr "Informations personnelles"
+
+#: templates/profiles/provider_detail.html:19
+#: templates/profiles/search.html:121
+msgid "ابتداءً من"
+msgstr "À partir de"
+
+#: templates/profiles/provider_detail.html:19
+#: templates/profiles/provider_detail.html:20
+#: templates/profiles/provider_detail.html:21
+#: templates/profiles/search.html:121
+#: templates/requests_offers/mission_detail.html:12
+#: templates/requests_offers/request_detail.html:13
+#: templates/requests_offers/request_detail.html:49
+msgid "أوقية"
+msgstr "MRU"
+
+#: templates/profiles/provider_detail.html:20
+msgid "بالساعة"
+msgstr "Par heure"
+
+#: templates/profiles/provider_detail.html:21
+msgid "باليوم"
+msgstr "Par jour"
 
 #: templates/profiles/search.html:3
 #, fuzzy
@@ -1134,6 +1456,7 @@ msgid "مهنة، اسم، أو كلمة مفتاحية"
 msgstr "Vérifiez le numéro de téléphone avant de continuer."
 
 #: templates/profiles/search.html:18
+#: templates/requests_offers/request_list.html:14
 #, fuzzy
 #| msgid "عرض كل المهن"
 msgid "كل المهن"
@@ -1198,7 +1521,8 @@ msgstr "Disponible"
 #: templates/profiles/search.html:96
 #, python-format
 msgid "لا توجد نتائج في مدينتك. عرض نتائج من %(city)s (%(distance)s كم)."
-msgstr "Aucun résultat dans votre ville. Résultats depuis %(city)s (%(distance)s km)."
+msgstr ""
+"Aucun résultat dans votre ville. Résultats depuis %(city)s (%(distance)s km)."
 
 #: templates/profiles/search.html:100
 #, python-format
@@ -1215,25 +1539,211 @@ msgstr "km"
 msgid "مهام"
 msgstr "Missions"
 
-#: templates/profiles/search.html:121
-msgid "ابتداءً من"
-msgstr "À partir de"
-
-#: templates/profiles/search.html:121
-msgid "أوقية"
-msgstr "MRU"
-
 #: templates/profiles/search.html:130
 msgid "محفوظ"
 msgstr "Enregistré"
 
-#: templates/profiles/search.html:130
-msgid "حفظ"
-msgstr "Enregistrer"
-
 #: templates/profiles/search.html:141
 msgid "لا توجد نتائج. جرّب تغيير المدينة أو المهنة أو الفلاتر."
 msgstr "Aucun résultat. Essayez de changer la ville, le métier ou les filtres."
+
+#: templates/requests_offers/mission_detail.html:7
+#, fuzzy
+#| msgid "اختر المهنة"
+msgid "متابعة المهمة"
+msgstr "Choisissez un métier"
+
+#: templates/requests_offers/mission_detail.html:11
+#: templates/requests_offers/request_detail.html:32
+#, fuzzy
+#| msgid "أفضل المزوّدين"
+msgid "المزوّد"
+msgstr "Meilleurs prestataires"
+
+#: templates/requests_offers/mission_detail.html:12
+#, fuzzy
+#| msgid "أفضل المزوّدين"
+msgid "المبلغ المتفق عليه"
+msgstr "Meilleurs prestataires"
+
+#: templates/requests_offers/mission_detail.html:14
+msgid "واتساب"
+msgstr ""
+
+#: templates/requests_offers/mission_detail.html:18
+msgid "إجراءات"
+msgstr ""
+
+#: templates/requests_offers/mission_detail.html:21
+msgid "بدء التنفيذ"
+msgstr ""
+
+#: templates/requests_offers/mission_detail.html:24
+#, fuzzy
+#| msgid "رقم الهاتف مطلوب"
+msgid "تم التنفيذ"
+msgstr "Le numéro de téléphone est obligatoire"
+
+#: templates/requests_offers/mission_detail.html:27
+#, fuzzy
+#| msgid "تاريخ التسجيل"
+msgid "تأكيد الإتمام"
+msgstr "Date d'inscription"
+
+#: templates/requests_offers/mission_detail.html:33
+#: templates/style_guide.html:38
+msgid "إلغاء"
+msgstr "Annuler"
+
+#: templates/requests_offers/mission_detail.html:39
+#, fuzzy
+#| msgid "إلغاء"
+msgid "سبب النزاع"
+msgstr "Annuler"
+
+#: templates/requests_offers/mission_detail.html:40
+msgid "فتح نزاع"
+msgstr ""
+
+#: templates/requests_offers/mission_detail.html:47
+#, fuzzy
+#| msgid "الحالة الفارغة"
+msgid "سجل الحالات"
+msgstr "État vide"
+
+#: templates/requests_offers/mission_detail.html:55
+#, fuzzy
+#| msgid "لا يوجد مزوّدون بعد"
+msgid "لا يوجد سجل بعد."
+msgstr "Aucun prestataire pour le moment"
+
+#: templates/requests_offers/request_create.html:3
+#, fuzzy
+#| msgid "مزوّد خدمة"
+msgid "طلب جديد"
+msgstr "Prestataire"
+
+#: templates/requests_offers/request_create.html:7
+#, fuzzy
+#| msgid "انشر طلبك"
+msgid "انشر طلب خدمة"
+msgstr "Publier votre demande"
+
+#: templates/requests_offers/request_create.html:8
+msgid "الخطوة 1: التفاصيل — الخطوة 2: الموقع — الخطوة 3: الميزانية والصور"
+msgstr ""
+
+#: templates/requests_offers/request_create.html:13
+msgid "1. التفاصيل"
+msgstr ""
+
+#: templates/requests_offers/request_create.html:18
+#, fuzzy
+#| msgid "عرض كل المهن"
+msgid "2. الموقع"
+msgstr "Voir tous les métiers"
+
+#: templates/requests_offers/request_create.html:25
+#, fuzzy
+#| msgid "تاريخ التسجيل"
+msgid "3. الميزانية والموعد"
+msgstr "Date d'inscription"
+
+#: templates/requests_offers/request_create.html:30
+#, fuzzy
+#| msgid "طلباتي"
+msgid "صور (اختياري)"
+msgstr "Mes demandes"
+
+#: templates/requests_offers/request_create.html:34
+#, fuzzy
+#| msgid "انشر طلبك"
+msgid "نشر الطلب"
+msgstr "Publier votre demande"
+
+#: templates/requests_offers/request_detail.html:13
+msgid "الميزانية"
+msgstr ""
+
+#: templates/requests_offers/request_detail.html:15
+msgid "يمكن تنفيذه عن بُعد"
+msgstr ""
+
+#: templates/requests_offers/request_detail.html:25
+#, fuzzy
+#| msgid "إنشاء الحساب"
+msgid "إلغاء الطلب"
+msgstr "Créer le compte"
+
+#: templates/requests_offers/request_detail.html:31
+msgid "تم قبول عرض"
+msgstr ""
+
+#: templates/requests_offers/request_detail.html:34
+msgid "تواصل عبر واتساب"
+msgstr ""
+
+#: templates/requests_offers/request_detail.html:35
+#, fuzzy
+#| msgid "اختر المهنة"
+msgid "تفاصيل المهمة"
+msgstr "Choisissez un métier"
+
+#: templates/requests_offers/request_detail.html:49
+#, fuzzy
+#| msgid "تقييم"
+msgid "يوم"
+msgstr "Avis"
+
+#: templates/requests_offers/request_detail.html:55
+#, fuzzy
+#| msgid "العربية"
+msgid "قبول العرض"
+msgstr "Arabe"
+
+#: templates/requests_offers/request_detail.html:59
+#, fuzzy
+#| msgid "لا يوجد مزوّدون بعد"
+msgid "لا توجد عروض بعد."
+msgstr "Aucun prestataire pour le moment"
+
+#: templates/requests_offers/request_detail.html:67
+msgid "تعديل عرضك"
+msgstr ""
+
+#: templates/requests_offers/request_detail.html:67
+msgid "أرسل عرضاً"
+msgstr ""
+
+#: templates/requests_offers/request_detail.html:73
+#, fuzzy
+#| msgid "تاريخ التسجيل"
+msgid "حفظ التعديل"
+msgstr "Date d'inscription"
+
+#: templates/requests_offers/request_detail.html:73
+#, fuzzy
+#| msgid "العربية"
+msgid "إرسال العرض"
+msgstr "Arabe"
+
+#: templates/requests_offers/request_list.html:3
+#, fuzzy
+#| msgid "طلباتي"
+msgid "الطلبات"
+msgstr "Mes demandes"
+
+#: templates/requests_offers/request_list.html:20
+#, fuzzy
+#| msgid "عرض كل المهن"
+msgid "كل المدن"
+msgstr "Voir tous les métiers"
+
+#: templates/requests_offers/request_list.html:39
+#, fuzzy
+#| msgid "لا توجد نتائج"
+msgid "لا توجد طلبات بعد."
+msgstr "Aucun résultat"
 
 #: templates/style_guide.html:9
 msgid "الألوان والخطوط والمكوّنات المشتركة لواجهة خدمتي"
@@ -1254,10 +1764,6 @@ msgstr "Texte principal en IBM Plex Sans Arabic"
 #: templates/style_guide.html:35
 msgid "الأزرار"
 msgstr "Boutons"
-
-#: templates/style_guide.html:38
-msgid "إلغاء"
-msgstr "Annuler"
 
 #: templates/style_guide.html:49
 msgid "الشارات"

@@ -1,12 +1,25 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import redirect, render
+from django.core.exceptions import ValidationError
+from django.http import FileResponse, Http404
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from catalog.models import City, Profession
-from .services import resolve_city, search_providers, toggle_favorite
+from .forms import GalleryItemForm, ProviderProfileForm, VerificationForm
+from .models import ProviderProfile
+from .services import (
+    add_gallery_item,
+    get_or_create_profile,
+    remove_gallery_item,
+    search_providers,
+    submit_verification,
+    toggle_favorite,
+    update_profile,
+    user_can_view_private_file,
+)
 
 
 def search_providers_view(request):
@@ -30,9 +43,94 @@ def search_providers_view(request):
     return render(request, "profiles/search.html", context)
 
 
+def provider_detail_view(request, pk):
+    provider = get_object_or_404(
+        ProviderProfile.objects.select_related("user", "city", "moughataa", "neighborhood").prefetch_related("professions", "gallery_items"),
+        pk=pk,
+    )
+    return render(request, "profiles/provider_detail.html", {"provider": provider})
+
+
+@login_required
+def my_profile_view(request):
+    profile = get_or_create_profile(request.user)
+    if request.method == "POST":
+        form = ProviderProfileForm(request.POST, request.FILES, instance=profile)
+        if form.is_valid():
+            update_profile(user=request.user, data=form.cleaned_data, photo=form.cleaned_data.get("photo"))
+            messages.success(request, _("تم حفظ الملف الشخصي."))
+            return redirect("profiles:my_profile")
+    else:
+        form = ProviderProfileForm(instance=profile)
+    gallery_form = GalleryItemForm()
+    verify_form = VerificationForm(instance=profile)
+    return render(request, "profiles/my_profile.html", {
+        "form": form,
+        "gallery_form": gallery_form,
+        "verify_form": verify_form,
+        "profile": profile,
+        "gallery_items": profile.gallery_items.all(),
+    })
+
+
+@login_required
+@require_POST
+def gallery_add_view(request):
+    form = GalleryItemForm(request.POST, request.FILES)
+    if form.is_valid():
+        add_gallery_item(user=request.user, image=form.cleaned_data["image"], description=form.cleaned_data.get("description", ""))
+        messages.success(request, _("تمت إضافة الصورة."))
+    else:
+        messages.error(request, _("تعذر إضافة الصورة."))
+    return redirect("profiles:my_profile")
+
+
+@login_required
+@require_POST
+def gallery_delete_view(request, item_id):
+    remove_gallery_item(user=request.user, item_id=item_id)
+    messages.success(request, _("تم حذف الصورة."))
+    return redirect("profiles:my_profile")
+
+
+@login_required
+@require_POST
+def verification_submit_view(request):
+    profile = get_or_create_profile(request.user)
+    form = VerificationForm(request.POST, request.FILES, instance=profile)
+    if form.is_valid():
+        try:
+            submit_verification(
+                user=request.user,
+                id_document=form.cleaned_data.get("id_document"),
+                diploma_document=form.cleaned_data.get("diploma_document"),
+            )
+            messages.success(request, _("تم إرسال طلب التوثيق للمراجعة."))
+        except ValidationError as e:
+            messages.error(request, e.messages[0])
+    else:
+        messages.error(request, _("يرجى التحقق من الملفات المرفوعة."))
+    return redirect("profiles:my_profile")
+
+
 @login_required
 @require_POST
 def toggle_favorite_view(request, provider_id):
     toggle_favorite(user=request.user, provider_id=provider_id)
     next_url = request.POST.get("next") or reverse("profiles:search")
     return redirect(next_url)
+
+
+@login_required
+def protected_verification_file_view(request, path):
+    if not user_can_view_private_file(request.user, path):
+        raise Http404()
+    from django.conf import settings
+    from pathlib import Path
+    media_root = Path(settings.MEDIA_ROOT).resolve()
+    full = (media_root / path).resolve()
+    if media_root not in full.parents and full != media_root:
+        raise Http404()
+    if not full.exists() or not full.is_file():
+        raise Http404()
+    return FileResponse(full.open("rb"))

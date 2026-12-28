@@ -155,3 +155,70 @@ def toggle_favorite(*, user, provider_id):
         return False
     Favorite.objects.create(user=user, provider=provider)
     return True
+
+
+def get_or_create_profile(user):
+    profile, _ = ProviderProfile.objects.get_or_create(user=user)
+    return profile
+
+
+def get_public_profile(pk):
+    return ProviderProfile.objects.select_related("user", "city", "moughataa", "neighborhood").prefetch_related("professions", "gallery_items").get(pk=pk)
+
+
+def update_profile(*, user, data, photo=None):
+    profile = get_or_create_profile(user)
+    fields = [
+        "bio", "experience_years", "city", "moughataa", "neighborhood",
+        "service_area", "hourly_rate", "daily_rate", "starting_price", "availability",
+    ]
+    for field in fields:
+        if field in data:
+            setattr(profile, field, data[field])
+    if photo:
+        profile.photo = photo
+    profile.save()
+    if "professions" in data:
+        profile.professions.set(data["professions"])
+    return profile
+
+
+def add_gallery_item(*, user, image, description=""):
+    profile = get_or_create_profile(user)
+    return profile.gallery_items.create(image=image, description=description.strip())
+
+
+def remove_gallery_item(*, user, item_id):
+    profile = get_or_create_profile(user)
+    return profile.gallery_items.filter(pk=item_id).delete()
+
+
+def submit_verification(*, user, id_document=None, diploma_document=None):
+    profile = get_or_create_profile(user)
+    if not id_document and not profile.id_document:
+        from django.core.exceptions import ValidationError
+        from django.utils.translation import gettext_lazy as _
+        raise ValidationError(_("يرجى رفع وثيقة الهوية."))
+    if id_document:
+        profile.id_document = id_document
+    if diploma_document:
+        profile.diploma_document = diploma_document
+    if profile.verification_status != ProviderProfile.VerificationStatus.VERIFIED:
+        profile.verification_status = ProviderProfile.VerificationStatus.PENDING
+    profile.save()
+    return profile
+
+
+def user_can_view_private_file(user, path):
+    if not getattr(user, "is_authenticated", False):
+        return False
+    if user.is_staff:
+        return True
+    profile = getattr(user, "provider_profile", None)
+    if not profile:
+        return False
+    normalized = str(path).lstrip("/")
+    if not normalized.startswith("profiles/verification/"):
+        return False
+    owned = {str(profile.id_document).lstrip("/"), str(profile.diploma_document).lstrip("/")}
+    return normalized in owned

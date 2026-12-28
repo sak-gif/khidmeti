@@ -44,7 +44,7 @@
           <div class="card-khidmeti">
             <div class="d-flex justify-content-between gap-2">
               <div>
-                <strong>{{ offer.provider.user.name }}</strong>
+                <strong><a href="{% url 'profiles:detail' offer.provider_id %}">{{ offer.provider.user.name }}</a></strong>
                 <div class="small text-muted">{{ offer.provider.city.name }}</div>
                 <div class="mt-1">{{ offer.price }} {% trans "أوقية" %}{% if offer.duration_days %} — {{ offer.duration_days }} {% trans "يوم" %}{% endif %}</div>
                 {% if offer.message %}<p class="small mt-2 mb-0">{{ offer.message }}</p>{% endif %}
