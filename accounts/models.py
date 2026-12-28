@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
 from django.contrib.auth.models import PermissionsMixin
 from django.core.exceptions import ValidationError
@@ -59,6 +60,9 @@ class User(AbstractBaseUser, PermissionsMixin):
     date_joined = models.DateTimeField(_("تاريخ التسجيل"), default=timezone.now)
     failed_login_attempts = models.PositiveSmallIntegerField(_("محاولات دخول فاشلة"), default=0)
     locked_until = models.DateTimeField(_("مقفل حتى"), null=True, blank=True)
+    is_suspended = models.BooleanField(_("معلّق"), default=False)
+    suspended_until = models.DateTimeField(_("معلّق حتى"), null=True, blank=True)
+    suspension_reason = models.CharField(_("سبب التعليق"), max_length=255, blank=True, default="")
 
     objects = UserManager()
 
@@ -77,3 +81,53 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     def get_short_name(self):
         return self.name
+
+
+class ModerationAction(models.Model):
+    class ActionType(models.TextChoices):
+        WARNING = "warning", _("تحذير")
+        SUSPEND = "suspend", _("تعليق الحساب")
+        UNSUSPEND = "unsuspend", _("رفع التعليق")
+        DELETE = "delete", _("حذف الحساب")
+        PASSWORD_RESET = "password_reset", _("إعادة تعيين كلمة المرور")
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="moderation_actions",
+        verbose_name=_("المستخدم"),
+    )
+    user_phone = models.CharField(_("هاتف المستخدم"), max_length=20, blank=True, default="")
+    user_name = models.CharField(_("اسم المستخدم"), max_length=120, blank=True, default="")
+    admin = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="moderation_actions_done",
+        verbose_name=_("الموظف المسؤول"),
+    )
+    report = models.ForeignKey(
+        "reviews.Report",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="moderation_actions",
+        verbose_name=_("البلاغ المرتبط"),
+    )
+    action = models.CharField(_("الإجراء"), max_length=20, choices=ActionType.choices)
+    reason = models.CharField(_("السبب أو الملاحظة"), max_length=500, blank=True, default="")
+    created_at = models.DateTimeField(_("التاريخ"), auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = _("إجراء إداري")
+        verbose_name_plural = _("الإجراءات الإدارية")
+        indexes = [
+            models.Index(fields=["user", "-created_at"], name="mod_user_created_idx"),
+        ]
+
+    def __str__(self):
+        return f"{self.get_action_display()} — {self.user_phone}"

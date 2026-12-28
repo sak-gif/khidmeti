@@ -20,6 +20,9 @@
       <a class="btn btn-outline-primary" href="{% url 'messaging:list' %}">{% trans "الرسائل" %}{% if unread_messages_count %} ({{ unread_messages_count }}){% endif %}</a>
       <a class="btn btn-outline-primary" href="{% url 'notifications:list' %}">{% trans "الإشعارات" %}{% if unread_notifications_count %} ({{ unread_notifications_count }}){% endif %}</a>
       <a class="btn btn-outline-primary" href="{% url 'requests_offers:list' %}">{% trans "طلباتي" %}</a>
+      {% if request.user.is_staff or request.user.is_superuser %}
+      <a class="btn btn-primary" href="{% url 'dashboard:index' %}">{% trans "لوحة الإدارة" %}{% if admin_pending_count %} ({{ admin_pending_count }}){% endif %}</a>
+      {% endif %}
       <form method="post" action="{% url 'accounts:logout' %}">
         {% csrf_token %}
         <button class="btn btn-outline-danger" type="submit">{% trans "تسجيل الخروج" %}</button>

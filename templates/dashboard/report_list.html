@@ -1,0 +1,46 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load i18n %}
+{% block dashboard_heading %}{% trans "البلاغات عن التقييمات" %}{% endblock %}
+{% block dashboard_content %}
+<div class="d-flex flex-wrap gap-2 mb-3">
+  <a class="btn btn-sm {% if status_filter == 'open' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="?status=open">{% trans "مفتوح" %} ({{ counts.open }})</a>
+  <a class="btn btn-sm {% if status_filter == 'under_review' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="?status=under_review">{% trans "قيد المراجعة" %} ({{ counts.under_review }})</a>
+  <a class="btn btn-sm {% if status_filter == 'resolved' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="?status=resolved">{% trans "تمت المعالجة" %} ({{ counts.resolved }})</a>
+  <a class="btn btn-sm {% if status_filter == 'dismissed' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="?status=dismissed">{% trans "مرفوض" %} ({{ counts.dismissed }})</a>
+  <a class="btn btn-sm {% if status_filter == 'all' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="?status=all">{% trans "الكل" %} ({{ counts.all }})</a>
+</div>
+
+<div class="card-khidmeti">
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>{% trans "المبلِّغ" %}</th>
+          <th>{% trans "المبلَّغ عنه" %}</th>
+          <th>{% trans "التقييم" %}</th>
+          <th>{% trans "السبب" %}</th>
+          <th>{% trans "الحالة" %}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in page_obj.object_list %}
+        <tr>
+          <td>{{ r.pk }}</td>
+          <td class="small">{% if r.reporter %}{{ r.reporter.name }}<div class="text-muted" dir="ltr">{{ r.reporter.phone }}</div>{% else %}—{% endif %}</td>
+          <td class="small">{% if r.reported_user %}{{ r.reported_user.name }}<div class="text-muted" dir="ltr">{{ r.reported_user.phone }}</div>{% else %}<span class="text-muted">{% trans "حساب محذوف" %}</span>{% endif %}</td>
+          <td class="small">{% if r.review %}{{ r.review.rating }}/5{% elif r.review_removed %}<span class="badge text-bg-secondary">{% trans "حُذف التقييم" %}</span>{% else %}—{% endif %}</td>
+          <td class="small">{{ r.reason|truncatechars:60 }}</td>
+          <td><span class="badge text-bg-light border">{{ r.get_status_display }}</span></td>
+          <td><a class="btn btn-sm btn-outline-primary" href="{% url 'dashboard:report_detail' r.pk %}">{% trans "معالجة" %}</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="text-center text-muted py-4">{% trans "لا توجد بلاغات ضمن هذا الفلتر." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "components/pagination.html" %}
+</div>
+{% endblock %}

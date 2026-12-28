@@ -1,0 +1,69 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load i18n %}
+{% block dashboard_heading %}{% trans "إدارة المستخدمين" %}{% endblock %}
+{% block dashboard_content %}
+<div class="card-khidmeti mb-3">
+  <form method="get" class="row g-2 align-items-end">
+    <div class="col-12 col-md-6">
+      <label class="form-label mb-1" for="user-q">{% trans "بحث بالاسم أو رقم الهاتف" %}</label>
+      <input type="search" id="user-q" name="q" value="{{ q }}" class="form-control form-control-sm">
+    </div>
+    <div class="col-7 col-md-4">
+      <label class="form-label mb-1" for="user-status">{% trans "الحالة" %}</label>
+      <select id="user-status" name="status" class="form-select form-select-sm">
+        <option value="all" {% if status_filter == 'all' %}selected{% endif %}>{% trans "الكل" %}</option>
+        <option value="active" {% if status_filter == 'active' %}selected{% endif %}>{% trans "نشط" %}</option>
+        <option value="suspended" {% if status_filter == 'suspended' %}selected{% endif %}>{% trans "معلّق" %}</option>
+        <option value="inactive" {% if status_filter == 'inactive' %}selected{% endif %}>{% trans "غير نشط" %}</option>
+        <option value="staff" {% if status_filter == 'staff' %}selected{% endif %}>{% trans "الإدارة" %}</option>
+      </select>
+    </div>
+    <div class="col-5 col-md-2">
+      <button type="submit" class="btn btn-sm btn-primary w-100">{% trans "تصفية" %}</button>
+    </div>
+  </form>
+</div>
+
+<div class="card-khidmeti">
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead>
+        <tr>
+          <th>{% trans "الاسم" %}</th>
+          <th>{% trans "الهاتف" %}</th>
+          <th>{% trans "الوضع" %}</th>
+          <th>{% trans "الحالة" %}</th>
+          <th>{% trans "تاريخ التسجيل" %}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in page_obj.object_list %}
+        <tr>
+          <td>{{ u.name }}</td>
+          <td dir="ltr">{{ u.phone }}</td>
+          <td>{{ u.get_mode_display }}</td>
+          <td>
+            {% if u.suspended_now %}
+              <span class="badge text-bg-warning">{% trans "معلّق" %}</span>
+            {% elif not u.is_active %}
+              <span class="badge text-bg-secondary">{% trans "غير نشط" %}</span>
+            {% else %}
+              <span class="badge text-bg-success">{% trans "نشط" %}</span>
+            {% endif %}
+            {% if u.is_staff or u.is_superuser %}
+              <span class="badge text-bg-primary">{% trans "إداري" %}</span>
+            {% endif %}
+          </td>
+          <td class="small text-muted">{{ u.date_joined|date:"Y-m-d" }}</td>
+          <td><a class="btn btn-sm btn-outline-primary" href="{% url 'dashboard:user_detail' u.pk %}">{% trans "إدارة" %}</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="text-center text-muted py-4">{% trans "لا يوجد مستخدمون مطابقون." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "components/pagination.html" %}
+</div>
+{% endblock %}

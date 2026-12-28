@@ -179,3 +179,17 @@ def user_can_view_message_image(user, path):
     if user.is_staff or user.is_superuser:
         return messages.exists()
     return any(user_can_access_conversation(user, m.conversation) for m in messages)
+
+
+def get_mission_messages_for_staff(*, user, mission):
+    from accounts.services import ensure_staff_user
+
+    ensure_staff_user(user)
+    return list(
+        Message.objects.filter(
+            conversation__request_id=mission.request_id,
+            conversation__client_id=mission.client_id,
+        )
+        .select_related("sender")
+        .order_by("created_at")[:300]
+    )

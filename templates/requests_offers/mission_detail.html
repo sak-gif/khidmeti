@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n dashboard_extras %}
 {% block title %}{% trans "المهمة" %} #{{ mission.pk }} | Khidmeti{% endblock %}
 {% block content %}
 <section class="section">
@@ -57,8 +57,8 @@
         {% for h in history %}
         <li class="py-2 border-bottom">
           <div>
-            <strong>{{ h.get_to_status_display }}</strong>
-            {% if h.from_status and h.from_status != h.to_status %}<span class="small text-muted">({% trans "من" %} {{ h.get_from_status_display }})</span>{% endif %}
+            <strong>{{ h.to_status|status_label }}</strong>
+            {% if h.from_status and h.from_status != h.to_status %}<span class="small text-muted">({% trans "من" %} {{ h.from_status|status_label }})</span>{% endif %}
           </div>
           <div class="small text-muted">
             {{ h.created_at|date:"Y-m-d H:i" }}

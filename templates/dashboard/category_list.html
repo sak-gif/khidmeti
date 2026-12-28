@@ -1,0 +1,117 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load i18n %}
+{% block dashboard_heading %}{% trans "التصنيفات والمهن" %}{% endblock %}
+{% block dashboard_content %}
+<p class="text-muted small">{% trans "يمكنك إضافة أو تعديل أو إيقاف أي تصنيف أو مهنة دون الحاجة لتعديل الكود." %}</p>
+
+<div class="card-khidmeti mb-4">
+  <h2 class="h5 mb-3">{% trans "إضافة تصنيف جديد" %}</h2>
+  <form method="post" action="{% url 'dashboard:category_create' %}" class="row g-2 align-items-end">
+    {% csrf_token %}
+    <div class="col-12 col-md-4">
+      <label class="form-label mb-1">{{ category_form.name.label }}</label>
+      {{ category_form.name }}
+    </div>
+    <div class="col-6 col-md-3">
+      <label class="form-label mb-1">{{ category_form.icon.label }} <span class="text-muted small">(icon-...)</span></label>
+      {{ category_form.icon }}
+    </div>
+    <div class="col-6 col-md-2">
+      <label class="form-label mb-1">{{ category_form.order.label }}</label>
+      {{ category_form.order }}
+    </div>
+    <div class="col-12 col-md-3 d-flex align-items-center gap-3 pb-1">
+      <div class="form-check">
+        {{ category_form.is_active }}
+        <label class="form-check-label" for="{{ category_form.is_active.id_for_label }}">{{ category_form.is_active.label }}</label>
+      </div>
+      <button type="submit" class="btn btn-primary btn-sm">{% trans "إضافة" %}</button>
+    </div>
+  </form>
+</div>
+
+{% for c in categories %}
+<div class="card-khidmeti mb-3" id="cat-{{ c.pk }}">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+      <h3 class="h5 mb-0">{{ c.name }}
+        {% if c.is_active %}<span class="badge text-bg-success">{% trans "مفعّل" %}</span>{% else %}<span class="badge text-bg-secondary">{% trans "موقوف" %}</span>{% endif %}
+      </h3>
+      <span class="small text-muted" dir="ltr">{{ c.slug }}</span>
+    </div>
+    <form method="post" action="{% url 'dashboard:category_toggle' c.pk %}">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-sm {% if c.is_active %}btn-outline-danger{% else %}btn-outline-success{% endif %}">
+        {% if c.is_active %}{% trans "إيقاف التصنيف" %}{% else %}{% trans "تفعيل التصنيف" %}{% endif %}
+      </button>
+    </form>
+  </div>
+
+  <form method="post" action="{% url 'dashboard:category_update' c.pk %}" class="row g-2 align-items-end border-bottom pb-3 mb-3">
+    {% csrf_token %}
+    <div class="col-12 col-md-4">
+      <label class="form-label mb-1 small">{% trans "اسم التصنيف" %}</label>
+      <input type="text" name="name" value="{{ c.name }}" class="form-control form-control-sm" maxlength="120" required>
+    </div>
+    <div class="col-5 col-md-3">
+      <label class="form-label mb-1 small">{% trans "رمز الأيقونة" %}</label>
+      <input type="text" name="icon" value="{{ c.icon }}" class="form-control form-control-sm" maxlength="50">
+    </div>
+    <div class="col-4 col-md-2">
+      <label class="form-label mb-1 small">{% trans "الترتيب" %}</label>
+      <input type="number" name="order" value="{{ c.order }}" class="form-control form-control-sm" min="0" required>
+    </div>
+    <div class="col-3 col-md-1 form-check ms-auto">
+      <input type="checkbox" name="is_active" class="form-check-input" id="cat-active-{{ c.pk }}" {% if c.is_active %}checked{% endif %}>
+      <label class="form-check-label small" for="cat-active-{{ c.pk }}">{% trans "نشط" %}</label>
+    </div>
+    <div class="col-12 col-md-2">
+      <button type="submit" class="btn btn-sm btn-outline-primary w-100">{% trans "حفظ التعديلات" %}</button>
+    </div>
+  </form>
+
+  <h4 class="h6">{% trans "المهن ضمن هذا التصنيف" %}</h4>
+  {% for p in c.profession_list %}
+  <div class="border rounded p-2 mb-2 bg-light bg-opacity-25">
+    <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+      <form method="post" action="{% url 'dashboard:profession_update' p.pk %}" class="d-flex flex-wrap gap-2 align-items-center flex-grow-1 mb-0">
+        {% csrf_token %}
+        <input type="text" name="name" value="{{ p.name }}" class="form-control form-control-sm" style="min-width:150px;flex:2;" maxlength="120" required aria-label="{% trans 'اسم المهنة' %}">
+        <input type="text" name="icon" value="{{ p.icon }}" class="form-control form-control-sm" style="min-width:100px;flex:1;" maxlength="50" placeholder="icon" aria-label="{% trans 'الأيقونة' %}">
+        <input type="number" name="order" value="{{ p.order }}" class="form-control form-control-sm" style="width:85px;" min="0" required aria-label="{% trans 'الترتيب' %}">
+        <label class="form-check mb-0 small">
+          <input type="checkbox" name="is_active" class="form-check-input" {% if p.is_active %}checked{% endif %}> {% trans "نشط" %}
+        </label>
+        <button type="submit" class="btn btn-sm btn-outline-primary">{% trans "حفظ" %}</button>
+      </form>
+      <form method="post" action="{% url 'dashboard:profession_toggle' p.pk %}" class="mb-0">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-sm {% if p.is_active %}btn-outline-warning{% else %}btn-outline-success{% endif %}">
+          {% if p.is_active %}{% trans "إيقاف" %}{% else %}{% trans "تفعيل" %}{% endif %}
+        </button>
+      </form>
+    </div>
+  </div>
+  {% empty %}
+  <p class="text-muted small">{% trans "لا توجد مهن ضمن هذا التصنيف بعد." %}</p>
+  {% endfor %}
+
+  <form method="post" action="{% url 'dashboard:profession_create' c.pk %}" class="row g-2 align-items-end mt-1">
+    {% csrf_token %}
+    <div class="col-12 col-md-4">
+      <input type="text" name="name" class="form-control form-control-sm" maxlength="120" required placeholder="{% trans 'اسم مهنة جديدة' %}" aria-label="{% trans 'اسم مهنة جديدة' %}">
+    </div>
+    <div class="col-5 col-md-3">
+      <input type="text" name="icon" class="form-control form-control-sm" maxlength="50" placeholder="icon" aria-label="{% trans 'الأيقونة' %}">
+    </div>
+    <div class="col-4 col-md-2">
+      <input type="number" name="order" value="0" min="0" class="form-control form-control-sm" required aria-label="{% trans 'الترتيب' %}">
+    </div>
+    <input type="hidden" name="is_active" value="on">
+    <div class="col-12 col-md-3">
+      <button type="submit" class="btn btn-sm btn-success w-100">{% trans "إضافة مهنة" %}</button>
+    </div>
+  </form>
+</div>
+{% endfor %}
+{% endblock %}

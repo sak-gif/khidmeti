@@ -165,9 +165,104 @@ def report_review(*, reporter, review, reason, description=""):
         kind=Notification.Kind.SYSTEM,
         title=str(_("بلاغ جديد عن تقييم")),
         body=reason_text,
-        url=reverse("admin:reviews_report_changelist"),
+        url=reverse("dashboard:report_detail", args=[report.pk]),
     )
     return report
+
+
+def handle_report(
+    *,
+    admin,
+    report,
+    decision,
+    sanction=None,
+    admin_note="",
+    duration_days=None,
+    remove_review=False,
+):
+    from accounts.services import (
+        _validate_duration_days,
+        delete_user_account,
+        ensure_staff_user,
+        suspend_user,
+        warn_user,
+    )
+
+    ensure_staff_user(admin)
+    if decision not in ("confirm", "dismiss"):
+        raise ValidationError(_("قرار معالجة البلاغ غير صالح."))
+    note_text = (admin_note or "").strip()
+    if not note_text:
+        raise ValidationError(_("ملاحظة الإدارة مطلوبة عند معالجة البلاغ."))
+    if len(note_text) > 2000:
+        raise ValidationError(_("ملاحظة الإدارة طويلة جداً (الحد الأقصى 2000 حرف)."))
+
+    days = None
+    sanction_value = ""
+    if decision == "confirm":
+        if sanction not in Report.Sanction.values:
+            raise ValidationError(_("يرجى اختيار عقوبة صحيحة (تحذير، تعليق، أو حذف الحساب)."))
+        sanction_value = sanction
+        if sanction == Report.Sanction.SUSPEND:
+            days = _validate_duration_days(duration_days)
+
+    with transaction.atomic():
+        locked = Report.objects.select_for_update().get(pk=report.pk)
+        if locked.status not in (Report.Status.OPEN, Report.Status.UNDER_REVIEW):
+            raise ValidationError(_("تمت معالجة هذا البلاغ مسبقاً."))
+
+        if decision == "dismiss":
+            locked.status = Report.Status.DISMISSED
+            locked.sanction = ""
+        else:
+            target = locked.reported_user
+            if target is None:
+                raise ValidationError(_("تعذّر إيجاد الحساب المبلّغ عنه."))
+            if sanction_value == Report.Sanction.WARNING:
+                warn_user(admin=admin, user=target, reason=note_text, report=locked)
+            elif sanction_value == Report.Sanction.SUSPEND:
+                suspend_user(
+                    admin=admin,
+                    user=target,
+                    reason=note_text,
+                    duration_days=days,
+                    report=locked,
+                )
+            elif sanction_value == Report.Sanction.DELETE:
+                delete_user_account(
+                    admin=admin, user=target, reason=note_text, report=locked
+                )
+            locked.status = Report.Status.RESOLVED
+            locked.sanction = sanction_value
+
+        review_removed = False
+        if decision == "confirm" and remove_review and locked.review_id:
+            Review.objects.filter(pk=locked.review_id).delete()
+            review_removed = True
+
+        locked.refresh_from_db()
+        locked.status = Report.Status.DISMISSED if decision == "dismiss" else Report.Status.RESOLVED
+        locked.sanction = sanction_value
+        locked.admin_note = note_text
+        locked.resolved_by = admin
+        locked.resolved_at = timezone.now()
+        if review_removed:
+            locked.review_removed = True
+            locked.review = None
+        locked.save(update_fields=[
+            "status", "sanction", "admin_note", "resolved_by", "resolved_at",
+            "review_removed", "review", "updated_at",
+        ])
+
+        if locked.reporter_id:
+            notify_user(
+                user=locked.reporter,
+                kind=Notification.Kind.SYSTEM,
+                title=str(_("تمت معالجة بلاغك")),
+                body=str(_("شكراً لك، قام المسؤول بمراجعة بلاغك واتخاذ الإجراء المناسب.")),
+                url=reverse("notifications:list"),
+            )
+    return locked
 
 
 def get_mission_review_panel(user, mission):

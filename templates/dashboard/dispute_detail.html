@@ -1,0 +1,141 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load i18n dashboard_extras %}
+{% block dashboard_heading %}{% trans "ملف النزاع" %} #{{ mission.pk }}{% endblock %}
+{% block dashboard_content %}
+<p><a href="{% url 'dashboard:dispute_list' %}">&larr; {% trans "العودة لقائمة النزاعات" %}</a></p>
+
+<div class="card-khidmeti mb-3">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+    <h2 class="h5 mb-0">{{ mission.request.title }}</h2>
+    <span class="badge {% if is_open %}text-bg-danger{% else %}text-bg-success{% endif %}">{{ mission.get_status_display }}</span>
+  </div>
+  <p class="mb-1"><strong>{% trans "الطلب" %}:</strong> <a href="{% url 'requests_offers:detail' mission.request_id %}" target="_blank" rel="noopener">#{{ mission.request_id }}</a></p>
+  <p class="mb-1"><strong>{% trans "المبلغ المتفق عليه" %}:</strong> {{ mission.agreed_price }} {% trans "أوقية" %}</p>
+  <div class="row g-2 mt-1">
+    <div class="col-md-6">
+      <div class="border rounded p-2">
+        <strong>{% trans "الزبون" %}</strong>: <a href="{% url 'dashboard:user_detail' mission.client_id %}">{{ mission.client.name }}</a>
+        <div class="small text-muted" dir="ltr">{{ mission.client.phone }}</div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="border rounded p-2">
+        <strong>{% trans "المزوّد" %}</strong>: <a href="{% url 'dashboard:user_detail' mission.provider.user_id %}">{{ mission.provider.user.name }}</a>
+        <div class="small text-muted" dir="ltr">{{ mission.provider.user.phone }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card-khidmeti mb-3">
+  <h3 class="h6">{% trans "تفاصيل النزاع" %}</h3>
+  <p class="mb-1"><strong>{% trans "سبب النزاع" %}:</strong> {{ mission.dispute_reason|default:"—" }}</p>
+  {% if mission.dispute_opened_at %}<p class="mb-1 small text-muted">{% trans "فُتح في" %}: {{ mission.dispute_opened_at|date:"Y-m-d H:i" }}</p>{% endif %}
+  {% if not is_open and mission.dispute_resolution %}
+  <hr>
+  <p class="mb-1"><strong>{% trans "قرار الحل" %}:</strong> <span class="badge text-bg-info">{{ mission.get_dispute_resolution_display }}</span></p>
+  {% if mission.dispute_resolved_at %}<p class="mb-1 small text-muted">{% trans "تاريخ القرار" %}: {{ mission.dispute_resolved_at|date:"Y-m-d H:i" }}{% if mission.dispute_resolved_by %} · {{ mission.dispute_resolved_by.name }}{% endif %}</p>{% endif %}
+  {% endif %}
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-6">
+    <div class="card-khidmeti h-100">
+      <h3 class="h6 mb-2">{% trans "معلومات الدفع" %}</h3>
+      {% if payment %}
+        <p class="mb-1"><strong>{% trans "المبلغ" %}:</strong> {{ payment.amount }}</p>
+        <p class="mb-1"><strong>{% trans "وسيلة الدفع" %}:</strong> {{ payment.get_method_display }}</p>
+        <p class="mb-1"><strong>{% trans "حالة الدفع" %}:</strong> {{ payment.get_status_display }}</p>
+        {% if payment.transaction_reference %}<p class="mb-1 small">{% trans "مرجع العملية" %}: <span dir="ltr">{{ payment.transaction_reference }}</span></p>{% endif %}
+        <p class="small text-muted mb-1">{% trans "تأكيد الزبون" %}: {% if payment.client_confirmed_at %}{{ payment.client_confirmed_at|date:"Y-m-d H:i" }}{% else %}—{% endif %}</p>
+        <p class="small text-muted mb-1">{% trans "تأكيد المزوّد" %}: {% if payment.provider_confirmed_at %}{{ payment.provider_confirmed_at|date:"Y-m-d H:i" }}{% else %}—{% endif %}</p>
+        {% if payment.proof_image %}
+          {% if proof_is_image %}
+          <img src="{{ payment.proof_image.url }}" alt="{% trans 'إيصال الدفع' %}" class="img-fluid rounded border mt-2 mb-2" style="max-height:240px;object-fit:contain;">
+          {% endif %}
+          <div><a class="btn btn-sm btn-outline-primary mt-1" href="{{ payment.proof_image.url }}" target="_blank" rel="noopener">{% trans "عرض إيصال الدفع" %}</a></div>
+        {% endif %}
+      {% else %}
+        <p class="text-muted small mb-0">{% trans "لم يتم تسجيل عملية دفع لهذه المهمة بعد." %}</p>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-lg-6">
+    {% if is_open %}
+    <div class="card-khidmeti h-100 border-primary">
+      <h3 class="h6 text-primary">{% trans "اتخاذ قرار حل النزاع" %}</h3>
+      <p class="small text-muted">{% trans "القرار نهائي ويُسجَّل في الجدول الزمني مع إشعار الطرفين." %}</p>
+      <form method="post" action="{% url 'dashboard:dispute_resolve' mission.pk %}" class="d-grid gap-2">
+        {% csrf_token %}
+        <div>
+          <div class="form-label mb-1">{{ resolve_form.outcome.label }}</div>
+          {% for val, label in resolve_form.fields.outcome.choices %}
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="outcome" value="{{ val }}" id="outcome-{{ val }}" {% if resolve_form.outcome.value == val %}checked{% endif %}>
+            <label class="form-check-label" for="outcome-{{ val }}">{{ label }}</label>
+          </div>
+          {% endfor %}
+        </div>
+        <div>
+          <label class="form-label mb-1" for="id_note">{{ resolve_form.note.label }}</label>
+          {{ resolve_form.note }}
+        </div>
+        <div>
+          <button type="submit" class="btn btn-primary">{% trans "تأكيد قرار الحل" %}</button>
+        </div>
+      </form>
+    </div>
+    {% else %}
+    <div class="card-khidmeti h-100">
+      <h3 class="h6">{% trans "حالة الملف" %}</h3>
+      <p class="small text-muted mb-0">{% trans "لم يعد هذا النزاع مفتوحاً؛ لا يمكن اتخاذ قرار جديد عليه." %}</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card-khidmeti h-100">
+      <h3 class="h6 mb-2">{% trans "محادثة الزبون والمزوّد حول هذا الطلب" %}</h3>
+      <p class="small text-muted">{% trans "اطّلاع للمسؤول فقط لأغراض حل النزاع." %}</p>
+      <ul class="list-unstyled mb-0">
+        {% for m in messages_list %}
+        <li class="py-2 border-bottom">
+          <div class="d-flex justify-content-between small">
+            <strong>{{ m.sender.name }} <span class="text-muted fw-normal" dir="ltr">({{ m.sender.phone }})</span></strong>
+            <span class="text-muted">{{ m.created_at|date:"m-d H:i" }}</span>
+          </div>
+          {% if m.body %}<div class="small mt-1">{{ m.body }}</div>{% endif %}
+          {% if m.image %}<div class="mt-1"><a class="small" href="{{ m.image.url }}" target="_blank" rel="noopener">{% trans "عرض الصورة المرفقة" %}</a></div>{% endif %}
+        </li>
+        {% empty %}
+        <li class="text-muted small py-2">{% trans "لا توجد رسائل متبادلة لهذا الطلب." %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card-khidmeti h-100">
+      <h3 class="h6 mb-2">{% trans "الجدول الزمني للحالات" %}</h3>
+      <ul class="list-unstyled mb-0">
+        {% for h in history %}
+        <li class="py-2 border-bottom">
+          <div>
+            <strong>{{ h.to_status|status_label }}</strong>
+            {% if h.from_status and h.from_status != h.to_status %}<span class="small text-muted">({% trans "من" %} {{ h.from_status|status_label }})</span>{% endif %}
+          </div>
+          <div class="small text-muted">
+            {{ h.created_at|date:"Y-m-d H:i" }}
+            {% if h.changed_by %} — {{ h.changed_by.name }}{% else %} — {% trans "النظام" %}{% endif %}
+          </div>
+          {% if h.note %}<div class="small mt-1">{{ h.note }}</div>{% endif %}
+        </li>
+        {% empty %}
+        <li class="text-muted small py-2">{% trans "لا يوجد سجل بعد." %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

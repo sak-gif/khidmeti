@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% block dashboard_title %}{% trans "لوحة الإدارة" %}{% endblock %} | {% trans "لوحة الإدارة" %}{% endblock %}
+{% block content %}
+{% with u=request.resolver_match.url_name %}
+<section class="section">
+  <div class="container-khidmeti" style="max-width:1150px;">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <h1 class="section-title mb-0">{% block dashboard_heading %}{% trans "لوحة الإدارة" %}{% endblock %}</h1>
+      <a class="btn btn-sm btn-outline-secondary" href="/admin/" target="_blank" rel="noopener">{% trans "لوحة Django الكلاسيكية" %}</a>
+    </div>
+    <div class="nav nav-pills flex-wrap gap-2 mb-4">
+      <a class="btn btn-sm {% if u == 'index' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="{% url 'dashboard:index' %}">{% trans "الإحصائيات" %}</a>
+      <a class="btn btn-sm {% if u == 'user_list' or u == 'user_detail' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="{% url 'dashboard:user_list' %}">{% trans "المستخدمون" %}</a>
+      <a class="btn btn-sm {% if u == 'category_list' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="{% url 'dashboard:category_list' %}">{% trans "التصنيفات والمهن" %}</a>
+      <a class="btn btn-sm {% if u == 'request_list' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="{% url 'dashboard:request_list' %}">{% trans "الطلبات" %}</a>
+      <a class="btn btn-sm {% if u == 'verification_list' or u == 'verification_detail' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="{% url 'dashboard:verification_list' %}">{% trans "توثيق المزوّدين" %}</a>
+      <a class="btn btn-sm {% if u == 'dispute_list' or u == 'dispute_detail' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="{% url 'dashboard:dispute_list' %}">{% trans "النزاعات" %}</a>
+      <a class="btn btn-sm {% if u == 'report_list' or u == 'report_detail' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="{% url 'dashboard:report_list' %}">{% trans "البلاغات" %}</a>
+    </div>
+    {% block dashboard_content %}{% endblock %}
+  </div>
+</section>
+{% endwith %}
+{% endblock %}

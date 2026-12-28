@@ -154,6 +154,10 @@ class Mission(models.Model):
         CANCELLED = "cancelled", _("ملغاة")
         DISPUTED = "disputed", _("متنازع عليها")
 
+    class DisputeResolution(models.TextChoices):
+        CONFIRM_PAYMENT = "confirm_payment", _("تأكيد الدفع وإتمام المهمة")
+        CANCEL_MISSION = "cancel_mission", _("إلغاء المهمة")
+
     request = models.OneToOneField(
         Request,
         on_delete=models.PROTECT,
@@ -188,6 +192,20 @@ class Mission(models.Model):
     completed_at = models.DateTimeField(_("تاريخ الإتمام"), null=True, blank=True)
     cancelled_at = models.DateTimeField(_("تاريخ الإلغاء"), null=True, blank=True)
     cancellation_reason = models.TextField(_("سبب الإلغاء"), blank=True)
+    dispute_reason = models.CharField(_("سبب النزاع"), max_length=500, blank=True, default="")
+    dispute_opened_at = models.DateTimeField(_("تاريخ فتح النزاع"), null=True, blank=True)
+    dispute_resolved_at = models.DateTimeField(_("تاريخ حل النزاع"), null=True, blank=True)
+    dispute_resolved_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="disputes_resolved",
+        verbose_name=_("حُلّ النزاع بواسطة"),
+    )
+    dispute_resolution = models.CharField(
+        _("قرار حل النزاع"), max_length=30, choices=DisputeResolution.choices, blank=True, default=""
+    )
     created_at = models.DateTimeField(_("تاريخ الإنشاء"), auto_now_add=True)
     updated_at = models.DateTimeField(_("تاريخ التحديث"), auto_now=True)
 
@@ -243,6 +261,7 @@ class Payment(models.Model):
         PENDING_PROVIDER = "pending_provider", _("بانتظار تأكيد المزوّد")
         CONFIRMED = "confirmed", _("مؤكد")
         DISPUTED = "disputed", _("متنازع عليه")
+        CANCELLED = "cancelled", _("ملغي")
 
     mission = models.OneToOneField(
         Mission,

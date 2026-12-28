@@ -4,7 +4,7 @@ from django.utils.translation import gettext_lazy as _
 
 class Category(models.Model):
     name = models.CharField(_("الاسم"), max_length=120, unique=True)
-    slug = models.SlugField(_("المعرّف"), max_length=140, unique=True)
+    slug = models.SlugField(_("المعرّف"), max_length=140, unique=True, allow_unicode=True)
     icon = models.CharField(_("الأيقونة"), max_length=50, blank=True)
     is_active = models.BooleanField(_("نشط"), default=True)
     order = models.PositiveIntegerField(_("الترتيب"), default=0)
@@ -26,7 +26,7 @@ class Profession(models.Model):
         verbose_name=_("التصنيف"),
     )
     name = models.CharField(_("الاسم"), max_length=120)
-    slug = models.SlugField(_("المعرّف"), max_length=140, unique=True)
+    slug = models.SlugField(_("المعرّف"), max_length=140, unique=True, allow_unicode=True)
     icon = models.CharField(_("الأيقونة"), max_length=50, blank=True)
     is_active = models.BooleanField(_("نشط"), default=True)
     order = models.PositiveIntegerField(_("الترتيب"), default=0)
@@ -42,7 +42,7 @@ class Profession(models.Model):
 
 class City(models.Model):
     name = models.CharField(_("الاسم"), max_length=120, unique=True)
-    slug = models.SlugField(_("المعرّف"), max_length=140, unique=True)
+    slug = models.SlugField(_("المعرّف"), max_length=140, unique=True, allow_unicode=True)
     latitude = models.DecimalField(
         _("خط العرض"), max_digits=9, decimal_places=6, null=True, blank=True
     )

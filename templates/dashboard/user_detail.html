@@ -1,0 +1,165 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load i18n %}
+{% block dashboard_heading %}{% trans "إدارة حساب المستخدم" %}{% endblock %}
+{% block dashboard_content %}
+<p><a href="{% url 'dashboard:user_list' %}">&larr; {% trans "العودة إلى قائمة المستخدمين" %}</a></p>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-7">
+    <div class="card-khidmeti h-100">
+      <h2 class="h5 mb-3">{{ target.name }}</h2>
+      <p class="mb-1"><strong>{% trans "رقم الهاتف" %}:</strong> <span dir="ltr">{{ target.phone }}</span></p>
+      <p class="mb-1"><strong>{% trans "الوضع" %}:</strong> {{ target.get_mode_display }}</p>
+      <p class="mb-1"><strong>{% trans "تاريخ التسجيل" %}:</strong> {{ target.date_joined|date:"Y-m-d H:i" }}</p>
+      <p class="mb-1"><strong>{% trans "عدد المهام المرتبطة" %}:</strong> {{ missions_count }}</p>
+      <p class="mb-1"><strong>{% trans "الحالة" %}:</strong>
+        {% if target.is_active %}<span class="badge text-bg-success">{% trans "حساب نشط" %}</span>{% else %}<span class="badge text-bg-secondary">{% trans "حساب معطّل" %}</span>{% endif %}
+        {% if suspended_now %}<span class="badge text-bg-warning">{% trans "معلّق حالياً" %}</span>{% endif %}
+      </p>
+      {% if suspended_now and target.suspension_reason %}
+      <p class="mb-1"><strong>{% trans "سبب التعليق" %}:</strong> {{ target.suspension_reason }}</p>
+      {% endif %}
+      {% if suspended_now and target.suspended_until %}
+      <p class="mb-1"><strong>{% trans "ينتهي التعليق في" %}:</strong> {{ target.suspended_until|date:"Y-m-d H:i" }}</p>
+      {% endif %}
+      {% if target.failed_login_attempts or target.locked_until %}
+      <p class="mb-1 text-muted small">{% trans "محاولات الدخول الفاشلة" %}: {{ target.failed_login_attempts }}{% if target.locked_until %} · {% trans "مقفل حتى" %} {{ target.locked_until|date:"H:i" }}{% endif %}</p>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card-khidmeti h-100">
+      <h3 class="h6 mb-2">{% trans "ملف المزوّد" %}</h3>
+      {% if profile %}
+        <p class="mb-1">{% trans "حالة التوثيق" %}: <strong>{{ profile.get_verification_status_display }}</strong></p>
+        {% if profile.city %}<p class="mb-1 small text-muted">{{ profile.city.name }}</p>{% endif %}
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'dashboard:verification_detail' profile.pk %}">{% trans "مراجعة التوثيق" %}</a>
+      {% else %}
+        <p class="text-muted small mb-0">{% trans "لا يوجد ملف مزوّد لهذا الحساب." %}</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% if not can_moderate_target %}
+<div class="alert alert-info">{% trans "لا يمكنك تطبيق إجراءات إشرافية على هذا الحساب (حسابك الشخصي أو حساب إداري آخر)." %}</div>
+{% else %}
+<div class="row g-3 mb-3">
+  <div class="col-md-6">
+    <div class="card-khidmeti h-100">
+      <h3 class="h6">{% trans "إرسال تحذير" %}</h3>
+      <form method="post" action="{% url 'dashboard:user_warn' target.pk %}" class="d-grid gap-2">
+        {% csrf_token %}
+        <label class="form-label mb-0">{{ warn_form.reason.label }}</label>
+        {{ warn_form.reason }}
+        <button type="submit" class="btn btn-warning btn-sm">{% trans "إرسال تحذير" %}</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card-khidmeti h-100">
+      <h3 class="h6">{% trans "تعليق الحساب مؤقتاً" %}</h3>
+      <form method="post" action="{% url 'dashboard:user_suspend' target.pk %}" class="d-grid gap-2">
+        {% csrf_token %}
+        <label class="form-label mb-0">{{ suspend_form.reason.label }}</label>
+        {{ suspend_form.reason }}
+        <label class="form-label mb-0">{{ suspend_form.duration_days.label }}</label>
+        {{ suspend_form.duration_days }}
+        <button type="submit" class="btn btn-danger btn-sm">{% trans "تعليق الحساب" %}</button>
+      </form>
+    </div>
+  </div>
+  {% if suspended_now %}
+  <div class="col-md-6">
+    <div class="card-khidmeti h-100">
+      <h3 class="h6">{% trans "رفع التعليق" %}</h3>
+      <form method="post" action="{% url 'dashboard:user_unsuspend' target.pk %}" class="d-grid gap-2">
+        {% csrf_token %}
+        <label class="form-label mb-0">{{ unsuspend_form.reason.label }}</label>
+        {{ unsuspend_form.reason }}
+        <button type="submit" class="btn btn-success btn-sm">{% trans "رفع التعليق" %}</button>
+      </form>
+    </div>
+  </div>
+  {% endif %}
+  <div class="col-md-6">
+    <div class="card-khidmeti h-100">
+      <h3 class="h6">{% trans "إعادة تعيين كلمة المرور" %}</h3>
+      <p class="small text-muted">{% trans "يتم ذلك بعد التحقق من هوية المستخدم عبر الهاتف." %}</p>
+      <form method="post" action="{% url 'dashboard:user_reset_password' target.pk %}" class="d-grid gap-2">
+        {% csrf_token %}
+        <label class="form-label mb-0">{{ password_form.password1.label }}</label>
+        {{ password_form.password1 }}
+        <label class="form-label mb-0">{{ password_form.password2.label }}</label>
+        {{ password_form.password2 }}
+        <button type="submit" class="btn btn-primary btn-sm">{% trans "تعيين كلمة المرور" %}</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-12">
+    <div class="card-khidmeti border-danger">
+      <h3 class="h6 text-danger">{% trans "حذف الحساب أو إخفاء البيانات الشخصية" %}</h3>
+      <p class="small text-muted">
+        {% if has_history %}
+          {% trans "لهذا الحساب سجل مهام أو تعاملات، لذا سيتم إخفاء بياناته الشخصية وتعطيله مع الاحتفاظ بالسجلات المالية والقانونية." %}
+        {% else %}
+          {% trans "لا يملك هذا الحساب سجلاً تجارياً؛ سيتم حذفه نهائياً مع ملفاته المرفوعة." %}
+        {% endif %}
+      </p>
+      <form method="post" action="{% url 'dashboard:user_delete' target.pk %}" class="d-grid gap-2">
+        {% csrf_token %}
+        <label class="form-label mb-0">{{ delete_form.reason.label }}</label>
+        {{ delete_form.reason }}
+        <div class="form-check">
+          {{ delete_form.confirm }}
+          <label class="form-check-label" for="{{ delete_form.confirm.id_for_label }}">{{ delete_form.confirm.label }}</label>
+        </div>
+        <div>
+          <button type="submit" class="btn btn-danger">{% trans "تنفيذ الحذف" %}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card-khidmeti h-100">
+      <h3 class="h6 mb-2">{% trans "سجل الإجراءات الإدارية" %}</h3>
+      <ul class="list-unstyled mb-0">
+        {% for a in actions %}
+        <li class="py-2 border-bottom">
+          <div class="d-flex justify-content-between">
+            <strong>{{ a.get_action_display }}</strong>
+            <span class="small text-muted">{{ a.created_at|date:"Y-m-d H:i" }}</span>
+          </div>
+          {% if a.reason %}<div class="small">{{ a.reason }}</div>{% endif %}
+          <div class="small text-muted">{% trans "بواسطة" %}: {% if a.admin %}{{ a.admin.name }}{% else %}{% trans "مسؤول محذوف" %}{% endif %}</div>
+        </li>
+        {% empty %}
+        <li class="text-muted small py-2">{% trans "لا توجد إجراءات إدارية مسجّلة." %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card-khidmeti h-100">
+      <h3 class="h6 mb-2">{% trans "البلاغات المقدّمة ضد هذا الحساب" %}</h3>
+      <ul class="list-unstyled mb-0">
+        {% for r in reports_received %}
+        <li class="py-2 border-bottom d-flex justify-content-between align-items-center">
+          <div>
+            <div class="small">{{ r.reason }}</div>
+            <div class="small text-muted">{{ r.get_status_display }} · {{ r.created_at|date:"Y-m-d" }}</div>
+          </div>
+          <a class="btn btn-sm btn-outline-secondary" href="{% url 'dashboard:report_detail' r.pk %}">{% trans "عرض" %}</a>
+        </li>
+        {% empty %}
+        <li class="text-muted small py-2">{% trans "لا توجد بلاغات ضد هذا الحساب." %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

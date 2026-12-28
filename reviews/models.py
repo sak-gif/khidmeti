@@ -93,7 +93,26 @@ class Report(models.Model):
     status = models.CharField(
         _("الحالة"), max_length=20, choices=Status.choices, default=Status.OPEN
     )
+
+    class Sanction(models.TextChoices):
+        WARNING = "warning", _("تحذير")
+        SUSPEND = "suspend", _("تعليق الحساب")
+        DELETE = "delete", _("حذف الحساب")
+
     admin_note = models.TextField(_("ملاحظة الإدارة"), blank=True)
+    sanction = models.CharField(
+        _("العقوبة المطبقة"), max_length=20, choices=Sanction.choices, blank=True, default=""
+    )
+    review_removed = models.BooleanField(_("حُذف التقييم المخالف"), default=False)
+    resolved_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="reports_resolved",
+        verbose_name=_("عولج بواسطة"),
+    )
+    resolved_at = models.DateTimeField(_("تاريخ المعالجة"), null=True, blank=True)
     created_at = models.DateTimeField(_("تاريخ الإنشاء"), auto_now_add=True)
     updated_at = models.DateTimeField(_("تاريخ التحديث"), auto_now=True)
 

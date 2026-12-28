@@ -1,0 +1,74 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load i18n %}
+{% block dashboard_heading %}{% trans "مراجعة وثائق التوثيق" %}{% endblock %}
+{% block dashboard_content %}
+<p><a href="{% url 'dashboard:verification_list' %}">&larr; {% trans "العودة لقائمة التوثيق" %}</a></p>
+
+<div class="card-khidmeti mb-3">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+    <h2 class="h5 mb-0">{{ profile.user.name }}</h2>
+    <span class="badge text-bg-light border">{{ profile.get_verification_status_display }}</span>
+  </div>
+  <p class="mb-1"><strong>{% trans "الهاتف" %}:</strong> <span dir="ltr">{{ profile.user.phone }}</span> · <a href="{% url 'dashboard:user_detail' profile.user_id %}">{% trans "إدارة الحساب" %}</a></p>
+  <p class="mb-1"><strong>{% trans "المدينة" %}:</strong> {% if profile.city %}{{ profile.city.name }}{% else %}—{% endif %}</p>
+  <p class="mb-1"><strong>{% trans "المهن" %}:</strong> {% for prof in profile.professions.all %}{{ prof.name }}{% if not forloop.last %}، {% endif %}{% empty %}—{% endfor %}</p>
+  {% if profile.experience_years %}<p class="mb-1"><strong>{% trans "سنوات الخبرة" %}:</strong> {{ profile.experience_years }}</p>{% endif %}
+  {% if profile.bio %}<p class="mb-1"><strong>{% trans "نبذة" %}:</strong> {{ profile.bio }}</p>{% endif %}
+  {% if profile.verified_at %}<p class="mb-1 small text-muted">{% trans "تاريخ التوثيق" %}: {{ profile.verified_at|date:"Y-m-d H:i" }}</p>{% endif %}
+  {% if profile.verification_note %}<div class="alert alert-secondary small mb-0 mt-2">{% trans "آخر ملاحظة" %}: {{ profile.verification_note }}</div>{% endif %}
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-6">
+    <div class="card-khidmeti h-100">
+      <h3 class="h6">{% trans "بطاقة التعريف الوطنية" %}</h3>
+      {% if profile.id_document %}
+        {% if id_is_image %}
+          <img src="{{ profile.id_document.url }}" alt="{% trans 'بطاقة التعريف' %}" class="img-fluid rounded border mb-2" style="max-height:360px;object-fit:contain;">
+        {% endif %}
+        <div><a class="btn btn-sm btn-outline-primary" href="{{ profile.id_document.url }}" target="_blank" rel="noopener">{% trans "فتح وثيقة التعريف" %}</a></div>
+      {% else %}
+        <p class="text-danger small mb-0">{% trans "لم يقم المزوّد برفع بطاقة التعريف بعد — لا يمكن اعتماد التوثيق بدونها." %}</p>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card-khidmeti h-100">
+      <h3 class="h6">{% trans "الشهادة أو الدبلوم (إن وُجد)" %}</h3>
+      {% if profile.diploma_document %}
+        {% if diploma_is_image %}
+          <img src="{{ profile.diploma_document.url }}" alt="{% trans 'الشهادة' %}" class="img-fluid rounded border mb-2" style="max-height:360px;object-fit:contain;">
+        {% endif %}
+        <div><a class="btn btn-sm btn-outline-primary" href="{{ profile.diploma_document.url }}" target="_blank" rel="noopener">{% trans "فتح الشهادة" %}</a></div>
+      {% else %}
+        <p class="text-muted small mb-0">{% trans "لم تُرفق شهادة." %}</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card-khidmeti h-100 border-success">
+      <h3 class="h6 text-success">{% trans "اعتماد التوثيق" %}</h3>
+      <form method="post" action="{% url 'dashboard:verification_approve' profile.pk %}" class="d-grid gap-2">
+        {% csrf_token %}
+        <label class="form-label mb-0">{{ approve_form.note.label }}</label>
+        {{ approve_form.note }}
+        <button type="submit" class="btn btn-success">{% trans "تأكيد اعتماد المزوّد" %}</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card-khidmeti h-100 border-danger">
+      <h3 class="h6 text-danger">{% trans "رفض طلب التوثيق" %}</h3>
+      <form method="post" action="{% url 'dashboard:verification_reject' profile.pk %}" class="d-grid gap-2">
+        {% csrf_token %}
+        <label class="form-label mb-0">{{ reject_form.note.label }}</label>
+        {{ reject_form.note }}
+        <button type="submit" class="btn btn-outline-danger">{% trans "رفض الطلب مع إرسال السبب" %}</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

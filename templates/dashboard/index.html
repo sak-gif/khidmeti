@@ -1,0 +1,148 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load i18n %}
+{% block dashboard_heading %}{% trans "لوحة الإدارة" %}{% endblock %}
+{% block dashboard_content %}
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-4 col-xl-3">
+    <a class="card-khidmeti d-block text-decoration-none h-100" href="{% url 'dashboard:user_list' %}">
+      <div class="text-muted small">{% trans "إجمالي التسجيلات" %}</div>
+      <div class="h3 fw-bold mb-1">{{ stats.registrations_total }}</div>
+      <div class="small text-muted">{% trans "اليوم" %}: {{ stats.registrations_today }} · {% trans "7 أيام" %}: {{ stats.registrations_7d }}</div>
+    </a>
+  </div>
+  <div class="col-6 col-md-4 col-xl-3">
+    <a class="card-khidmeti d-block text-decoration-none h-100" href="{% url 'dashboard:request_list' %}">
+      <div class="text-muted small">{% trans "الطلبات المنشورة" %}</div>
+      <div class="h3 fw-bold mb-1">{{ stats.requests_total }}</div>
+      <div class="small text-muted">{% trans "مفتوحة" %}: {{ stats.requests_open }} · {% trans "30 يوماً" %}: {{ stats.requests_30d }}</div>
+    </a>
+  </div>
+  <div class="col-6 col-md-4 col-xl-3">
+    <div class="card-khidmeti h-100">
+      <div class="text-muted small">{% trans "المهام المكتملة" %}</div>
+      <div class="h3 fw-bold mb-1">{{ stats.missions_completed }}</div>
+      <div class="small text-muted">{% trans "إجمالي المهام" %}: {{ stats.missions_total }} · {% trans "ملغاة" %}: {{ stats.missions_cancelled }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-xl-3">
+    <a class="card-khidmeti d-block text-decoration-none h-100" href="{% url 'dashboard:dispute_list' %}">
+      <div class="text-muted small">{% trans "النزاعات المفتوحة" %}</div>
+      <div class="h3 fw-bold text-danger mb-1">{{ stats.open_disputes }}</div>
+      <div class="small text-muted">{% trans "بانتظار قرار الإدارة" %}</div>
+    </a>
+  </div>
+  <div class="col-6 col-md-4 col-xl-3">
+    <a class="card-khidmeti d-block text-decoration-none h-100" href="{% url 'dashboard:report_list' %}">
+      <div class="text-muted small">{% trans "البلاغات غير المعالجة" %}</div>
+      <div class="h3 fw-bold text-warning mb-1">{{ stats.open_reports }}</div>
+      <div class="small text-muted">{% trans "بلاغات التقييمات المسيئة" %}</div>
+    </a>
+  </div>
+  <div class="col-6 col-md-4 col-xl-3">
+    <a class="card-khidmeti d-block text-decoration-none h-100" href="{% url 'dashboard:verification_list' %}">
+      <div class="text-muted small">{% trans "طلبات التوثيق قيد المراجعة" %}</div>
+      <div class="h3 fw-bold text-primary mb-1">{{ stats.pending_verifications }}</div>
+      <div class="small text-muted">{% trans "التحقق من بطاقة التعريف" %}</div>
+    </a>
+  </div>
+  <div class="col-6 col-md-4 col-xl-3">
+    <a class="card-khidmeti d-block text-decoration-none h-100" href="{% url 'dashboard:user_list' %}?status=suspended">
+      <div class="text-muted small">{% trans "الحسابات المعلّقة" %}</div>
+      <div class="h3 fw-bold mb-1">{{ stats.users_suspended }}</div>
+      <div class="small text-muted">{% trans "حسابات نشطة إجمالاً" %}: {{ stats.users_active }}</div>
+    </a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-lg-6">
+    <div class="card-khidmeti h-100">
+      <h2 class="h6 mb-3">{% trans "التسجيلات خلال آخر 7 أيام" %}</h2>
+      {% for d in stats.daily_registrations %}
+      <div class="mb-2">
+        <div class="d-flex justify-content-between small mb-1">
+          <span>{{ d.date|date:"Y-m-d" }}</span>
+          <strong>{{ d.count }}</strong>
+        </div>
+        <div class="progress" style="height:8px;">
+          <div class="progress-bar bg-success" role="progressbar" style="width: {{ d.pct }}%;" aria-valuenow="{{ d.count }}" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card-khidmeti h-100">
+      <h2 class="h6 mb-3">{% trans "المهن الأكثر طلباً" %}</h2>
+      {% for item in stats.top_professions %}
+      <div class="mb-2">
+        <div class="d-flex justify-content-between small mb-1">
+          <span>{{ item.profession.name }} <span class="text-muted">({{ item.profession.category.name }})</span></span>
+          <strong>{{ item.count }}</strong>
+        </div>
+        <div class="progress" style="height:8px;">
+          <div class="progress-bar" role="progressbar" style="width: {{ item.pct }}%;" aria-valuenow="{{ item.count }}" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-muted mb-0">{% trans "لا توجد طلبات منشورة بعد." %}</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="card-khidmeti h-100">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="h6 mb-0">{% trans "طلبات التوثيق المعلّقة" %}</h2>
+        <a class="small" href="{% url 'dashboard:verification_list' %}">{% trans "عرض الكل" %}</a>
+      </div>
+      <ul class="list-unstyled mb-0">
+        {% for p in pending_profiles %}
+        <li class="py-2 border-bottom d-flex justify-content-between align-items-center">
+          <span>{{ p.user.name }} <span class="text-muted small" dir="ltr">{{ p.user.phone }}</span></span>
+          <a class="btn btn-sm btn-outline-primary" href="{% url 'dashboard:verification_detail' p.pk %}">{% trans "مراجعة" %}</a>
+        </li>
+        {% empty %}
+        <li class="text-muted small py-2">{% trans "لا توجد طلبات توثيق معلّقة." %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card-khidmeti h-100">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="h6 mb-0">{% trans "النزاعات النشطة" %}</h2>
+        <a class="small" href="{% url 'dashboard:dispute_list' %}">{% trans "عرض الكل" %}</a>
+      </div>
+      <ul class="list-unstyled mb-0">
+        {% for m in open_disputes_list %}
+        <li class="py-2 border-bottom">
+          <a href="{% url 'dashboard:dispute_detail' m.pk %}"><strong>#{{ m.pk }}</strong> — {{ m.request.title }}</a>
+          <div class="small text-muted">{{ m.client.name }} / {{ m.provider.user.name }}</div>
+        </li>
+        {% empty %}
+        <li class="text-muted small py-2">{% trans "لا توجد نزاعات مفتوحة." %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card-khidmeti h-100">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="h6 mb-0">{% trans "أحدث المسجّلين" %}</h2>
+        <a class="small" href="{% url 'dashboard:user_list' %}">{% trans "عرض الكل" %}</a>
+      </div>
+      <ul class="list-unstyled mb-0">
+        {% for u in stats.recent_users %}
+        <li class="py-2 border-bottom d-flex justify-content-between align-items-center">
+          <a href="{% url 'dashboard:user_detail' u.pk %}">{{ u.name }}</a>
+          <span class="small text-muted" dir="ltr">{{ u.phone }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

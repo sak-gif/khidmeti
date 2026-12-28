@@ -1,1531 +1,3336 @@
 msgid ""
-msgstr "Project-Id-Version: khidmeti 1.0\nReport-Msgid-Bugs-To: \nPOT-Creation-Date: 2026-12-28 15:26+0000\nPO-Revision-Date: 2026-12-27 16:30+0000\nLast-Translator: Khidmeti Team\nLanguage-Team: French\nLanguage: fr\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\n"
+msgstr "Project-Id-Version: khidmeti 1.0\nReport-Msgid-Bugs-To: \nPOT-Creation-Date: 2026-12-28 16:44+0000\nPO-Revision-Date: 2026-12-27 16:30+0000\nLast-Translator: Khidmeti Team\nLanguage-Team: French\nLanguage: fr\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\n"
 
+#: accounts/admin.py:18
 msgid "المعلومات الشخصية"
 msgstr "Informations personnelles"
 
+#: accounts/admin.py:20
 msgid "الصلاحيات"
 msgstr "Permissions"
 
+#: accounts/admin.py:24
+msgid "التعليق وحماية الحساب"
+msgstr "Suspension et sécurité du compte"
+
+#: accounts/admin.py:27
 msgid "التواريخ"
 msgstr "Dates"
 
+#: accounts/admin.py:52
+#, python-format
+msgid "تم %(verb)s %(ok)s حساب (فشل: %(failed)s)."
+msgstr "Action : %(verb)s — %(ok)s compte(s) traité(s), %(failed)s échec(s)."
+
+#: accounts/admin.py:56
+msgid "إرسال تحذير للحسابات المحددة"
+msgstr "Envoyer un avertissement aux comptes sélectionnés"
+
+#: accounts/admin.py:61 accounts/services.py:196
+msgid "تحذير من إدارة المنصة"
+msgstr "Avertissement de l'administration de la plateforme"
+
+#: accounts/admin.py:62 accounts/models.py:88 reviews/models.py:98
+msgid "تحذير"
+msgstr "Avertissement"
+
+#: accounts/admin.py:65
+msgid "تعليق الحسابات المحددة"
+msgstr "Suspendre les comptes sélectionnés"
+
+#: accounts/admin.py:70
+msgid "تعليق من طرف الإدارة"
+msgstr "Suspension par l'administration"
+
+#: accounts/admin.py:71
+msgid "تعليق"
+msgstr "Suspension"
+
+#: accounts/admin.py:74
+msgid "رفع التعليق عن الحسابات المحددة"
+msgstr "Lever la suspension des comptes sélectionnés"
+
+#: accounts/admin.py:79
+msgid "رفع التعليق من طرف الإدارة"
+msgstr "Suspension levée par l'administration"
+
+#: accounts/admin.py:80 accounts/models.py:90
+#: templates/dashboard/user_detail.html:75
+#: templates/dashboard/user_detail.html:80
+msgid "رفع التعليق"
+msgstr "Lever la suspension"
+
+#: accounts/admin.py:83
+msgid "فك قفل محاولات الدخول للحسابات المحددة"
+msgstr "Déverrouiller les tentatives de connexion des comptes sélectionnés"
+
+#: accounts/admin.py:89
+msgid "تم فك قفل الحسابات المحددة."
+msgstr "Les comptes sélectionnés ont été déverrouillés."
+
+#: accounts/forms.py:10 accounts/forms.py:47
 msgid "كلمة المرور"
 msgstr "Mot de passe"
 
+#: accounts/forms.py:11 dashboard/forms.py:49
 msgid "تأكيد كلمة المرور"
 msgstr "Confirmer le mot de passe"
 
+#: accounts/forms.py:17 accounts/models.py:45 catalog/models.py:6
+#: catalog/models.py:28 catalog/models.py:44 catalog/models.py:70
+#: catalog/models.py:90 dashboard/forms.py:80 templates/accounts/profile.html:9
+#: templates/dashboard/user_list.html:32
 msgid "الاسم"
 msgstr "Nom"
 
+#: accounts/forms.py:18 accounts/forms.py:46 accounts/models.py:40
+#: templates/accounts/profile.html:10 templates/dashboard/user_detail.html:11
 msgid "رقم الهاتف"
 msgstr "Numéro de téléphone"
 
+#: accounts/forms.py:19
 msgid "أنا"
 msgstr "Je suis"
 
+#: accounts/forms.py:35 dashboard/forms.py:59
 msgid "كلمتا المرور غير متطابقتين."
 msgstr "Les mots de passe ne correspondent pas."
 
+#: accounts/forms.py:54 accounts/models.py:53
+#: templates/dashboard/user_detail.html:12
+#: templates/dashboard/user_list.html:34
 msgid "الوضع"
 msgstr "Mode"
 
+#: accounts/middleware.py:25
+#, python-format
+msgid "تم تعليق حسابك من طرف الإدارة. %(reason)s"
+msgstr "Votre compte a été suspendu par l'administration. %(reason)s"
+
+#: accounts/models.py:15
 msgid "رقم الهاتف مطلوب"
 msgstr "Le numéro de téléphone est obligatoire"
 
+#: accounts/models.py:25
 msgid "مدير النظام يجب أن يكون لديه صلاحيات المدير"
 msgstr "Un administrateur doit disposer des droits d'administration"
 
+#: accounts/models.py:31
 msgid "العربية"
 msgstr "Arabe"
 
+#: accounts/models.py:32
 msgid "الفرنسية"
 msgstr "Français"
 
+#: accounts/models.py:35
 msgid "زبون"
 msgstr "Client"
 
+#: accounts/models.py:36 templates/home.html:67
+#: templates/profiles/search.html:115
 msgid "مزوّد خدمة"
 msgstr "Prestataire"
 
+#: accounts/models.py:37
 msgid "الاثنان"
 msgstr "Les deux"
 
+#: accounts/models.py:47
 msgid "اللغة"
 msgstr "Langue"
 
+#: accounts/models.py:58 catalog/models.py:9 catalog/models.py:31
+#: catalog/models.py:52 dashboard/forms.py:97
+#: templates/dashboard/category_list.html:66
+#: templates/dashboard/category_list.html:83
+#: templates/dashboard/user_list.html:15 templates/dashboard/user_list.html:52
 msgid "نشط"
 msgstr "Actif"
 
+#: accounts/models.py:59
 msgid "موظف إداري"
 msgstr "Personnel administratif"
 
+#: accounts/models.py:60 templates/dashboard/user_detail.html:13
+#: templates/dashboard/user_list.html:36
 msgid "تاريخ التسجيل"
 msgstr "Date d'inscription"
 
+#: accounts/models.py:61
 msgid "محاولات دخول فاشلة"
 msgstr "Tentatives de connexion échouées"
 
+#: accounts/models.py:62 templates/dashboard/user_detail.html:26
 msgid "مقفل حتى"
 msgstr "Verrouillé jusqu'au"
 
+#: accounts/models.py:63 templates/dashboard/user_list.html:16
+#: templates/dashboard/user_list.html:48
+msgid "معلّق"
+msgstr "Suspendu"
+
+#: accounts/models.py:64
+msgid "معلّق حتى"
+msgstr "Suspendu jusqu'au"
+
+#: accounts/models.py:65 dashboard/forms.py:19
+#: templates/dashboard/user_detail.html:20
+msgid "سبب التعليق"
+msgstr "Motif de la suspension"
+
+#: accounts/models.py:73
 msgid "مستخدم"
 msgstr "Utilisateur"
 
+#: accounts/models.py:74 templates/dashboard/base_dashboard.html:14
 msgid "المستخدمون"
 msgstr "Utilisateurs"
 
-msgid "أدخل رقم هاتف موريتاني يبدأ بـ +222"
-msgstr "Saisissez un numéro mauritanien commençant par +222"
-
-msgid "رقم الهاتف يجب أن يبدأ بـ +222 ويتبعه 8 أرقام"
-msgstr "Le numéro doit commencer par +222 suivi de 8 chiffres"
-
-msgid "يوجد حساب بهذا الرقم بالفعل."
-msgstr "Un compte avec ce numéro existe déjà."
-
-msgid "تم قفل الحساب مؤقتاً بسبب محاولات كثيرة. حاول لاحقاً."
-msgstr "Compte temporairement verrouillé après trop de tentatives. Réessayez plus tard."
-
-msgid "رقم الهاتف أو كلمة المرور غير صحيحة."
-msgstr "Numéro de téléphone ou mot de passe incorrect."
-
-msgid "وضع غير صالح."
-msgstr "Mode invalide."
-
-msgid "تم إنشاء الحساب بنجاح."
-msgstr "Compte créé avec succès."
-
-msgid "مرحباً بك."
-msgstr "Bienvenue."
-
-msgid "تم تغيير الوضع."
-msgstr "Mode changé."
-
-msgid "تم تسجيل الخروج."
-msgstr "Déconnexion réussie."
-
-msgid "المعرّف"
-msgstr "Identifiant"
-
-msgid "الأيقونة"
-msgstr "Icône"
-
-msgid "الترتيب"
-msgstr "Tri"
-
-msgid "تصنيف"
-msgstr "Catégorie"
-
-msgid "التصنيفات"
-msgstr "Catégories"
-
-msgid "التصنيف"
-msgstr "Catégorie"
-
-msgid "مهنة"
-msgstr "Métier"
-
-msgid "المهن"
-msgstr "Métiers"
-
-msgid "خط العرض"
-msgstr "Latitude"
-
-msgid "خط الطول"
-msgstr "Longitude"
-
-msgid "مدينة"
-msgstr "Ville"
-
-msgid "المدن"
-msgstr "Villes"
-
-msgid "المدينة"
-msgstr "Ville"
-
-msgid "مقاطعة"
-msgstr "Moughataa"
-
-msgid "المقاطعات"
-msgstr "Moughataas"
-
-msgid "المقاطعة"
-msgstr "Moughataa"
-
-msgid "حي"
-msgstr "Quartier"
-
-msgid "الأحياء"
-msgstr "Quartiers"
-
-msgid "سباكة"
-msgstr "Plomberie"
-
-msgid "كهرباء"
-msgstr "Électricité"
-
-msgid "دهان"
-msgstr "Peinture"
-
-msgid "نجارة"
-msgstr "Menuiserie"
-
-msgid "تكييف"
-msgstr "Climatisation"
-
-msgid "ميكانيك"
-msgstr "Mécanique"
-
-msgid "خياطة"
-msgstr "Couture"
-
-msgid "تنظيف"
-msgstr "Ménage"
-
-msgid "برمجة"
-msgstr "Programmation"
-
-msgid "انشر طلبك، ثم قارن العروض، ثم اختر مقدم الخدمة وقيّمه بعد انتهاء العمل."
-msgstr "Publiez votre demande, comparez les offres, choisissez un prestataire et évaluez son travail une fois terminé."
-
-msgid "اختر المهنة"
-msgstr "Choisissez un métier"
-
-msgid "عرض كل المهن"
-msgstr "Voir tous les métiers"
-
-msgid "ابحث عن مهنة أو خدمة"
-msgstr "Rechercher un métier ou un service"
-
-msgid "انشر طلبك"
-msgstr "Publier votre demande"
-
-msgid "كيف تعمل خدمتي؟"
-msgstr "Comment fonctionne Khidmeti ?"
-
-msgid "أفضل المزوّدين"
-msgstr "Meilleurs prestataires"
-
-msgid "لا يوجد مزوّدون بعد"
-msgstr "Aucun prestataire pour le moment"
-
-msgid "سيظهر المزوّدون المعتمدون هنا قريباً."
-msgstr "Les prestataires vérifiés apparaîtront bientôt ici."
-
-msgid "نواكشوط، تفرغ زينة"
-msgstr "Nouakchott, Tfrg Zina"
-
-msgid "الطلب"
-msgstr "Demande"
-
-msgid "الزبون"
-msgstr "Client"
-
-msgid "مزوّد الخدمة"
-msgstr "Prestataire"
-
-msgid "تاريخ الإنشاء"
-msgstr "Date de création"
-
-msgid "آخر تحديث"
-msgstr "Dernière mise à jour"
-
-msgid "محادثة"
-msgstr "Conversation"
-
-msgid "المحادثات"
-msgstr "Conversations"
-
-msgid "المحادثة"
-msgstr "Conversation"
-
-msgid "المرسل"
-msgstr "Expéditeur"
-
-msgid "النص"
-msgstr "Texte"
-
-msgid "صورة"
-msgstr "Image"
-
-msgid "مقروءة"
-msgstr "Lu"
-
-msgid "تاريخ الإرسال"
-msgstr "Date d'envoi"
-
-msgid "رسالة"
-msgstr "Message"
-
-msgid "الرسائل"
-msgstr "Messages"
-
-msgid "عرض جديد"
-msgstr "Nouvelle offre"
-
-msgid "تم قبول العرض"
-msgstr "Offre acceptée"
-
-msgid "رسالة جديدة"
-msgstr "Nouveau message"
-
-msgid "حالة المهمة"
-msgstr "Statut de la mission"
-
-msgid "تقييم جديد"
-msgstr "Nouvelle évaluation"
-
-msgid "نظام"
-msgstr "Système"
-
+#: accounts/models.py:89 reviews/models.py:99
+#: templates/dashboard/user_detail.html:68
+msgid "تعليق الحساب"
+msgstr "Suspension du compte"
+
+#: accounts/models.py:91 reviews/models.py:100
+msgid "حذف الحساب"
+msgstr "Suppression du compte"
+
+#: accounts/models.py:92 templates/dashboard/user_detail.html:87
+msgid "إعادة تعيين كلمة المرور"
+msgstr "Réinitialisation du mot de passe"
+
+#: accounts/models.py:100 notifications/models.py:19 profiles/models.py:22
+#: profiles/models.py:129
 msgid "المستخدم"
 msgstr "Utilisateur"
 
-msgid "النوع"
-msgstr "Type"
-
-msgid "العنوان"
-msgstr "Titre"
-
-msgid "المحتوى"
-msgstr "Contenu"
-
-msgid "الرابط"
-msgstr "Lien"
-
-msgid "مقروء"
-msgstr "Lu"
-
-msgid "إشعار"
-msgstr "Notification"
-
-msgid "الإشعارات"
-msgstr "Notifications"
-
-msgid "متاح"
-msgstr "Disponible"
-
-msgid "مشغول"
-msgstr "Occupé"
-
-msgid "غير متاح"
-msgstr "Indisponible"
-
-msgid "غير موثّق"
-msgstr "Non vérifié"
-
-msgid "قيد المراجعة"
-msgstr "En cours de vérification"
-
-msgid "موثّق"
-msgstr "Vérifié"
-
-msgid "مرفوض"
-msgstr "Refusé"
-
-msgid "الصورة"
-msgstr "Photo"
-
-msgid "نبذة"
-msgstr "Bio"
-
-msgid "سنوات الخبرة"
-msgstr "Années d'expérience"
-
-msgid "الحي"
-msgstr "Quartier"
-
-msgid "منطقة العمل"
-msgstr "Zone de service"
-
-msgid "السعر بالساعة (أوقية)"
-msgstr "Tarif horaire (MRU)"
-
-msgid "السعر باليوم (أوقية)"
-msgstr "Tarif journalier (MRU)"
-
-msgid "سعر ابتدائي (أوقية)"
-msgstr "Prix de départ (MRU)"
-
-msgid "التوفر"
-msgstr "Disponibilité"
-
-msgid "حالة التوثيق"
-msgstr "Statut de vérification"
-
-msgid "وثيقة الهوية"
-msgstr "Pièce d'identité"
-
-msgid "شهادة أو مؤهل"
-msgstr "Diplôme ou certificat"
-
-msgid "ملاحظة التوثيق"
-msgstr "Note de vérification"
-
-msgid "تاريخ التوثيق"
-msgstr "Date de vérification"
-
-msgid "تاريخ التحديث"
-msgstr "Date de mise à jour"
-
-msgid "ملف مزوّد الخدمة"
-msgstr "Profil de prestataire"
-
-msgid "ملفات مزوّدي الخدمات"
-msgstr "Profils de prestataires"
-
-msgid "الوصف"
-msgstr "Description"
-
-msgid "تاريخ الإضافة"
-msgstr "Date d'ajout"
-
-msgid "صورة معرض"
-msgstr "Photo de galerie"
-
-msgid "صور المعرض"
-msgstr "Photos de la galerie"
-
-msgid "مفضلة"
-msgstr "Favori"
-
-msgid "المفضلات"
-msgstr "Favoris"
-
-msgid "عنوان الطلب"
-msgstr "Titre de la demande"
-
-msgid "المهنة"
-msgstr "Métier"
-
-msgid "وصف الحاجة"
-msgstr "Description du besoin"
-
-msgid "موقع تقريبي"
-msgstr "Lieu approximatif"
-
-msgid "يمكن عن بُعد"
-msgstr "Peut se faire à distance"
-
-msgid "التاريخ المفضل"
-msgstr "Date souhaitée"
-
-msgid "ميزانية تقديرية (أوقية)"
-msgstr "Budget estimatif (MRU)"
-
-msgid "مزوّد محدد (اختياري)"
-msgstr "Prestataire précis (facultatif)"
-
-msgid "السعر المقترح (أوقية)"
-msgstr "Prix proposé (MRU)"
-
-msgid "المدة بالأيام"
-msgstr "Durée en jours"
-
-msgid "رسالة للزبون"
-msgstr "Message pour le client"
-
-msgid "مفتوح"
-msgstr "Ouverte"
-
-msgid "تم الإسناد"
-msgstr "Attribuée"
-
-msgid "منتهي"
-msgstr "Expirée"
-
-msgid "ملغي"
-msgstr "Annulée"
-
-msgid "الموقع"
-msgstr "Lieu"
-
-msgid "عن بُعد"
-msgstr "À distance"
-
-msgid "التاريخ المطلوب"
-msgstr "Date souhaitée"
-
-msgid "الميزانية التقديرية (أوقية)"
-msgstr "Budget estimatif (MRU)"
-
-msgid "الحالة"
-msgstr "Statut"
-
-msgid "مزوّد محدد"
-msgstr "Prestataire précis"
-
-msgid "تاريخ الانتهاء"
-msgstr "Date d'expiration"
-
-msgid "طلب خدمة"
-msgstr "Demande de service"
-
-msgid "طلبات الخدمات"
-msgstr "Demandes de services"
-
-msgid "صورة طلب"
-msgstr "Photo de demande"
-
-msgid "صور الطلبات"
-msgstr "Photos des demandes"
-
-msgid "قيد الانتظار"
-msgstr "En attente"
-
-msgid "مقبول"
-msgstr "Acceptée"
-
-msgid "مغلق"
-msgstr "Clôturée"
-
-msgid "السعر (أوقية)"
-msgstr "Prix (MRU)"
-
-msgid "الرسالة"
-msgstr "Message"
-
-msgid "عرض"
-msgstr "Offre"
-
-msgid "العروض"
-msgstr "Offres"
-
-msgid "مُسندة"
-msgstr "Attribuée"
-
-msgid "قيد التنفيذ"
-msgstr "En cours"
-
-msgid "بانتظار التأكيد"
-msgstr "En attente de confirmation"
-
-msgid "بانتظار الدفع"
-msgstr "En attente de paiement"
-
-msgid "مكتملة"
-msgstr "Terminée"
-
-msgid "مقيّمة"
-msgstr "Évaluée"
-
-msgid "ملغاة"
-msgstr "Annulée"
-
-msgid "متنازع عليها"
-msgstr "En litige"
-
-msgid "العرض"
-msgstr "Offre"
-
-msgid "المبلغ المتفق عليه (أوقية)"
-msgstr "Montant convenu (MRU)"
-
-msgid "تاريخ البدء"
-msgstr "Date de début"
-
-msgid "تاريخ الإتمام"
-msgstr "Date de fin"
-
-msgid "تاريخ الإلغاء"
-msgstr "Date d'annulation"
-
-msgid "سبب الإلغاء"
-msgstr "Motif d'annulation"
-
-msgid "مهمة"
-msgstr "Mission"
-
-msgid "المهام"
-msgstr "Missions"
-
-msgid "المهمة"
-msgstr "Mission"
-
-msgid "من حالة"
-msgstr "Ancien statut"
-
-msgid "إلى حالة"
-msgstr "Nouveau statut"
-
-msgid "تم التغيير بواسطة"
-msgstr "Modifié par"
-
-msgid "ملاحظة"
-msgstr "Note"
-
+#: accounts/models.py:102
+msgid "هاتف المستخدم"
+msgstr "Téléphone de l'utilisateur"
+
+#: accounts/models.py:103
+msgid "اسم المستخدم"
+msgstr "Nom de l'utilisateur"
+
+#: accounts/models.py:110
+msgid "الموظف المسؤول"
+msgstr "Membre du personnel responsable"
+
+#: accounts/models.py:118
+msgid "البلاغ المرتبط"
+msgstr "Signalement associé"
+
+#: accounts/models.py:120
+msgid "الإجراء"
+msgstr "Action"
+
+#: accounts/models.py:121
+msgid "السبب أو الملاحظة"
+msgstr "Motif ou note"
+
+#: accounts/models.py:122 requests_offers/models.py:239
 msgid "التاريخ"
 msgstr "Date"
 
-msgid "سجل حالة المهمة"
-msgstr "Historique des statuts de mission"
+#: accounts/models.py:126
+msgid "إجراء إداري"
+msgstr "Action administrative"
 
-msgid "سجلات حالة المهام"
-msgstr "Historiques des statuts de mission"
+#: accounts/models.py:127
+msgid "الإجراءات الإدارية"
+msgstr "Actions administratives"
 
-msgid "بنكيلي"
-msgstr "Bankily"
+#: accounts/services.py:20
+msgid "أدخل رقم هاتف موريتاني يبدأ بـ +222"
+msgstr "Saisissez un numéro mauritanien commençant par +222"
 
-msgid "مصرفي"
-msgstr "Masrvi"
+#: accounts/services.py:27
+msgid "رقم الهاتف يجب أن يبدأ بـ +222 ويتبعه 8 أرقام"
+msgstr "Le numéro doit commencer par +222 suivi de 8 chiffres"
 
-msgid "سداد"
-msgstr "Sedad"
+#: accounts/services.py:38
+msgid "يوجد حساب بهذا الرقم بالفعل."
+msgstr "Un compte avec ce numéro existe déjà."
 
-msgid "كليك"
-msgstr "Click"
+#: accounts/services.py:74
+msgid "تم قفل الحساب مؤقتاً بسبب محاولات كثيرة. حاول لاحقاً."
+msgstr "Compte temporairement verrouillé après trop de tentatives. Réessayez plus tard."
 
-msgid "تطبيق بنكي آخر"
-msgstr "Autre application bancaire"
+#: accounts/services.py:76 accounts/services.py:91
+msgid "هذا الحساب معلّق من طرف الإدارة."
+msgstr "Ce compte est suspendu par l'administration."
 
-msgid "نقداً"
-msgstr "Espèces"
+#: accounts/services.py:88
+msgid "رقم الهاتف أو كلمة المرور غير صحيحة."
+msgstr "Numéro de téléphone ou mot de passe incorrect."
 
-msgid "بانتظار تأكيد الزبون"
-msgstr "En attente de confirmation du client"
+#: accounts/services.py:102
+msgid "وضع غير صالح."
+msgstr "Mode invalide."
 
-msgid "بانتظار تأكيد المزوّد"
-msgstr "En attente de confirmation du prestataire"
+#: accounts/services.py:122
+msgid "لا يمكنك اتخاذ إجراء إداري ضد حسابك الخاص."
+msgstr "Vous ne pouvez pas prendre de mesure administrative contre votre propre compte."
 
-msgid "مؤكد"
-msgstr "Confirmé"
+#: accounts/services.py:166 accounts/services.py:170
+msgid "مدة التعليق غير صالحة."
+msgstr "Durée de suspension invalide."
 
-msgid "متنازع عليه"
-msgstr "En litige"
+#: accounts/services.py:172
+msgid "مدة التعليق يجب أن تكون بين 1 و365 يوماً."
+msgstr "La durée de suspension doit être comprise entre 1 et 365 jours."
 
-msgid "المبلغ (أوقية)"
-msgstr "Montant (MRU)"
+#: accounts/services.py:183 dashboard/forms.py:13
+msgid "سبب التحذير مطلوب."
+msgstr "Le motif de l'avertissement est requis."
 
-msgid "طريقة الدفع"
-msgstr "Méthode de paiement"
+#: accounts/services.py:211 dashboard/forms.py:22
+msgid "سبب التعليق مطلوب."
+msgstr "Le motif de la suspension est requis."
 
-msgid "رقم العملية"
-msgstr "Numéro de transaction"
+#: accounts/services.py:229
+msgid "تم تعليق حسابك"
+msgstr "Votre compte a été suspendu"
 
-msgid "إثبات الدفع"
-msgstr "Preuve de paiement"
+#: accounts/services.py:258
+msgid "تم رفع التعليق عن حسابك"
+msgstr "La suspension de votre compte a été levée"
 
-msgid "تأكيد الزبون"
-msgstr "Confirmation du client"
+#: accounts/services.py:259
+msgid "يمكنك تسجيل الدخول واستخدام المنصة من جديد."
+msgstr "Vous pouvez de nouveau vous connecter et utiliser la plateforme."
 
-msgid "تأكيد المزوّد"
-msgstr "Confirmation du prestataire"
+#: accounts/services.py:283
+msgid "إعادة تعيين كلمة المرور بعد التحقق من الهوية عبر الهاتف"
+msgstr "Réinitialisation du mot de passe après vérification de l'identité par téléphone"
 
-msgid "مهلة الزبون"
-msgstr "Délai du client"
+#: accounts/services.py:288
+msgid "تمت إعادة تعيين كلمة مرور حسابك"
+msgstr "Le mot de passe de votre compte a été réinitialisé"
 
-msgid "مهلة المزوّد"
-msgstr "Délai du prestataire"
+#: accounts/services.py:289
+msgid "قام المسؤول بإعادة تعيين كلمة المرور بعد التحقق من هاتفك. استخدم كلمة المرور الجديدة للدخول."
+msgstr "L'administrateur a réinitialisé le mot de passe après avoir vérifié votre numéro de téléphone. Utilisez le nouveau mot de passe pour vous connecter."
 
-msgid "دفع"
-msgstr "Paiement"
+#: accounts/services.py:344 dashboard/forms.py:68
+msgid "سبب حذف الحساب مطلوب."
+msgstr "Le motif de suppression du compte est requis."
 
-msgid "المدفوعات"
-msgstr "Paiements"
+#: accounts/services.py:360
+msgid "مستخدم محذوف"
+msgstr "Utilisateur supprimé"
 
-msgid "يرجى تعبئة الحقول المطلوبة."
-msgstr "Veuillez remplir les champs obligatoires."
+#: accounts/views.py:28
+msgid "تم إنشاء الحساب بنجاح."
+msgstr "Compte créé avec succès."
 
-msgid "طلب جديد في مجالك"
-msgstr "Nouvelle demande dans votre métier"
+#: accounts/views.py:46
+msgid "مرحباً بك."
+msgstr "Bienvenue."
 
-msgid "يجب أن يكون لديك ملف مزوّد خدمة."
-msgstr "Vous devez avoir un profil de prestataire."
+#: accounts/views.py:63
+msgid "تم تغيير الوضع."
+msgstr "Mode changé."
 
-msgid "لا يمكن إرسال العروض قبل توثيق الحساب."
-msgstr "Impossible d'envoyer des offres avant la vérification du compte."
+#: accounts/views.py:71
+msgid "تم تسجيل الخروج."
+msgstr "Déconnexion réussie."
 
-msgid "لا يمكنك الرد على طلبك."
-msgstr "Vous ne pouvez pas répondre à votre propre demande."
+#: catalog/models.py:7 catalog/models.py:29 catalog/models.py:45
+#: catalog/models.py:71 catalog/models.py:91
+msgid "المعرّف"
+msgstr "Identifiant"
 
-msgid "هذا الطلب غير مفتوح."
-msgstr "Cette demande n'est pas ouverte."
+#: catalog/models.py:8 catalog/models.py:30 dashboard/forms.py:85
+#: templates/dashboard/category_list.html:80
+#: templates/dashboard/category_list.html:105
+msgid "الأيقونة"
+msgstr "Icône"
 
-msgid "هذا الطلب موجه لمزوّد آخر."
-msgstr "Cette demande est adressée à un autre prestataire."
+#: catalog/models.py:10 catalog/models.py:32 dashboard/forms.py:91
+#: templates/dashboard/category_list.html:61
+#: templates/dashboard/category_list.html:81
+#: templates/dashboard/category_list.html:108 templates/profiles/search.html:73
+msgid "الترتيب"
+msgstr "Tri"
 
-msgid "لقد أرسلت عرضاً لهذا الطلب بالفعل."
-msgstr "Vous avez déjà envoyé une offre pour cette demande."
+#: catalog/models.py:14
+msgid "تصنيف"
+msgstr "Catégorie"
 
-msgid "عرض جديد على طلبك"
-msgstr "Nouvelle offre sur votre demande"
+#: catalog/models.py:15
+msgid "التصنيفات"
+msgstr "Catégories"
 
-msgid "لا يمكن تعديل هذا العرض."
-msgstr "Impossible de modifier cette offre."
+#: catalog/models.py:26
+msgid "التصنيف"
+msgstr "Catégorie"
 
-msgid "الطلب لم يعد مفتوحاً."
-msgstr "La demande n'est plus ouverte."
+#: catalog/models.py:36
+msgid "مهنة"
+msgstr "Métier"
 
-msgid "الطلب غير متاح."
-msgstr "Demande indisponible."
+#: catalog/models.py:37 profiles/models.py:30
+#: templates/dashboard/verification_detail.html:14
+#: templates/dashboard/verification_list.html:19
+msgid "المهن"
+msgstr "Métiers"
 
-msgid "العرض غير متاح."
-msgstr "Offre indisponible."
+#: catalog/models.py:47
+msgid "خط العرض"
+msgstr "Latitude"
 
-msgid "تم قبول عرضك"
-msgstr "Votre offre a été acceptée"
+#: catalog/models.py:50
+msgid "خط الطول"
+msgstr "Longitude"
 
-msgid "لا يمكن إلغاء هذا الطلب."
-msgstr "Impossible d'annuler cette demande."
+#: catalog/models.py:56
+msgid "مدينة"
+msgstr "Ville"
 
-msgid "لا يمكن الإلغاء بعد بدء التنفيذ. استخدم نزاعاً."
-msgstr "Annulation impossible après le début des travaux. Ouvrez un litige."
+#: catalog/models.py:57
+msgid "المدن"
+msgstr "Villes"
 
-msgid "لا يمكن بدء هذه المهمة."
-msgstr "Impossible de démarrer cette mission."
+#: catalog/models.py:68 profiles/models.py:39 requests_offers/forms.py:30
+#: requests_offers/models.py:33 templates/dashboard/verification_detail.html:13
+#: templates/dashboard/verification_list.html:20
+#: templates/profiles/search.html:25
+msgid "المدينة"
+msgstr "Ville"
 
-msgid "لا يمكن تأكيد الإتمام الآن."
-msgstr "Impossible de confirmer la fin des travaux maintenant."
+#: catalog/models.py:75
+msgid "مقاطعة"
+msgstr "Moughataa"
 
-msgid "تم إنهاء المهمة بانتظار تأكيدك"
-msgstr ""
+#: catalog/models.py:76
+msgid "المقاطعات"
+msgstr "Moughataas"
 
-msgid "لا يمكن التأكيد الآن."
-msgstr "Impossible de confirmer maintenant."
+#: catalog/models.py:88 profiles/models.py:47 requests_offers/forms.py:31
+#: requests_offers/models.py:41 templates/profiles/search.html:33
+msgid "المقاطعة"
+msgstr "Moughataa"
 
-msgid "تم تأكيد الإتمام، بانتظار الدفع"
-msgstr ""
+#: catalog/models.py:95
+msgid "حي"
+msgstr "Quartier"
 
-msgid "لا يمكن فتح نزاع لهذه الحالة."
-msgstr "Impossible d'ouvrir un litige pour ce statut."
+#: catalog/models.py:96
+msgid "الأحياء"
+msgstr "Quartiers"
 
-msgid "تم نشر طلبك."
-msgstr "Votre demande a été publiée."
+#: catalog/services.py:8
+msgid "سباكة"
+msgstr "Plomberie"
 
-msgid "تم إرسال العرض."
-msgstr "Offre envoyée."
+#: catalog/services.py:9
+msgid "كهرباء"
+msgstr "Électricité"
 
-msgid "تحقق من بيانات العرض."
-msgstr "Vérifiez les informations de l'offre."
+#: catalog/services.py:10
+msgid "دهان"
+msgstr "Peinture"
 
-msgid "تم تعديل العرض."
-msgstr "Offre modifiée."
+#: catalog/services.py:11
+msgid "نجارة"
+msgstr "Menuiserie"
 
-msgid "تم قبول العرض وإنشاء المهمة."
-msgstr "Offre acceptée et mission créée."
+#: catalog/services.py:12
+msgid "تكييف"
+msgstr "Climatisation"
 
-msgid "إجراء غير صالح."
-msgstr "Action invalide."
+#: catalog/services.py:13
+msgid "ميكانيك"
+msgstr "Mécanique"
 
-msgid "تم تحديث حالة المهمة."
-msgstr "Statut de la mission mis à jour."
+#: catalog/services.py:14
+msgid "خياطة"
+msgstr "Couture"
 
-msgid "تم إلغاء الطلب."
-msgstr "Demande annulée."
+#: catalog/services.py:15
+msgid "تنظيف"
+msgstr "Ménage"
 
-msgid "الكاتب"
-msgstr "Auteur"
+#: catalog/services.py:16
+msgid "برمجة"
+msgstr "Programmation"
 
-msgid "المستهدف"
-msgstr "Destinataire"
+#: catalog/services.py:22
+msgid "انشر طلبك، ثم قارن العروض، ثم اختر مقدم الخدمة وقيّمه بعد انتهاء العمل."
+msgstr "Publiez votre demande, comparez les offres, choisissez un prestataire et évaluez son travail une fois terminé."
 
-msgid "التقييم"
-msgstr "Note"
+#: catalog/services.py:119 templates/style_guide.html:29
+msgid "اختر المهنة"
+msgstr "Choisissez un métier"
 
-msgid "التعليق"
-msgstr "Commentaire"
+#: catalog/services.py:120
+msgid "عرض كل المهن"
+msgstr "Voir tous les métiers"
 
-msgid "الرد"
-msgstr "Réponse"
+#: catalog/services.py:121
+msgid "ابحث عن مهنة أو خدمة"
+msgstr "Rechercher un métier ou un service"
 
-msgid "تقييم"
-msgstr "Avis"
+#: catalog/services.py:122 templates/requests_offers/request_list.html:9
+#: templates/style_guide.html:36
+msgid "انشر طلبك"
+msgstr "Publier votre demande"
 
-msgid "التقييمات"
-msgstr "Avis"
+#: catalog/services.py:123
+msgid "كيف تعمل خدمتي؟"
+msgstr "Comment fonctionne Khidmeti ?"
 
-msgid "تمت المعالجة"
-msgstr "Traité"
+#: catalog/services.py:124
+msgid "أفضل المزوّدين"
+msgstr "Meilleurs prestataires"
 
-msgid "المبلّغ"
-msgstr "Signalant"
+#: catalog/services.py:125
+msgid "لا يوجد مزوّدون بعد"
+msgstr "Aucun prestataire pour le moment"
 
-msgid "المبلّغ عنه"
-msgstr "Utilisateur signalé"
+#: catalog/services.py:126
+msgid "سيظهر المزوّدون المعتمدون هنا قريباً."
+msgstr "Les prestataires vérifiés apparaîtront bientôt ici."
 
-msgid "السبب"
-msgstr "Motif"
+#: catalog/services.py:182
+msgid "اسم التصنيف مطلوب."
+msgstr "Le nom de la catégorie est requis."
 
+#: catalog/services.py:184
+msgid "اسم التصنيف طويل جداً (الحد الأقصى 120 حرف)."
+msgstr "Le nom de la catégorie est trop long (120 caractères maximum)."
+
+#: catalog/services.py:192 catalog/services.py:194
+msgid "قيمة الترتيب غير صالحة."
+msgstr "Valeur d'ordre invalide."
+
+#: catalog/services.py:204 catalog/services.py:223
+msgid "يوجد تصنيف بهذا الاسم بالفعل."
+msgstr "Une catégorie portant ce nom existe déjà."
+
+#: catalog/services.py:250 catalog/services.py:271
+msgid "توجد مهنة بهذا الاسم في هذا التصنيف بالفعل."
+msgstr "Un métier portant ce nom existe déjà dans cette catégorie."
+
+#: dashboard/forms.py:10
+msgid "سبب التحذير"
+msgstr "Motif de l'avertissement"
+
+#: dashboard/forms.py:25
+msgid "المدة بالأيام (اتركه فارغاً لتعليق غير محدد)"
+msgstr "Durée en jours (laisser vide pour une suspension indéterminée)"
+
+#: dashboard/forms.py:35 dashboard/forms.py:115
+msgid "ملاحظة (اختياري)"
+msgstr "Note (facultatif)"
+
+#: dashboard/forms.py:44
+msgid "كلمة المرور الجديدة"
+msgstr "Nouveau mot de passe"
+
+#: dashboard/forms.py:46
+msgid "كلمة المرور مطلوبة."
+msgstr "Le mot de passe est requis."
+
+#: dashboard/forms.py:51
+msgid "تأكيد كلمة المرور مطلوب."
+msgstr "La confirmation du mot de passe est requise."
+
+#: dashboard/forms.py:65
+msgid "سبب حذف الحساب"
+msgstr "Motif de suppression du compte"
+
+#: dashboard/forms.py:71
+msgid "أؤكد حذف هذا الحساب وإخفاء بياناته الشخصية"
+msgstr "Je confirme la suppression de ce compte et l'anonymisation de ses données personnelles"
+
+#: dashboard/forms.py:74
+msgid "يرجى تأكيد حذف الحساب."
+msgstr "Veuillez confirmer la suppression du compte."
+
+#: dashboard/forms.py:106 requests_offers/models.py:194
+#: templates/dashboard/request_list.html:57
+#: templates/requests_offers/mission_detail.html:39
+msgid "سبب الإلغاء"
+msgstr "Motif d'annulation"
+
+#: dashboard/forms.py:109 requests_offers/services.py:324
+msgid "سبب الإلغاء مطلوب."
+msgstr "Le motif de l'annulation est requis."
+
+#: dashboard/forms.py:124
+msgid "سبب الرفض"
+msgstr "Motif du refus"
+
+#: dashboard/forms.py:127 dashboard/views.py:519 profiles/services.py:272
+msgid "سبب الرفض مطلوب."
+msgstr "Le motif du refus est requis."
+
+#: dashboard/forms.py:133 requests_offers/models.py:207
+msgid "قرار حل النزاع"
+msgstr "Décision de résolution du litige"
+
+#: dashboard/forms.py:138
+msgid "ملاحظة الحل"
+msgstr "Note de résolution"
+
+#: dashboard/forms.py:141 requests_offers/services.py:259
+msgid "ملاحظة الحل مطلوبة."
+msgstr "La note de résolution est requise."
+
+#: dashboard/forms.py:147
+msgid "قرار المعالجة"
+msgstr "Décision de traitement"
+
+#: dashboard/forms.py:149
+msgid "بلاغ مؤكّد — اتخاذ إجراء"
+msgstr "Signalement confirmé — prendre une mesure"
+
+#: dashboard/forms.py:150
+msgid "بلاغ غير مؤسس — رفض البلاغ"
+msgstr "Signalement non fondé — rejeter le signalement"
+
+#: dashboard/forms.py:156
+msgid "العقوبة على الحساب المبلّغ عنه"
+msgstr "Sanction contre le compte signalé"
+
+#: dashboard/forms.py:163
+msgid "مدة التعليق بالأيام (اتركه فارغاً لتعليق غير محدد)"
+msgstr "Durée de suspension en jours (laisser vide pour une durée indéterminée)"
+
+#: dashboard/forms.py:170
+msgid "حذف التقييم المخالف أيضاً"
+msgstr "Supprimer également l'avis signalé"
+
+#: dashboard/forms.py:175 reviews/models.py:102
+#: templates/dashboard/report_detail.html:62
 msgid "ملاحظة الإدارة"
 msgstr "Note de l'administration"
 
+#: dashboard/forms.py:178 reviews/services.py:196
+msgid "ملاحظة الإدارة مطلوبة عند معالجة البلاغ."
+msgstr "La note de l'administration est requise lors du traitement du signalement."
+
+#: dashboard/forms.py:184
+msgid "يرجى اختيار عقوبة."
+msgstr "Veuillez choisir une sanction."
+
+#: dashboard/views.py:97 dashboard/views.py:285
+msgid "ليس لديك صلاحية لتنفيذ هذا الإجراء."
+msgstr "Vous n'avez pas la permission d'effectuer cette action."
+
+#: dashboard/views.py:194
+msgid "تم إرسال التحذير للمستخدم."
+msgstr "L'avertissement a été envoyé à l'utilisateur."
+
+#: dashboard/views.py:216
+msgid "تم تعليق الحساب."
+msgstr "Le compte a été suspendu."
+
+#: dashboard/views.py:237
+msgid "تم رفع التعليق عن الحساب."
+msgstr "La suspension du compte a été levée."
+
+#: dashboard/views.py:257
+msgid "تمت إعادة تعيين كلمة المرور بنجاح."
+msgstr "Le mot de passe a été réinitialisé avec succès."
+
+#: dashboard/views.py:288
+msgid "تم حذف الحساب نهائياً."
+msgstr "Le compte a été définitivement supprimé."
+
+#: dashboard/views.py:290
+msgid "تم إخفاء بيانات الحساب وتعطيله مع الحفاظ على سجل المهام."
+msgstr "Les données du compte ont été anonymisées et le compte désactivé, tout en conservant l'historique des missions."
+
+#: dashboard/views.py:320
+msgid "تم إضافة التصنيف."
+msgstr "La catégorie a été ajoutée."
+
+#: dashboard/views.py:339
+msgid "تم تعديل التصنيف."
+msgstr "La catégorie a été modifiée."
+
+#: dashboard/views.py:356
+msgid "تم تحديث حالة التصنيف."
+msgstr "L'état de la catégorie a été mis à jour."
+
+#: dashboard/views.py:371
+msgid "تم إضافة المهنة."
+msgstr "Le métier a été ajouté."
+
+#: dashboard/views.py:390
+msgid "تم تعديل المهنة."
+msgstr "Le métier a été modifié."
+
+#: dashboard/views.py:407
+msgid "تم تحديث حالة المهنة."
+msgstr "L'état du métier a été mis à jour."
+
+#: dashboard/views.py:448 requests_offers/views.py:209
+msgid "تم إلغاء الطلب."
+msgstr "Demande annulée."
+
+#: dashboard/views.py:497
+msgid "تم توثيق حساب المزوّد."
+msgstr "Le compte du prestataire a été vérifié."
+
+#: dashboard/views.py:500
+msgid "تعذّر اعتماد التوثيق."
+msgstr "Impossible de valider la vérification."
+
+#: dashboard/views.py:516
+msgid "تم رفض طلب التوثيق."
+msgstr "La demande de vérification a été refusée."
+
+#: dashboard/views.py:579
+msgid "تم حل النزاع وإشعار الطرفين."
+msgstr "Le litige a été résolu et les deux parties ont été notifiées."
+
+#: dashboard/views.py:654
+msgid "تمت معالجة البلاغ."
+msgstr "Le signalement a été traité."
+
+#: khidmeti/context_processors.py:30
+msgid "نواكشوط، تفرغ زينة"
+msgstr "Nouakchott, Tfrg Zina"
+
+#: messaging/forms.py:11 requests_offers/models.py:125
+msgid "الرسالة"
+msgstr "Message"
+
+#: messaging/forms.py:12
+msgid "اكتب رسالتك هنا..."
+msgstr "Écrivez votre message ici..."
+
+#: messaging/forms.py:16
+msgid "صورة (اختياري)"
+msgstr "Photo (facultatif)"
+
+#: messaging/forms.py:25 messaging/services.py:130
+msgid "اكتب نص الرسالة أو أرفق صورة."
+msgstr "Écrivez le texte du message ou joignez une image."
+
+#: messaging/forms.py:27 messaging/services.py:128
+msgid "حجم الصورة كبير جداً (الحد الأقصى 5 ميجابايت)."
+msgstr "Image trop volumineuse (maximum 5 Mo)."
+
+#: messaging/models.py:11 requests_offers/models.py:90
+#: requests_offers/models.py:115 requests_offers/models.py:165
+#: templates/dashboard/dispute_detail.html:12
+#: templates/dashboard/dispute_list.html:16
+#: templates/dashboard/request_list.html:31
+#: templates/messaging/conversation_detail.html:16
+#: templates/messaging/conversation_list.html:17
+#: templates/requests_offers/mission_detail.html:9
+msgid "الطلب"
+msgstr "Demande"
+
+#: messaging/models.py:17 requests_offers/models.py:17
+#: requests_offers/models.py:177 templates/dashboard/dispute_detail.html:17
+#: templates/dashboard/dispute_list.html:30
+#: templates/dashboard/request_list.html:32
+#: templates/requests_offers/mission_detail.html:10
+#: templates/requests_offers/request_detail.html:33
+msgid "الزبون"
+msgstr "Client"
+
+#: messaging/models.py:23 profiles/models.py:109 profiles/models.py:135
+#: requests_offers/models.py:121 requests_offers/models.py:183
+msgid "مزوّد الخدمة"
+msgstr "Prestataire"
+
+#: messaging/models.py:25 notifications/models.py:26 profiles/models.py:93
+#: requests_offers/models.py:72 requests_offers/models.py:129
+#: requests_offers/models.py:209 requests_offers/models.py:292
+#: reviews/models.py:33 reviews/models.py:116
+msgid "تاريخ الإنشاء"
+msgstr "Date de création"
+
+#: messaging/models.py:26 templates/dashboard/verification_list.html:22
+msgid "آخر تحديث"
+msgstr "Dernière mise à jour"
+
+#: messaging/models.py:30 templates/messaging/conversation_detail.html:3
+msgid "محادثة"
+msgstr "Conversation"
+
+#: messaging/models.py:31
+msgid "المحادثات"
+msgstr "Conversations"
+
+#: messaging/models.py:47
+msgid "المحادثة"
+msgstr "Conversation"
+
+#: messaging/models.py:53
+msgid "المرسل"
+msgstr "Expéditeur"
+
+#: messaging/models.py:55
+msgid "النص"
+msgstr "Texte"
+
+#: messaging/models.py:56 templates/messaging/conversation_list.html:26
+msgid "صورة"
+msgstr "Image"
+
+#: messaging/models.py:57
+msgid "مقروءة"
+msgstr "Lu"
+
+#: messaging/models.py:58
+msgid "تاريخ القراءة"
+msgstr "Date de lecture"
+
+#: messaging/models.py:59
+msgid "تاريخ الإرسال"
+msgstr "Date d'envoi"
+
+#: messaging/models.py:63
+msgid "رسالة"
+msgstr "Message"
+
+#: messaging/models.py:64 templates/accounts/profile.html:20
+#: templates/components/bottom_bar.html:5 templates/components/header.html:13
+#: templates/messaging/conversation_list.html:3
+#: templates/messaging/conversation_list.html:7
+msgid "الرسائل"
+msgstr "Messages"
+
+#: messaging/services.py:41
+msgid "المحادثة متاحة بعد قبول أحد العروض."
+msgstr "La conversation est disponible après l'acceptation d'une offre."
+
+#: messaging/services.py:47
+msgid "المحادثة متاحة بعد قبول العرض."
+msgstr "La conversation est disponible après l'acceptation de l'offre."
+
+#: messaging/services.py:125
+msgid "الرسالة طويلة جداً (الحد الأقصى 5000 حرف)."
+msgstr "Message trop long (5000 caractères maximum)."
+
+#: messaging/services.py:147
+msgid "أرسل صورة"
+msgstr "Image envoyée"
+
+#: messaging/services.py:151
+#, python-format
+msgid "رسالة جديدة من %(name)s"
+msgstr "Nouveau message de %(name)s"
+
+#: messaging/views.py:48
+msgid "تم إرسال الرسالة."
+msgstr "Message envoyé."
+
+#: notifications/models.py:8
+msgid "عرض جديد"
+msgstr "Nouvelle offre"
+
+#: notifications/models.py:9
+msgid "تم قبول العرض"
+msgstr "Offre acceptée"
+
+#: notifications/models.py:10
+msgid "رسالة جديدة"
+msgstr "Nouveau message"
+
+#: notifications/models.py:11
+msgid "حالة المهمة"
+msgstr "Statut de la mission"
+
+#: notifications/models.py:12
+msgid "تقييم جديد"
+msgstr "Nouvelle évaluation"
+
+#: notifications/models.py:13
+msgid "نظام"
+msgstr "Système"
+
+#: notifications/models.py:21
+msgid "النوع"
+msgstr "Type"
+
+#: notifications/models.py:22 requests_offers/models.py:25
+msgid "العنوان"
+msgstr "Titre"
+
+#: notifications/models.py:23
+msgid "المحتوى"
+msgstr "Contenu"
+
+#: notifications/models.py:24
+msgid "الرابط"
+msgstr "Lien"
+
+#: notifications/models.py:25
+msgid "مقروء"
+msgstr "Lu"
+
+#: notifications/models.py:30
+msgid "إشعار"
+msgstr "Notification"
+
+#: notifications/models.py:31 templates/accounts/profile.html:21
+#: templates/components/header.html:14
+#: templates/notifications/notification_list.html:3
+#: templates/notifications/notification_list.html:8
+msgid "الإشعارات"
+msgstr "Notifications"
+
+#: notifications/views.py:39
+msgid "تم تعليم جميع الإشعارات كمقروءة."
+msgstr "Toutes les notifications ont été marquées comme lues."
+
+#: profiles/admin.py:24
+msgid "توثيق الملفات المحددة (بعد التحقق من الوثائق)"
+msgstr "Vérifier les profils sélectionnés (après contrôle des documents)"
+
+#: profiles/admin.py:36
+#, python-format
+msgid "تم توثيق %(ok)s ملفاً (تعذّر توثيق %(failed)s — تحقق من رفع بطاقة التعريف)."
+msgstr "%(ok)s profil(s) vérifié(s) (%(failed)s échec(s) — vérifiez le téléversement de la carte d'identité)."
+
+#: profiles/admin.py:40
+msgid "رفض طلب التوثيق للملفات المحددة"
+msgstr "Refuser la demande de vérification des profils sélectionnés"
+
+#: profiles/admin.py:49
+msgid "تم رفض طلب التوثيق بعد مراجعة الوثائق من طرف الإدارة."
+msgstr "Votre demande de vérification a été refusée après examen des documents par l'administration."
+
+#: profiles/admin.py:56
+#, python-format
+msgid "تم رفض %(ok)s ملفاً (فشل: %(failed)s)."
+msgstr "%(ok)s demande(s) refusée(s) (échecs : %(failed)s)."
+
+#: profiles/models.py:8 templates/profiles/search.html:67
+#: templates/style_guide.html:51
+msgid "متاح"
+msgstr "Disponible"
+
+#: profiles/models.py:9 templates/profiles/search.html:68
+#: templates/style_guide.html:52
+msgid "مشغول"
+msgstr "Occupé"
+
+#: profiles/models.py:10 templates/profiles/search.html:69
+#: templates/style_guide.html:53
+msgid "غير متاح"
+msgstr "Indisponible"
+
+#: profiles/models.py:13 templates/dashboard/verification_list.html:9
+msgid "غير موثّق"
+msgstr "Non vérifié"
+
+#: profiles/models.py:14 reviews/models.py:57
+#: templates/dashboard/report_list.html:7
+#: templates/dashboard/verification_list.html:6
+msgid "قيد المراجعة"
+msgstr "En cours de vérification"
+
+#: profiles/models.py:15 templates/dashboard/verification_list.html:7
+#: templates/profiles/provider_detail.html:20
+#: templates/profiles/search.html:123 templates/style_guide.html:50
+msgid "موثّق"
+msgstr "Vérifié"
+
+#: profiles/models.py:16 requests_offers/models.py:108 reviews/models.py:59
+#: templates/dashboard/report_list.html:9
+#: templates/dashboard/verification_list.html:8
+msgid "مرفوض"
+msgstr "Refusé"
+
+#: profiles/models.py:24 profiles/models.py:111 requests_offers/models.py:92
+msgid "الصورة"
+msgstr "Photo"
+
+#: profiles/models.py:25 templates/dashboard/verification_detail.html:16
+msgid "نبذة"
+msgstr "Bio"
+
+#: profiles/models.py:32 templates/dashboard/verification_detail.html:15
+msgid "سنوات الخبرة"
+msgstr "Années d'expérience"
+
+#: profiles/models.py:55 requests_offers/forms.py:32
+#: requests_offers/models.py:49 templates/profiles/search.html:42
+msgid "الحي"
+msgstr "Quartier"
+
+#: profiles/models.py:57
+msgid "منطقة العمل"
+msgstr "Zone de service"
+
+#: profiles/models.py:59
+msgid "رقم استلام الدفع"
+msgstr "Numéro de réception de paiement"
+
+#: profiles/models.py:62
+msgid "رقم بنكيلي أو مصرفي أو سداد لاستلام المبالغ؛ يُستخدم رقم هاتفك إن تُرك فارغاً."
+msgstr "Numéro Bankily, Masrvi ou Sedad pour recevoir les paiements ; votre numéro de téléphone est utilisé s'il est vide."
+
+#: profiles/models.py:65
+msgid "السعر بالساعة (أوقية)"
+msgstr "Tarif horaire (MRU)"
+
+#: profiles/models.py:68
+msgid "السعر باليوم (أوقية)"
+msgstr "Tarif journalier (MRU)"
+
+#: profiles/models.py:71
+msgid "سعر ابتدائي (أوقية)"
+msgstr "Prix de départ (MRU)"
+
+#: profiles/models.py:74 templates/profiles/search.html:64
+msgid "التوفر"
+msgstr "Disponibilité"
+
+#: profiles/models.py:80 templates/dashboard/user_detail.html:34
+#: templates/dashboard/verification_list.html:21
+#: templates/profiles/my_profile.html:43
+msgid "حالة التوثيق"
+msgstr "Statut de vérification"
+
+#: profiles/models.py:86
+msgid "وثيقة الهوية"
+msgstr "Pièce d'identité"
+
+#: profiles/models.py:89
+msgid "شهادة أو مؤهل"
+msgstr "Diplôme ou certificat"
+
+#: profiles/models.py:91
+msgid "ملاحظة التوثيق"
+msgstr "Note de vérification"
+
+#: profiles/models.py:92 templates/dashboard/verification_detail.html:17
+msgid "تاريخ التوثيق"
+msgstr "Date de vérification"
+
+#: profiles/models.py:94 requests_offers/models.py:73
+#: requests_offers/models.py:130 requests_offers/models.py:210
+#: requests_offers/models.py:293 reviews/models.py:34 reviews/models.py:117
+msgid "تاريخ التحديث"
+msgstr "Date de mise à jour"
+
+#: profiles/models.py:97
+msgid "ملف مزوّد الخدمة"
+msgstr "Profil de prestataire"
+
+#: profiles/models.py:98
+msgid "ملفات مزوّدي الخدمات"
+msgstr "Profils de prestataires"
+
+#: profiles/models.py:112 requests_offers/models.py:26 reviews/models.py:92
+#: templates/dashboard/report_detail.html:13
+msgid "الوصف"
+msgstr "Description"
+
+#: profiles/models.py:113 profiles/models.py:137 requests_offers/models.py:93
+msgid "تاريخ الإضافة"
+msgstr "Date d'ajout"
+
+#: profiles/models.py:117
+msgid "صورة معرض"
+msgstr "Photo de galerie"
+
+#: profiles/models.py:118
+msgid "صور المعرض"
+msgstr "Photos de la galerie"
+
+#: profiles/models.py:141
+msgid "مفضلة"
+msgstr "Favori"
+
+#: profiles/models.py:142
+msgid "المفضلات"
+msgstr "Favoris"
+
+#: profiles/services.py:220
+msgid "يرجى رفع وثيقة الهوية."
+msgstr "Veuillez téléverser une pièce d'identité."
+
+#: profiles/services.py:245
+msgid "لا توجد وثيقة هوية لمراجعتها."
+msgstr "Aucune pièce d'identité à examiner."
+
+#: profiles/services.py:255
+msgid "تم توثيق حسابك"
+msgstr "Votre compte a été vérifié"
+
+#: profiles/services.py:256
+msgid "أصبح بإمكانك إرسال العروض الآن."
+msgstr "Vous pouvez désormais envoyer des offres."
+
+#: profiles/services.py:274
+msgid "سبب الرفض طويل جداً (الحد الأقصى 1000 حرف)."
+msgstr "Le motif du refus est trop long (1000 caractères maximum)."
+
+#: profiles/services.py:288
+msgid "تم رفض طلب التوثيق"
+msgstr "Demande de vérification refusée"
+
+#: profiles/views.py:78
+msgid "تم حفظ الملف الشخصي."
+msgstr "Profil enregistré."
+
+#: profiles/views.py:99
+msgid "تمت إضافة الصورة."
+msgstr "Photo ajoutée."
+
+#: profiles/views.py:101
+msgid "تعذر إضافة الصورة."
+msgstr "Impossible d'ajouter la photo."
+
+#: profiles/views.py:109
+msgid "تم حذف الصورة."
+msgstr "Photo supprimée."
+
+#: profiles/views.py:111
+msgid "تعذر حذف الصورة."
+msgstr "Impossible de supprimer la photo."
+
+#: profiles/views.py:127
+msgid "تم إرسال طلب التوثيق للمراجعة."
+msgstr "Demande de vérification envoyée."
+
+#: profiles/views.py:131
+msgid "يرجى التحقق من الملفات المرفوعة."
+msgstr "Veuillez vérifier les fichiers envoyés."
+
+#: requests_offers/forms.py:27
+msgid "عنوان الطلب"
+msgstr "Titre de la demande"
+
+#: requests_offers/forms.py:28 requests_offers/models.py:23
+#: templates/dashboard/request_list.html:33 templates/profiles/search.html:16
+msgid "المهنة"
+msgstr "Métier"
+
+#: requests_offers/forms.py:29
+msgid "وصف الحاجة"
+msgstr "Description du besoin"
+
+#: requests_offers/forms.py:33
+msgid "موقع تقريبي"
+msgstr "Lieu approximatif"
+
+#: requests_offers/forms.py:34
+msgid "يمكن عن بُعد"
+msgstr "Peut se faire à distance"
+
+#: requests_offers/forms.py:35
+msgid "التاريخ المفضل"
+msgstr "Date souhaitée"
+
+#: requests_offers/forms.py:36
+msgid "ميزانية تقديرية (أوقية)"
+msgstr "Budget estimatif (MRU)"
+
+#: requests_offers/forms.py:37
+msgid "مزوّد محدد (اختياري)"
+msgstr "Prestataire précis (facultatif)"
+
+#: requests_offers/forms.py:63
+msgid "السعر المقترح (أوقية)"
+msgstr "Prix proposé (MRU)"
+
+#: requests_offers/forms.py:64 requests_offers/models.py:124
+msgid "المدة بالأيام"
+msgstr "Durée en jours"
+
+#: requests_offers/forms.py:65
+msgid "رسالة للزبون"
+msgstr "Message pour le client"
+
+#: requests_offers/forms.py:72 requests_offers/models.py:274
+#: templates/requests_offers/_payment_card.html:88
+#: templates/requests_offers/_payment_card.html:121
+msgid "طريقة الدفع"
+msgstr "Méthode de paiement"
+
+#: requests_offers/forms.py:79 requests_offers/models.py:280
+#: templates/requests_offers/_payment_card.html:90
+msgid "رقم العملية"
+msgstr "Numéro de transaction"
+
+#: requests_offers/forms.py:84
+msgid "صورة إثبات الدفع (لقطة الشاشة)"
+msgstr "Capture d'écran de preuve de paiement"
+
+#: requests_offers/models.py:8 reviews/models.py:56
+#: templates/dashboard/report_list.html:6
+msgid "مفتوح"
+msgstr "Ouverte"
+
+#: requests_offers/models.py:9
+msgid "تم الإسناد"
+msgstr "Attribuée"
+
+#: requests_offers/models.py:10
+msgid "منتهي"
+msgstr "Expirée"
+
+#: requests_offers/models.py:11 requests_offers/models.py:264
+msgid "ملغي"
+msgstr "Annulée"
+
+#: requests_offers/models.py:51
+#: templates/requests_offers/request_detail.html:14
+msgid "الموقع"
+msgstr "Lieu"
+
+#: requests_offers/models.py:52
+msgid "عن بُعد"
+msgstr "À distance"
+
+#: requests_offers/models.py:53
+msgid "التاريخ المطلوب"
+msgstr "Date souhaitée"
+
+#: requests_offers/models.py:55
+msgid "الميزانية التقديرية (أوقية)"
+msgstr "Budget estimatif (MRU)"
+
+#: requests_offers/models.py:62 requests_offers/models.py:127
+#: requests_offers/models.py:189 requests_offers/models.py:278
+#: reviews/models.py:94 templates/dashboard/dispute_list.html:20
+#: templates/dashboard/report_list.html:23
+#: templates/dashboard/request_list.html:35
+#: templates/dashboard/user_detail.html:15
+#: templates/dashboard/user_list.html:12 templates/dashboard/user_list.html:35
+#: templates/requests_offers/mission_detail.html:13
+msgid "الحالة"
+msgstr "Statut"
+
+#: requests_offers/models.py:70
+msgid "مزوّد محدد"
+msgstr "Prestataire précis"
+
+#: requests_offers/models.py:74
+msgid "تاريخ الانتهاء"
+msgstr "Date d'expiration"
+
+#: requests_offers/models.py:78
+msgid "طلب خدمة"
+msgstr "Demande de service"
+
+#: requests_offers/models.py:79 templates/requests_offers/request_list.html:8
+msgid "طلبات الخدمات"
+msgstr "Demandes de services"
+
+#: requests_offers/models.py:97
+msgid "صورة طلب"
+msgstr "Photo de demande"
+
+#: requests_offers/models.py:98
+msgid "صور الطلبات"
+msgstr "Photos des demandes"
+
+#: requests_offers/models.py:106
+msgid "قيد الانتظار"
+msgstr "En attente"
+
+#: requests_offers/models.py:107
+msgid "مقبول"
+msgstr "Acceptée"
+
+#: requests_offers/models.py:109
+msgid "مغلق"
+msgstr "Clôturée"
+
+#: requests_offers/models.py:123
+msgid "السعر (أوقية)"
+msgstr "Prix (MRU)"
+
+#: requests_offers/models.py:134 templates/dashboard/user_detail.html:156
+msgid "عرض"
+msgstr "Offre"
+
+#: requests_offers/models.py:135
+#: templates/requests_offers/request_detail.html:42
+msgid "العروض"
+msgstr "Offres"
+
+#: requests_offers/models.py:148
+msgid "مُسندة"
+msgstr "Attribuée"
+
+#: requests_offers/models.py:149
+msgid "قيد التنفيذ"
+msgstr "En cours"
+
+#: requests_offers/models.py:150
+msgid "بانتظار التأكيد"
+msgstr "En attente de confirmation"
+
+#: requests_offers/models.py:151
+msgid "بانتظار الدفع"
+msgstr "En attente de paiement"
+
+#: requests_offers/models.py:152
+msgid "مكتملة"
+msgstr "Terminée"
+
+#: requests_offers/models.py:153
+msgid "مقيّمة"
+msgstr "Évaluée"
+
+#: requests_offers/models.py:154 templates/dashboard/index.html:24
+msgid "ملغاة"
+msgstr "Annulée"
+
+#: requests_offers/models.py:155
+msgid "متنازع عليها"
+msgstr "En litige"
+
+#: requests_offers/models.py:158
+msgid "تأكيد الدفع وإتمام المهمة"
+msgstr "Confirmer le paiement et terminer la mission"
+
+#: requests_offers/models.py:159
+msgid "إلغاء المهمة"
+msgstr "Annuler la mission"
+
+#: requests_offers/models.py:171
+msgid "العرض"
+msgstr "Offre"
+
+#: requests_offers/models.py:186
+msgid "المبلغ المتفق عليه (أوقية)"
+msgstr "Montant convenu (MRU)"
+
+#: requests_offers/models.py:191
+msgid "تاريخ البدء"
+msgstr "Date de début"
+
+#: requests_offers/models.py:192
+msgid "تاريخ الإتمام"
+msgstr "Date de fin"
+
+#: requests_offers/models.py:193
+msgid "تاريخ الإلغاء"
+msgstr "Date d'annulation"
+
+#: requests_offers/models.py:195 templates/dashboard/dispute_detail.html:32
+#: templates/dashboard/dispute_list.html:18
+#: templates/requests_offers/mission_detail.html:47
+msgid "سبب النزاع"
+msgstr "Motif du litige"
+
+#: requests_offers/models.py:196
+msgid "تاريخ فتح النزاع"
+msgstr "Date d'ouverture du litige"
+
+#: requests_offers/models.py:197
+msgid "تاريخ حل النزاع"
+msgstr "Date de résolution du litige"
+
+#: requests_offers/models.py:204
+msgid "حُلّ النزاع بواسطة"
+msgstr "Litige résolu par"
+
+#: requests_offers/models.py:214
+msgid "مهمة"
+msgstr "Mission"
+
+#: requests_offers/models.py:215
+msgid "المهام"
+msgstr "Missions"
+
+#: requests_offers/models.py:226 requests_offers/models.py:270
+#: reviews/models.py:12 reviews/models.py:81
+#: templates/dashboard/dispute_list.html:15
+#: templates/requests_offers/mission_detail.html:3
+msgid "المهمة"
+msgstr "Mission"
+
+#: requests_offers/models.py:228
+msgid "من حالة"
+msgstr "Ancien statut"
+
+#: requests_offers/models.py:229
+msgid "إلى حالة"
+msgstr "Nouveau statut"
+
+#: requests_offers/models.py:236
+msgid "تم التغيير بواسطة"
+msgstr "Modifié par"
+
+#: requests_offers/models.py:238
+msgid "ملاحظة"
+msgstr "Note"
+
+#: requests_offers/models.py:243
+msgid "سجل حالة المهمة"
+msgstr "Historique des statuts de mission"
+
+#: requests_offers/models.py:244
+msgid "سجلات حالة المهام"
+msgstr "Historiques des statuts de mission"
+
+#: requests_offers/models.py:252
+msgid "بنكيلي"
+msgstr "Bankily"
+
+#: requests_offers/models.py:253
+msgid "مصرفي"
+msgstr "Masrvi"
+
+#: requests_offers/models.py:254
+msgid "سداد"
+msgstr "Sedad"
+
+#: requests_offers/models.py:255
+msgid "كليك"
+msgstr "Click"
+
+#: requests_offers/models.py:256
+msgid "تطبيق بنكي آخر"
+msgstr "Autre application bancaire"
+
+#: requests_offers/models.py:257
+msgid "نقداً"
+msgstr "Espèces"
+
+#: requests_offers/models.py:260
+msgid "بانتظار تأكيد الزبون"
+msgstr "En attente de confirmation du client"
+
+#: requests_offers/models.py:261
+msgid "بانتظار تأكيد المزوّد"
+msgstr "En attente de confirmation du prestataire"
+
+#: requests_offers/models.py:262
+msgid "مؤكد"
+msgstr "Confirmé"
+
+#: requests_offers/models.py:263
+msgid "متنازع عليه"
+msgstr "En litige"
+
+#: requests_offers/models.py:272
+msgid "المبلغ (أوقية)"
+msgstr "Montant (MRU)"
+
+#: requests_offers/models.py:276
+msgid "رقم الدفع للمزوّد"
+msgstr "Numéro de paiement du prestataire"
+
+#: requests_offers/models.py:282
+#: templates/requests_offers/_payment_card.html:95
+msgid "إثبات الدفع"
+msgstr "Preuve de paiement"
+
+#: requests_offers/models.py:285 templates/dashboard/dispute_detail.html:50
+msgid "تأكيد الزبون"
+msgstr "Confirmation du client"
+
+#: requests_offers/models.py:288 templates/dashboard/dispute_detail.html:51
+msgid "تأكيد المزوّد"
+msgstr "Confirmation du prestataire"
+
+#: requests_offers/models.py:290
+msgid "مهلة الزبون"
+msgstr "Délai du client"
+
+#: requests_offers/models.py:291
+msgid "مهلة المزوّد"
+msgstr "Délai du prestataire"
+
+#: requests_offers/models.py:296
+msgid "دفع"
+msgstr "Paiement"
+
+#: requests_offers/models.py:297
+msgid "المدفوعات"
+msgstr "Paiements"
+
+#: requests_offers/services.py:38
+msgid "يرجى تعبئة الحقول المطلوبة."
+msgstr "Veuillez remplir les champs obligatoires."
+
+#: requests_offers/services.py:71
+msgid "طلب جديد في مجالك"
+msgstr "Nouvelle demande dans votre métier"
+
+#: requests_offers/services.py:89
+msgid "حسابك معلّق ولا يمكنه إرسال العروض."
+msgstr "Votre compte est suspendu et ne peut pas envoyer d'offres."
+
+#: requests_offers/services.py:92
+msgid "يجب أن يكون لديك ملف مزوّد خدمة."
+msgstr "Vous devez avoir un profil de prestataire."
+
+#: requests_offers/services.py:94
+msgid "لا يمكن إرسال العروض قبل توثيق الحساب."
+msgstr "Impossible d'envoyer des offres avant la vérification du compte."
+
+#: requests_offers/services.py:96
+msgid "لا يمكنك الرد على طلبك."
+msgstr "Vous ne pouvez pas répondre à votre propre demande."
+
+#: requests_offers/services.py:98
+msgid "هذا الطلب غير مفتوح."
+msgstr "Cette demande n'est pas ouverte."
+
+#: requests_offers/services.py:100
+msgid "هذا الطلب موجه لمزوّد آخر."
+msgstr "Cette demande est adressée à un autre prestataire."
+
+#: requests_offers/services.py:110
+msgid "لقد أرسلت عرضاً لهذا الطلب بالفعل."
+msgstr "Vous avez déjà envoyé une offre pour cette demande."
+
+#: requests_offers/services.py:118
+msgid "عرض جديد على طلبك"
+msgstr "Nouvelle offre sur votre demande"
+
+#: requests_offers/services.py:127
+msgid "لا يمكن تعديل هذا العرض."
+msgstr "Impossible de modifier cette offre."
+
+#: requests_offers/services.py:129
+msgid "الطلب لم يعد مفتوحاً."
+msgstr "La demande n'est plus ouverte."
+
+#: requests_offers/services.py:143
+msgid "الطلب غير متاح."
+msgstr "Demande indisponible."
+
+#: requests_offers/services.py:145
+msgid "العرض غير متاح."
+msgstr "Offre indisponible."
+
+#: requests_offers/services.py:162
+msgid "تم قبول عرضك"
+msgstr "Votre offre a été acceptée"
+
+#: requests_offers/services.py:170 requests_offers/services.py:328
+msgid "لا يمكن إلغاء هذا الطلب."
+msgstr "Impossible d'annuler cette demande."
+
+#: requests_offers/services.py:180
+msgid "لا يمكن الإلغاء بعد بدء التنفيذ. استخدم نزاعاً."
+msgstr "Annulation impossible après le début des travaux. Ouvrez un litige."
+
+#: requests_offers/services.py:195
+msgid "لا يمكن بدء هذه المهمة."
+msgstr "Impossible de démarrer cette mission."
+
+#: requests_offers/services.py:226
+msgid "خلاف بين الطرفين"
+msgstr "Désaccord entre les parties"
+
+#: requests_offers/services.py:238
+msgid "فتح نزاع على المهمة"
+msgstr "Litige ouvert pour la mission"
+
+#: requests_offers/services.py:245
+msgid "نزاع جديد يحتاج مراجعة"
+msgstr "Nouveau litige à examiner"
+
+#: requests_offers/services.py:256
+msgid "قرار حل النزاع غير صالح."
+msgstr "Décision de résolution du litige invalide."
+
+#: requests_offers/services.py:261
+msgid "ملاحظة الحل طويلة جداً (الحد الأقصى 1000 حرف)."
+msgstr "La note de résolution est trop longue (1000 caractères maximum)."
+
+#: requests_offers/services.py:266
+msgid "لا يوجد نزاع مفتوح لهذه المهمة."
+msgstr "Aucun litige ouvert pour cette mission."
+
+#: requests_offers/services.py:289
+msgid "تم حل النزاع وتأكيد اكتمال المهمة"
+msgstr "Litige résolu : achèvement de la mission confirmé"
+
+#: requests_offers/services.py:303
+msgid "تم حل النزاع بإلغاء المهمة"
+msgstr "Litige résolu par l'annulation de la mission"
+
+#: requests_offers/services.py:338
+msgid "أُلغي طلبك من طرف الإدارة"
+msgstr "Votre demande a été annulée par l'administration"
+
+#: requests_offers/services.py:352
+msgid "لا يمكن تأكيد الإتمام الآن."
+msgstr "Impossible de confirmer la fin des travaux maintenant."
+
+#: requests_offers/services.py:369
+msgid "أنهى المزوّد العمل — لديك 72 ساعة للتأكيد"
+msgstr "Le prestataire a terminé le travail — vous avez 72 heures pour confirmer"
+
+#: requests_offers/services.py:384
+msgid "لا يمكن التأكيد الآن."
+msgstr "Impossible de confirmer maintenant."
+
+#: requests_offers/services.py:393
+msgid "انتهت مهلة 72 ساعة دون تأكيد إتمام العمل"
+msgstr "Le délai de 72 heures a expiré sans confirmation de fin du travail"
+
+#: requests_offers/services.py:403
+msgid "انتهت مهلة الـ72 ساعة للتأكيد؛ تم فتح نزاع."
+msgstr "Le délai de 72 heures pour confirmer est écoulé ; un litige a été ouvert."
+
+#: requests_offers/services.py:407
+msgid "أكّد الزبون إتمام العمل — بانتظار الدفع خلال 24 ساعة"
+msgstr "Le client a confirmé la fin du travail — paiement attendu sous 24 heures"
+
+#: requests_offers/services.py:417
+msgid "طريقة الدفع غير صالحة."
+msgstr "Méthode de paiement invalide."
+
+#: requests_offers/services.py:426
+msgid "لا يمكن تأكيد الدفع في هذه المرحلة."
+msgstr "Impossible de confirmer le paiement à cette étape."
+
+#: requests_offers/services.py:429
+msgid "انتهت مهلة 24 ساعة لإرسال الدفع"
+msgstr "Le délai de 24 heures pour effectuer le paiement a expiré"
+
+#: requests_offers/services.py:435
+msgid "لتطبيقات الدفع يجب إدخال رقم العملية وإرفاق صورة إثبات الدفع."
+msgstr "Pour les applications de paiement, le numéro de transaction et une capture d'écran de preuve sont obligatoires."
+
+#: requests_offers/services.py:453
+msgid "أكّد الزبون الدفع"
+msgstr "Le client a confirmé le paiement"
+
+#: requests_offers/services.py:457
+msgid "انتهت مهلة 24 ساعة للدفع؛ تم فتح نزاع."
+msgstr "Le délai de 24 heures pour payer est écoulé ; un litige a été ouvert."
+
+#: requests_offers/services.py:461
+msgid "أكّد الزبون أنه دفع — تحقّق من حسابك خلال 24 ساعة"
+msgstr "Le client indique avoir payé — vérifiez votre compte sous 24 heures"
+
+#: requests_offers/services.py:477
+msgid "لا يمكن تأكيد استلام المبلغ قبل أن يؤكد الزبون الدفع."
+msgstr "Impossible de confirmer la réception avant que le client n'ait confirmé le paiement."
+
+#: requests_offers/services.py:480
+msgid "انتهت مهلة 24 ساعة لتأكيد استلام المبلغ"
+msgstr "Le délai de 24 heures pour confirmer la réception a expiré"
+
+#: requests_offers/services.py:486
+msgid "تأكيد استلام المبلغ من المزوّد"
+msgstr "Réception du paiement confirmée par le prestataire"
+
+#: requests_offers/services.py:489
+msgid "انتهت مهلة 24 ساعة لتأكيد الاستلام؛ تم فتح نزاع."
+msgstr "Le délai de 24 heures pour confirmer la réception est écoulé ; un litige a été ouvert."
+
+#: requests_offers/services.py:493
+msgid "أكّد المزوّد استلام المبلغ — اكتملت المهمة"
+msgstr "Le prestataire a confirmé la réception — mission terminée"
+
+#: requests_offers/services.py:516
+msgid "انتهت مهلة الزبون دون تأكيد إتمام العمل أو الدفع"
+msgstr "Le délai du client a expiré sans confirmation du travail ni paiement"
+
+#: requests_offers/services.py:519
+msgid "انتهت مهلة المزوّد (24 ساعة) دون تأكيد استلام المبلغ"
+msgstr "Le délai du prestataire (24 heures) a expiré sans confirmation de réception"
+
+#: requests_offers/services.py:530
+msgid "لا يمكن فتح نزاع لهذه الحالة."
+msgstr "Impossible d'ouvrir un litige pour ce statut."
+
+#: requests_offers/views.py:65
+msgid "تم نشر طلبك."
+msgstr "Votre demande a été publiée."
+
+#: requests_offers/views.py:102
+msgid "تم إرسال العرض."
+msgstr "Offre envoyée."
+
+#: requests_offers/views.py:106
+msgid "تحقق من بيانات العرض."
+msgstr "Vérifiez les informations de l'offre."
+
+#: requests_offers/views.py:118
+msgid "تم تعديل العرض."
+msgstr "Offre modifiée."
+
+#: requests_offers/views.py:130
+msgid "تم قبول العرض وإنشاء المهمة."
+msgstr "Offre acceptée et mission créée."
+
+#: requests_offers/views.py:182
+msgid "تحقق من بيانات الدفع."
+msgstr "Vérifiez les informations de paiement."
+
+#: requests_offers/views.py:184
+msgid "تم تسجيل أنك دفعت — بانتظار تأكيد المزوّد استلام المبلغ."
+msgstr "Paiement enregistré — en attente de la confirmation de réception du prestataire."
+
+#: requests_offers/views.py:188
+msgid "تم تأكيد استلام المبلغ — اكتملت المهمة."
+msgstr "Réception confirmée — mission terminée."
+
+#: requests_offers/views.py:195
+msgid "إجراء غير صالح."
+msgstr "Action invalide."
+
+#: requests_offers/views.py:196
+msgid "تم تحديث حالة المهمة."
+msgstr "Statut de la mission mis à jour."
+
+#: reviews/admin.py:51
+msgid "المعالجة عبر لوحة الإدارة"
+msgstr "Traitement via le tableau de bord d'administration"
+
+#: reviews/admin.py:58
+msgid "فتح في لوحة الإدارة"
+msgstr "Ouvrir dans le tableau de bord"
+
+#: reviews/forms.py:9 reviews/models.py:27 reviews/models.py:89
+#: templates/dashboard/report_detail.html:46
+#: templates/dashboard/report_list.html:21
+#: templates/profiles/provider_detail.html:21
+msgid "التقييم"
+msgstr "Note"
+
+#: reviews/forms.py:15
+msgid "التعليق (اختياري)"
+msgstr "Commentaire (facultatif)"
+
+#: reviews/forms.py:23 templates/reviews/_review_card.html:26
+msgid "ردك على التقييم"
+msgstr "Votre réponse à l'évaluation"
+
+#: reviews/forms.py:31 templates/dashboard/report_detail.html:12
+#: templates/reviews/_review_card.html:38
+msgid "سبب البلاغ"
+msgstr "Motif du signalement"
+
+#: reviews/forms.py:32
+msgid "مثال: كلام مسيء أو غير صحيح"
+msgstr "Exemple : propos injurieux ou faux"
+
+#: reviews/forms.py:37 templates/reviews/_review_card.html:39
+msgid "تفاصيل إضافية (اختياري)"
+msgstr "Détails supplémentaires (facultatif)"
+
+#: reviews/models.py:18
+msgid "الكاتب"
+msgstr "Auteur"
+
+#: reviews/models.py:24
+msgid "المستهدف"
+msgstr "Destinataire"
+
+#: reviews/models.py:30
+msgid "التعليق"
+msgstr "Commentaire"
+
+#: reviews/models.py:31 templates/dashboard/report_detail.html:48
+msgid "الرد"
+msgstr "Réponse"
+
+#: reviews/models.py:32
+msgid "تاريخ الرد"
+msgstr "Date de réponse"
+
+#: reviews/models.py:38 templates/profiles/provider_detail.html:21
+msgid "تقييم"
+msgstr "Avis"
+
+#: reviews/models.py:39 templates/reviews/_mission_reviews.html:3
+msgid "التقييمات"
+msgstr "Avis"
+
+#: reviews/models.py:58 templates/dashboard/report_list.html:8
+msgid "تمت المعالجة"
+msgstr "Traité"
+
+#: reviews/models.py:65
+msgid "المبلّغ"
+msgstr "Signalant"
+
+#: reviews/models.py:73
+msgid "المبلّغ عنه"
+msgstr "Utilisateur signalé"
+
+#: reviews/models.py:91 templates/dashboard/report_list.html:22
+msgid "السبب"
+msgstr "Motif"
+
+#: reviews/models.py:104
+msgid "العقوبة المطبقة"
+msgstr "Sanction appliquée"
+
+#: reviews/models.py:106 templates/dashboard/report_detail.html:61
+msgid "حُذف التقييم المخالف"
+msgstr "Avis signalé supprimé"
+
+#: reviews/models.py:113 templates/dashboard/report_detail.html:63
+msgid "عولج بواسطة"
+msgstr "Traité par"
+
+#: reviews/models.py:115
+msgid "تاريخ المعالجة"
+msgstr "Date de traitement"
+
+#: reviews/models.py:121
 msgid "بلاغ"
 msgstr "Signalement"
 
+#: reviews/models.py:122 templates/dashboard/base_dashboard.html:19
 msgid "البلاغات"
 msgstr "Signalements"
 
+#: reviews/services.py:28
+msgid "سجّل الدخول للتقييم."
+msgstr "Connectez-vous pour évaluer."
+
+#: reviews/services.py:30
+msgid "فقط طرفا المهمة يمكنهما التقييم."
+msgstr "Seules les deux parties de la mission peuvent évaluer."
+
+#: reviews/services.py:32
+msgid "التقييم متاح فقط بعد اكتمال المهمة وتأكيد الدفع من الطرفين."
+msgstr "L'évaluation est disponible uniquement après l'achèvement de la mission et la confirmation du paiement par les deux parties."
+
+#: reviews/services.py:34 reviews/services.py:96
+msgid "لقد قيّمت هذه المهمة مسبقاً."
+msgstr "Vous avez déjà évalué cette mission."
+
+#: reviews/services.py:40 reviews/services.py:44
+msgid "التقييم يجب أن يكون رقماً بين 1 و5."
+msgstr "La note doit être un nombre entre 1 et 5."
+
+#: reviews/services.py:46
+msgid "التقييم يجب أن يكون رقماً صحيحاً بين 1 و5."
+msgstr "La note doit être un entier entre 1 et 5."
+
+#: reviews/services.py:48
+msgid "التقييم يجب أن يكون بين 1 و5 نجوم."
+msgstr "La note doit être comprise entre 1 et 5 étoiles."
+
+#: reviews/services.py:60
+msgid "التعليق طويل جداً (الحد الأقصى 2000 حرف)."
+msgstr "Commentaire trop long (2000 caractères maximum)."
+
+#: reviews/services.py:93
+msgid "إضافة تقييم للمهمة"
+msgstr "Ajout d'une évaluation à la mission"
+
+#: reviews/services.py:101
+#, python-format
+msgid "تلقّيت تقييماً جديداً: %(rating)s/5"
+msgstr "Vous avez reçu une nouvelle évaluation : %(rating)s/5"
+
+#: reviews/services.py:115 reviews/views.py:66
+msgid "نص الرد مطلوب."
+msgstr "Le texte de la réponse est obligatoire."
+
+#: reviews/services.py:117
+msgid "الرد طويل جداً (الحد الأقصى 2000 حرف)."
+msgstr "Réponse trop longue (2000 caractères maximum)."
+
+#: reviews/services.py:126
+msgid "ردّ على تقييمك"
+msgstr "Réponse à votre évaluation"
+
+#: reviews/services.py:137
+msgid "لا يمكنك الإبلاغ عن تقييمك بنفسك."
+msgstr "Vous ne pouvez pas signaler votre propre évaluation."
+
+#: reviews/services.py:141
+msgid "سبب البلاغ مطلوب."
+msgstr "Le motif du signalement est obligatoire."
+
+#: reviews/services.py:143
+msgid "سبب البلاغ طويل جداً."
+msgstr "Le motif du signalement est trop long."
+
+#: reviews/services.py:145
+msgid "وصف البلاغ طويل جداً."
+msgstr "La description du signalement est trop longue."
+
+#: reviews/services.py:152
+msgid "لقد أبلغت عن هذا التقييم بالفعل وهو قيد المراجعة."
+msgstr "Vous avez déjà signalé cette évaluation et elle est en cours d'examen."
+
+#: reviews/services.py:166
+msgid "بلاغ جديد عن تقييم"
+msgstr "Nouveau signalement d'évaluation"
+
+#: reviews/services.py:193
+msgid "قرار معالجة البلاغ غير صالح."
+msgstr "Décision de traitement du signalement invalide."
+
+#: reviews/services.py:198
+msgid "ملاحظة الإدارة طويلة جداً (الحد الأقصى 2000 حرف)."
+msgstr "La note de l'administration est trop longue (2000 caractères maximum)."
+
+#: reviews/services.py:204
+msgid "يرجى اختيار عقوبة صحيحة (تحذير، تعليق، أو حذف الحساب)."
+msgstr "Veuillez choisir une sanction valide (avertissement, suspension ou suppression du compte)."
+
+#: reviews/services.py:212
+msgid "تمت معالجة هذا البلاغ مسبقاً."
+msgstr "Ce signalement a déjà été traité."
+
+#: reviews/services.py:220
+msgid "تعذّر إيجاد الحساب المبلّغ عنه."
+msgstr "Impossible de trouver le compte signalé."
+
+#: reviews/services.py:261
+msgid "تمت معالجة بلاغك"
+msgstr "Votre signalement a été traité"
+
+#: reviews/services.py:262
+msgid "شكراً لك، قام المسؤول بمراجعة بلاغك واتخاذ الإجراء المناسب."
+msgstr "Merci, l'administrateur a examiné votre signalement et pris les mesures appropriées."
+
+#: reviews/views.py:32
+msgid "يرجى اختيار تقييم من 1 إلى 5 نجوم."
+msgstr "Veuillez choisir une note de 1 à 5 étoiles."
+
+#: reviews/views.py:46
+msgid "شكراً لك! تم نشر تقييمك."
+msgstr "Merci ! Votre évaluation a été publiée."
+
+#: reviews/views.py:64
+msgid "تم نشر ردك على التقييم."
+msgstr "Votre réponse à l'évaluation a été publiée."
+
+#: reviews/views.py:89
+msgid "شكراً لك، تم استلام بلاغك وسيقوم المسؤول بمراجعته."
+msgstr "Merci, votre signalement a été reçu et sera examiné par un administrateur."
+
+#: reviews/views.py:91
+msgid "يرجى كتابة سبب البلاغ."
+msgstr "Veuillez indiquer le motif du signalement."
+
+#: templates/accounts/login.html:3 templates/accounts/login.html:7
+#: templates/accounts/register.html:19 templates/components/header.html:20
 msgid "تسجيل الدخول"
 msgstr "Connexion"
 
+#: templates/accounts/login.html:19
 msgid "دخول"
 msgstr "Se connecter"
 
+#: templates/accounts/login.html:20
 msgid "ليس لديك حساب؟"
 msgstr "Vous n'avez pas de compte ?"
 
+#: templates/accounts/login.html:20 templates/accounts/register.html:3
+#: templates/accounts/register.html:7
 msgid "إنشاء حساب"
 msgstr "Créer un compte"
 
+#: templates/accounts/profile.html:3 templates/accounts/profile.html:7
+#: templates/components/bottom_bar.html:6 templates/components/header.html:15
 msgid "حسابي"
 msgstr "Mon compte"
 
+#: templates/accounts/profile.html:11
 msgid "الوضع الحالي"
 msgstr "Mode actuel"
 
+#: templates/accounts/profile.html:16
 msgid "تغيير الوضع"
 msgstr "Changer de mode"
 
-msgid "تسجيل الخروج"
-msgstr "Déconnexion"
+#: templates/accounts/profile.html:19 templates/components/header.html:12
+#: templates/dashboard/user_detail.html:32 templates/profiles/my_profile.html:3
+#: templates/profiles/my_profile.html:8
+msgid "ملف المزوّد"
+msgstr "Profil prestataire"
 
-msgid "إنشاء الحساب"
-msgstr "Créer le compte"
-
-msgid "لديك حساب؟"
-msgstr "Vous avez déjà un compte ?"
-
-msgid "خدمتي: منصة موريتانية تربط الزبائن بمزوّدي الخدمات في منطقتك"
-msgstr "Khidmeti : plateforme mauritanienne qui met en relation les clients et les prestataires de votre quartierKhidmeti : plateforme mauritanienne qui met en relation les clients et les prestataires de votre quartier"
-
-msgid "خدمتي"
-msgstr "خدمتي"
-
-msgid "تخطَّ إلى المحتوى"
-msgstr "Aller au contenu"
-
-msgid "خدمتي — خدمات قريبة منك"
-msgstr "Khidmeti — des services près de chez vous"
-
-msgid "دليل الأنماط"
-msgstr "Guide de style"
-
-msgid "شريط التنقل السفلي"
-msgstr "Barre de navigation inférieure"
-
-msgid "الرئيسية"
-msgstr "Accueil"
-
+#: templates/accounts/profile.html:22 templates/components/bottom_bar.html:4
+#: templates/components/header.html:10
 msgid "طلباتي"
 msgstr "Mes demandes"
 
+#: templates/accounts/profile.html:24 templates/dashboard/base_dashboard.html:3
+#: templates/dashboard/base_dashboard.html:9 templates/dashboard/index.html:3
+msgid "لوحة الإدارة"
+msgstr "Tableau de bord"
+
+#: templates/accounts/profile.html:28
+msgid "تسجيل الخروج"
+msgstr "Déconnexion"
+
+#: templates/accounts/register.html:18
+msgid "إنشاء الحساب"
+msgstr "Créer le compte"
+
+#: templates/accounts/register.html:19
+msgid "لديك حساب؟"
+msgstr "Vous avez déjà un compte ?"
+
+#: templates/base.html:9
+msgid "خدمتي: منصة موريتانية تربط الزبائن بمزوّدي الخدمات في منطقتك"
+msgstr "Khidmeti : plateforme mauritanienne qui met en relation les clients et les prestataires de votre quartierKhidmeti : plateforme mauritanienne qui met en relation les clients et les prestataires de votre quartier"
+
+#: templates/base.html:10 templates/components/header.html:6
+#: templates/style_guide.html:4 templates/style_guide.html:27
+msgid "خدمتي"
+msgstr "خدمتي"
+
+#: templates/base.html:22
+msgid "تخطَّ إلى المحتوى"
+msgstr "Aller au contenu"
+
+#: templates/base.html:38
+msgid "خدمتي — خدمات قريبة منك"
+msgstr "Khidmeti — des services près de chez vous"
+
+#: templates/base.html:39 templates/style_guide.html:4
+#: templates/style_guide.html:8
+msgid "دليل الأنماط"
+msgstr "Guide de style"
+
+#: templates/components/bottom_bar.html:2
+msgid "شريط التنقل السفلي"
+msgstr "Barre de navigation inférieure"
+
+#: templates/components/bottom_bar.html:3 templates/components/header.html:8
+#: templates/style_guide.html:110
+msgid "الرئيسية"
+msgstr "Accueil"
+
+#: templates/components/header.html:7
 msgid "التنقل الرئيسي"
 msgstr "Navigation principale"
 
+#: templates/components/header.html:9
+msgid "المزوّدون"
+msgstr "Prestataires"
+
+#: templates/components/header.html:17 templates/dashboard/user_list.html:18
+msgid "الإدارة"
+msgstr "Administration"
+
+#: templates/components/header.html:26 templates/style_guide.html:28
 msgid "أي خدمة تحتاج اليوم؟"
 msgstr "Quel service recherchez-vous aujourd'hui ?"
 
+#: templates/components/language_switcher.html:10
 msgid "التبديل إلى الفرنسية"
 msgstr "Passer en français"
 
+#: templates/components/language_switcher.html:13
 msgid "Passer en arabe"
 msgstr "Passer en arabe"
 
-msgid "خدمتي — أي خدمة تحتاج اليوم؟"
-msgstr "خدمتي — Quel service recherchez-vous aujourd'hui ?"
+#: templates/components/pagination.html:3
+msgid "التنقل بين الصفحات"
+msgstr "Navigation entre les pages"
 
-msgid "بحث"
-msgstr "Rechercher"
+#: templates/components/pagination.html:6
+msgid "السابق"
+msgstr "Précédent"
 
+#: templates/components/pagination.html:9
+msgid "التالي"
+msgstr "Suivant"
+
+#: templates/components/pagination.html:12
+msgid "صفحة"
+msgstr "Page"
+
+#: templates/dashboard/base_dashboard.html:10
+msgid "لوحة Django الكلاسيكية"
+msgstr "Interface d'administration Django classique"
+
+#: templates/dashboard/base_dashboard.html:13
+msgid "الإحصائيات"
+msgstr "Statistiques"
+
+#: templates/dashboard/base_dashboard.html:15
+#: templates/dashboard/category_list.html:3
+msgid "التصنيفات والمهن"
+msgstr "Catégories et métiers"
+
+#: templates/dashboard/base_dashboard.html:16
+#: templates/requests_offers/request_list.html:3
+msgid "الطلبات"
+msgstr "Demandes"
+
+#: templates/dashboard/base_dashboard.html:17
+msgid "توثيق المزوّدين"
+msgstr "Vérification des prestataires"
+
+#: templates/dashboard/base_dashboard.html:18
+msgid "النزاعات"
+msgstr "Litiges"
+
+#: templates/dashboard/category_list.html:5
+msgid "يمكنك إضافة أو تعديل أو إيقاف أي تصنيف أو مهنة دون الحاجة لتعديل الكود."
+msgstr "Vous pouvez ajouter, modifier ou désactiver toute catégorie ou tout métier sans modifier le code."
+
+#: templates/dashboard/category_list.html:8
+msgid "إضافة تصنيف جديد"
+msgstr "Ajouter une nouvelle catégorie"
+
+#: templates/dashboard/category_list.html:28
+msgid "إضافة"
+msgstr "Ajouter"
+
+#: templates/dashboard/category_list.html:38
+msgid "مفعّل"
+msgstr "Actif"
+
+#: templates/dashboard/category_list.html:38
+msgid "موقوف"
+msgstr "Désactivé"
+
+#: templates/dashboard/category_list.html:45
+msgid "إيقاف التصنيف"
+msgstr "Désactiver la catégorie"
+
+#: templates/dashboard/category_list.html:45
+msgid "تفعيل التصنيف"
+msgstr "Activer la catégorie"
+
+#: templates/dashboard/category_list.html:53
+msgid "اسم التصنيف"
+msgstr "Nom de la catégorie"
+
+#: templates/dashboard/category_list.html:57
+msgid "رمز الأيقونة"
+msgstr "Nom de l'icône"
+
+#: templates/dashboard/category_list.html:69
+msgid "حفظ التعديلات"
+msgstr "Enregistrer les modifications"
+
+#: templates/dashboard/category_list.html:73
+msgid "المهن ضمن هذا التصنيف"
+msgstr "Métiers de cette catégorie"
+
+#: templates/dashboard/category_list.html:79
+msgid "اسم المهنة"
+msgstr "Nom du métier"
+
+#: templates/dashboard/category_list.html:85
+#: templates/profiles/my_profile.html:37 templates/profiles/search.html:135
 msgid "حفظ"
 msgstr "Enregistrer"
 
-msgid "ابتداءً من"
-msgstr "À partir de"
+#: templates/dashboard/category_list.html:90
+msgid "إيقاف"
+msgstr "Désactiver"
 
+#: templates/dashboard/category_list.html:90
+msgid "تفعيل"
+msgstr "Activer"
+
+#: templates/dashboard/category_list.html:96
+msgid "لا توجد مهن ضمن هذا التصنيف بعد."
+msgstr "Aucun métier dans cette catégorie pour le moment."
+
+#: templates/dashboard/category_list.html:102
+msgid "اسم مهنة جديدة"
+msgstr "Nom du nouveau métier"
+
+#: templates/dashboard/category_list.html:112
+msgid "إضافة مهنة"
+msgstr "Ajouter un métier"
+
+#: templates/dashboard/dispute_detail.html:3
+msgid "ملف النزاع"
+msgstr "Dossier du litige"
+
+#: templates/dashboard/dispute_detail.html:5
+msgid "العودة لقائمة النزاعات"
+msgstr "Retour à la liste des litiges"
+
+#: templates/dashboard/dispute_detail.html:13
+#: templates/requests_offers/mission_detail.html:12
+msgid "المبلغ المتفق عليه"
+msgstr "Montant convenu"
+
+#: templates/dashboard/dispute_detail.html:13
+#: templates/profiles/provider_detail.html:26
+#: templates/profiles/provider_detail.html:27
+#: templates/profiles/provider_detail.html:28
+#: templates/profiles/search.html:125
+#: templates/requests_offers/_payment_card.html:9
+#: templates/requests_offers/_payment_card.html:45
+#: templates/requests_offers/mission_detail.html:12
+#: templates/requests_offers/request_detail.html:13
+#: templates/requests_offers/request_detail.html:50
 msgid "أوقية"
 msgstr "MRU"
 
-msgid "البحث عن مزوّد"
-msgstr "Rechercher un prestataire"
+#: templates/dashboard/dispute_detail.html:23
+#: templates/dashboard/dispute_list.html:31
+#: templates/dashboard/verification_list.html:18
+#: templates/requests_offers/mission_detail.html:11
+#: templates/requests_offers/request_detail.html:32
+msgid "المزوّد"
+msgstr "Prestataire"
 
-msgid "البحث عن مزوّد خدمة"
-msgstr "Rechercher un prestataire"
+#: templates/dashboard/dispute_detail.html:31
+msgid "تفاصيل النزاع"
+msgstr "Détails du litige"
 
-msgid "كلمة البحث"
-msgstr "Mot-clé de recherche"
+#: templates/dashboard/dispute_detail.html:33
+msgid "فُتح في"
+msgstr "Ouvert le"
 
-msgid "مهنة، اسم، أو كلمة مفتاحية"
-msgstr "Métier, nom ou mot-clé"
+#: templates/dashboard/dispute_detail.html:36
+msgid "قرار الحل"
+msgstr "Décision de résolution"
 
-msgid "كل المهن"
-msgstr "Tous les métiers"
+#: templates/dashboard/dispute_detail.html:37
+msgid "تاريخ القرار"
+msgstr "Date de la décision"
 
-msgid "كل المقاطعات"
-msgstr "Toutes les moughataas"
+#: templates/dashboard/dispute_detail.html:44
+msgid "معلومات الدفع"
+msgstr "Informations de paiement"
 
-msgid "كل الأحياء"
-msgstr "Tous les quartiers"
+#: templates/dashboard/dispute_detail.html:46
+msgid "المبلغ"
+msgstr "Montant"
 
-msgid "أقل تقييم"
-msgstr "Note minimale"
+#: templates/dashboard/dispute_detail.html:47
+msgid "وسيلة الدفع"
+msgstr "Moyen de paiement"
 
-msgid "أي تقييم"
-msgstr "Toute note"
+#: templates/dashboard/dispute_detail.html:48
+msgid "حالة الدفع"
+msgstr "Statut du paiement"
 
-msgid "أقصى سعر (أوقية)"
-msgstr "Prix max (MRU)"
+#: templates/dashboard/dispute_detail.html:49
+msgid "مرجع العملية"
+msgstr "Référence de la transaction"
 
+#: templates/dashboard/dispute_detail.html:54
+msgid "إيصال الدفع"
+msgstr "Reçu de paiement"
+
+#: templates/dashboard/dispute_detail.html:56
+msgid "عرض إيصال الدفع"
+msgstr "Voir le reçu de paiement"
+
+#: templates/dashboard/dispute_detail.html:59
+msgid "لم يتم تسجيل عملية دفع لهذه المهمة بعد."
+msgstr "Aucun paiement enregistré pour cette mission pour le moment."
+
+#: templates/dashboard/dispute_detail.html:66
+msgid "اتخاذ قرار حل النزاع"
+msgstr "Prendre une décision de résolution du litige"
+
+#: templates/dashboard/dispute_detail.html:67
+msgid "القرار نهائي ويُسجَّل في الجدول الزمني مع إشعار الطرفين."
+msgstr "La décision est définitive, consignée dans l'historique et notifiée aux deux parties."
+
+#: templates/dashboard/dispute_detail.html:84
+msgid "تأكيد قرار الحل"
+msgstr "Confirmer la décision de résolution"
+
+#: templates/dashboard/dispute_detail.html:90
+msgid "حالة الملف"
+msgstr "Statut du dossier"
+
+#: templates/dashboard/dispute_detail.html:91
+msgid "لم يعد هذا النزاع مفتوحاً؛ لا يمكن اتخاذ قرار جديد عليه."
+msgstr "Ce litige n'est plus ouvert ; aucune nouvelle décision ne peut être prise."
+
+#: templates/dashboard/dispute_detail.html:100
+msgid "محادثة الزبون والمزوّد حول هذا الطلب"
+msgstr "Conversation entre le client et le prestataire concernant cette demande"
+
+#: templates/dashboard/dispute_detail.html:101
+msgid "اطّلاع للمسؤول فقط لأغراض حل النزاع."
+msgstr "Consultation réservée à l'administrateur aux fins de résolution du litige."
+
+#: templates/dashboard/dispute_detail.html:110
+msgid "عرض الصورة المرفقة"
+msgstr "Voir l'image jointe"
+
+#: templates/dashboard/dispute_detail.html:113
+msgid "لا توجد رسائل متبادلة لهذا الطلب."
+msgstr "Aucun message échangé pour cette demande."
+
+#: templates/dashboard/dispute_detail.html:120
+#: templates/requests_offers/mission_detail.html:55
+msgid "الجدول الزمني للحالات"
+msgstr "Historique des états"
+
+#: templates/dashboard/dispute_detail.html:126
+#: templates/requests_offers/mission_detail.html:61
+msgid "من"
+msgstr "de"
+
+#: templates/dashboard/dispute_detail.html:130
+#: templates/requests_offers/mission_detail.html:65
+msgid "النظام"
+msgstr "Système"
+
+#: templates/dashboard/dispute_detail.html:135
+#: templates/requests_offers/mission_detail.html:70
+msgid "لا يوجد سجل بعد."
+msgstr "Aucun historique pour le moment."
+
+#: templates/dashboard/dispute_list.html:3
+msgid "إدارة النزاعات"
+msgstr "Gestion des litiges"
+
+#: templates/dashboard/dispute_list.html:6 templates/dashboard/index.html:29
+msgid "النزاعات المفتوحة"
+msgstr "Litiges ouverts"
+
+#: templates/dashboard/dispute_list.html:7
+msgid "النزاعات المحلولة"
+msgstr "Litiges résolus"
+
+#: templates/dashboard/dispute_list.html:17
+msgid "الأطراف"
+msgstr "Parties"
+
+#: templates/dashboard/dispute_list.html:19
+msgid "تاريخ الحل"
+msgstr "Date de résolution"
+
+#: templates/dashboard/dispute_list.html:19
+msgid "تاريخ الفتح"
+msgstr "Date d'ouverture"
+
+#: templates/dashboard/dispute_list.html:20
+msgid "القرار"
+msgstr "Décision"
+
+#: templates/dashboard/dispute_list.html:40
+msgid "فتح الملف"
+msgstr "Ouvrir le dossier"
+
+#: templates/dashboard/dispute_list.html:43
+msgid "لا توجد نزاعات ضمن هذه القائمة."
+msgstr "Aucun litige dans cette liste."
+
+#: templates/dashboard/index.html:8
+msgid "إجمالي التسجيلات"
+msgstr "Total des inscriptions"
+
+#: templates/dashboard/index.html:10
+msgid "اليوم"
+msgstr "Aujourd'hui"
+
+#: templates/dashboard/index.html:10
+msgid "7 أيام"
+msgstr "7 jours"
+
+#: templates/dashboard/index.html:15
+msgid "الطلبات المنشورة"
+msgstr "Demandes publiées"
+
+#: templates/dashboard/index.html:17
+msgid "مفتوحة"
+msgstr "Ouvertes"
+
+#: templates/dashboard/index.html:17
+msgid "30 يوماً"
+msgstr "30 jours"
+
+#: templates/dashboard/index.html:22
+msgid "المهام المكتملة"
+msgstr "Missions terminées"
+
+#: templates/dashboard/index.html:24
+msgid "إجمالي المهام"
+msgstr "Total des missions"
+
+#: templates/dashboard/index.html:31
+msgid "بانتظار قرار الإدارة"
+msgstr "En attente d'une décision de l'administration"
+
+#: templates/dashboard/index.html:36
+msgid "البلاغات غير المعالجة"
+msgstr "Signalements non traités"
+
+#: templates/dashboard/index.html:38
+msgid "بلاغات التقييمات المسيئة"
+msgstr "Signalements d'avis abusifs"
+
+#: templates/dashboard/index.html:43
+msgid "طلبات التوثيق قيد المراجعة"
+msgstr "Demandes de vérification en cours d'examen"
+
+#: templates/dashboard/index.html:45
+msgid "التحقق من بطاقة التعريف"
+msgstr "Vérification de la carte d'identité"
+
+#: templates/dashboard/index.html:50
+msgid "الحسابات المعلّقة"
+msgstr "Comptes suspendus"
+
+#: templates/dashboard/index.html:52
+msgid "حسابات نشطة إجمالاً"
+msgstr "Comptes actifs au total"
+
+#: templates/dashboard/index.html:60
+msgid "التسجيلات خلال آخر 7 أيام"
+msgstr "Inscriptions au cours des 7 derniers jours"
+
+#: templates/dashboard/index.html:76
+msgid "المهن الأكثر طلباً"
+msgstr "Métiers les plus demandés"
+
+#: templates/dashboard/index.html:88
+msgid "لا توجد طلبات منشورة بعد."
+msgstr "Aucune demande publiée pour le moment."
+
+#: templates/dashboard/index.html:98
+msgid "طلبات التوثيق المعلّقة"
+msgstr "Demandes de vérification en attente"
+
+#: templates/dashboard/index.html:99 templates/dashboard/index.html:117
+#: templates/dashboard/index.html:135
+msgid "عرض الكل"
+msgstr "Voir tout"
+
+#: templates/dashboard/index.html:105
+msgid "مراجعة"
+msgstr "Examiner"
+
+#: templates/dashboard/index.html:108
+msgid "لا توجد طلبات توثيق معلّقة."
+msgstr "Aucune demande de vérification en attente."
+
+#: templates/dashboard/index.html:116
+msgid "النزاعات النشطة"
+msgstr "Litiges actifs"
+
+#: templates/dashboard/index.html:126
+msgid "لا توجد نزاعات مفتوحة."
+msgstr "Aucun litige ouvert."
+
+#: templates/dashboard/index.html:134
+msgid "أحدث المسجّلين"
+msgstr "Dernières inscriptions"
+
+#: templates/dashboard/report_detail.html:3
+msgid "معالجة البلاغ"
+msgstr "Traiter le signalement"
+
+#: templates/dashboard/report_detail.html:5
+msgid "العودة لقائمة البلاغات"
+msgstr "Retour à la liste des signalements"
+
+#: templates/dashboard/report_detail.html:9
+msgid "تفاصيل البلاغ"
+msgstr "Détails du signalement"
+
+#: templates/dashboard/report_detail.html:14
+msgid "تاريخ البلاغ"
+msgstr "Date du signalement"
+
+#: templates/dashboard/report_detail.html:20
+#: templates/dashboard/report_list.html:19
+msgid "المبلِّغ"
+msgstr "Plaignant"
+
+#: templates/dashboard/report_detail.html:24
+#: templates/dashboard/report_detail.html:36
+msgid "ملف المستخدم"
+msgstr "Profil de l'utilisateur"
+
+#: templates/dashboard/report_detail.html:32
+msgid "الحساب المبلَّغ عنه"
+msgstr "Compte signalé"
+
+#: templates/dashboard/report_detail.html:38
+msgid "تم حذف هذا الحساب."
+msgstr "Ce compte a été supprimé."
+
+#: templates/dashboard/report_detail.html:44
+msgid "التقييم محل البلاغ"
+msgstr "Avis faisant l'objet du signalement"
+
+#: templates/dashboard/report_detail.html:49
+msgid "عرض المهمة"
+msgstr "Voir la mission"
+
+#: templates/dashboard/report_detail.html:51
+msgid "تم حذف التقييم المخالف ضمن معالجة هذا البلاغ."
+msgstr "L'avis signalé a été supprimé lors du traitement de ce signalement."
+
+#: templates/dashboard/report_detail.html:51
+msgid "التقييم غير متوفر."
+msgstr "L'avis n'est pas disponible."
+
+#: templates/dashboard/report_detail.html:59
+msgid "نتيجة المعالجة"
+msgstr "Résultat du traitement"
+
+#: templates/dashboard/report_detail.html:60
+msgid "العقوبة المطبّقة"
+msgstr "Sanction appliquée"
+
+#: templates/dashboard/report_detail.html:67
+msgid "نموذج معالجة البلاغ"
+msgstr "Formulaire de traitement du signalement"
+
+#: templates/dashboard/report_detail.html:68
+msgid "البلاغات المؤكّدة تؤدي إلى تحذير أو تعليق أو حذف الحساب بحسب خطورة المخالفة."
+msgstr "Les signalements confirmés entraînent un avertissement, une suspension ou la suppression du compte selon la gravité de l'infraction."
+
+#: templates/dashboard/report_detail.html:102
+msgid "حفظ قرار المعالجة"
+msgstr "Enregistrer la décision de traitement"
+
+#: templates/dashboard/report_detail.html:110
+msgid "السجل الإداري السابق للحساب المبلَّغ عنه"
+msgstr "Historique administratif antérieur du compte signalé"
+
+#: templates/dashboard/report_detail.html:117
+msgid "لا توجد إجراءات سابقة."
+msgstr "Aucune action antérieure."
+
+#: templates/dashboard/report_list.html:3
+msgid "البلاغات عن التقييمات"
+msgstr "Signalements d'avis"
+
+#: templates/dashboard/report_list.html:10
+#: templates/dashboard/request_list.html:14
+#: templates/dashboard/user_list.html:14
+#: templates/dashboard/verification_list.html:10
+#: templates/profiles/search.html:66
 msgid "الكل"
 msgstr "Tous"
 
+#: templates/dashboard/report_list.html:20
+msgid "المبلَّغ عنه"
+msgstr "Personne signalée"
+
+#: templates/dashboard/report_list.html:32
+msgid "حساب محذوف"
+msgstr "Compte supprimé"
+
+#: templates/dashboard/report_list.html:33
+msgid "حُذف التقييم"
+msgstr "Avis supprimé"
+
+#: templates/dashboard/report_list.html:36
+msgid "معالجة"
+msgstr "Traiter"
+
+#: templates/dashboard/report_list.html:39
+msgid "لا توجد بلاغات ضمن هذا الفلتر."
+msgstr "Aucun signalement pour ce filtre."
+
+#: templates/dashboard/request_list.html:3
+msgid "إدارة الطلبات"
+msgstr "Gestion des demandes"
+
+#: templates/dashboard/request_list.html:8
+msgid "بحث في العنوان أو وصف الطلب أو الزبون"
+msgstr "Rechercher dans le titre, la description ou le client"
+
+#: templates/dashboard/request_list.html:12
+msgid "حالة الطلب"
+msgstr "Statut de la demande"
+
+#: templates/dashboard/request_list.html:21
+#: templates/dashboard/user_list.html:22
+msgid "تصفية"
+msgstr "Filtrer"
+
+#: templates/dashboard/request_list.html:34
+#: templates/requests_offers/request_detail.html:13
+msgid "الميزانية"
+msgstr "Budget"
+
+#: templates/dashboard/request_list.html:36
+msgid "إجراء"
+msgstr "Action"
+
+#: templates/dashboard/request_list.html:58
+#: templates/requests_offers/mission_detail.html:40
+#: templates/style_guide.html:38
+msgid "إلغاء"
+msgstr "Annuler"
+
+#: templates/dashboard/request_list.html:66
+msgid "لا توجد طلبات مطابقة."
+msgstr "Aucune demande correspondante."
+
+#: templates/dashboard/user_detail.html:3
+msgid "إدارة حساب المستخدم"
+msgstr "Gérer le compte"
+
+#: templates/dashboard/user_detail.html:5
+msgid "العودة إلى قائمة المستخدمين"
+msgstr "Retour à la liste des utilisateurs"
+
+#: templates/dashboard/user_detail.html:14
+msgid "عدد المهام المرتبطة"
+msgstr "Nombre de missions associées"
+
+#: templates/dashboard/user_detail.html:16
+msgid "حساب نشط"
+msgstr "Compte actif"
+
+#: templates/dashboard/user_detail.html:16
+msgid "حساب معطّل"
+msgstr "Compte désactivé"
+
+#: templates/dashboard/user_detail.html:17
+msgid "معلّق حالياً"
+msgstr "Actuellement suspendu"
+
+#: templates/dashboard/user_detail.html:23
+msgid "ينتهي التعليق في"
+msgstr "Fin de la suspension le"
+
+#: templates/dashboard/user_detail.html:26
+msgid "محاولات الدخول الفاشلة"
+msgstr "Tentatives de connexion échouées"
+
+#: templates/dashboard/user_detail.html:36
+msgid "مراجعة التوثيق"
+msgstr "Vérification des documents"
+
+#: templates/dashboard/user_detail.html:38
+msgid "لا يوجد ملف مزوّد لهذا الحساب."
+msgstr "Aucun profil prestataire pour ce compte."
+
+#: templates/dashboard/user_detail.html:45
+msgid "لا يمكنك تطبيق إجراءات إشرافية على هذا الحساب (حسابك الشخصي أو حساب إداري آخر)."
+msgstr "Vous ne pouvez pas appliquer de mesures de modération à ce compte (votre propre compte ou un autre compte administrateur)."
+
+#: templates/dashboard/user_detail.html:50
+#: templates/dashboard/user_detail.html:55
+msgid "إرسال تحذير"
+msgstr "Envoyer un avertissement"
+
+#: templates/dashboard/user_detail.html:61
+msgid "تعليق الحساب مؤقتاً"
+msgstr "Suspendre le compte temporairement"
+
+#: templates/dashboard/user_detail.html:88
+msgid "يتم ذلك بعد التحقق من هوية المستخدم عبر الهاتف."
+msgstr "À effectuer après avoir vérifié l'identité de l'utilisateur par téléphone."
+
+#: templates/dashboard/user_detail.html:95
+msgid "تعيين كلمة المرور"
+msgstr "Définir le mot de passe"
+
+#: templates/dashboard/user_detail.html:101
+msgid "حذف الحساب أو إخفاء البيانات الشخصية"
+msgstr "Supprimer le compte ou anonymiser les données personnelles"
+
+#: templates/dashboard/user_detail.html:104
+msgid "لهذا الحساب سجل مهام أو تعاملات، لذا سيتم إخفاء بياناته الشخصية وتعطيله مع الاحتفاظ بالسجلات المالية والقانونية."
+msgstr "Ce compte possède un historique de missions ou de transactions ; ses données personnelles seront donc anonymisées et le compte désactivé, tout en conservant les registres financiers et légaux."
+
+#: templates/dashboard/user_detail.html:106
+msgid "لا يملك هذا الحساب سجلاً تجارياً؛ سيتم حذفه نهائياً مع ملفاته المرفوعة."
+msgstr "Ce compte n'a aucun historique commercial ; il sera définitivement supprimé avec ses fichiers téléversés."
+
+#: templates/dashboard/user_detail.html:118
+msgid "تنفيذ الحذف"
+msgstr "Confirmer la suppression"
+
+#: templates/dashboard/user_detail.html:129
+msgid "سجل الإجراءات الإدارية"
+msgstr "Historique des actions administratives"
+
+#: templates/dashboard/user_detail.html:138
+msgid "بواسطة"
+msgstr "Par"
+
+#: templates/dashboard/user_detail.html:138
+msgid "مسؤول محذوف"
+msgstr "Administrateur supprimé"
+
+#: templates/dashboard/user_detail.html:141
+msgid "لا توجد إجراءات إدارية مسجّلة."
+msgstr "Aucune action administrative enregistrée."
+
+#: templates/dashboard/user_detail.html:148
+msgid "البلاغات المقدّمة ضد هذا الحساب"
+msgstr "Signalements déposés contre ce compte"
+
+#: templates/dashboard/user_detail.html:159
+msgid "لا توجد بلاغات ضد هذا الحساب."
+msgstr "Aucun signalement contre ce compte."
+
+#: templates/dashboard/user_list.html:3
+msgid "إدارة المستخدمين"
+msgstr "Gestion des utilisateurs"
+
+#: templates/dashboard/user_list.html:8
+msgid "بحث بالاسم أو رقم الهاتف"
+msgstr "Rechercher par nom ou numéro de téléphone"
+
+#: templates/dashboard/user_list.html:17 templates/dashboard/user_list.html:50
+msgid "غير نشط"
+msgstr "Inactif"
+
+#: templates/dashboard/user_list.html:33
+#: templates/dashboard/verification_detail.html:12
+msgid "الهاتف"
+msgstr "Téléphone"
+
+#: templates/dashboard/user_list.html:55
+msgid "إداري"
+msgstr "Administrateur"
+
+#: templates/dashboard/user_list.html:59
+msgid "إدارة"
+msgstr "Gérer"
+
+#: templates/dashboard/user_list.html:62
+msgid "لا يوجد مستخدمون مطابقون."
+msgstr "Aucun utilisateur correspondant."
+
+#: templates/dashboard/verification_detail.html:3
+msgid "مراجعة وثائق التوثيق"
+msgstr "Vérification des documents"
+
+#: templates/dashboard/verification_detail.html:5
+msgid "العودة لقائمة التوثيق"
+msgstr "Retour à la liste de vérification"
+
+#: templates/dashboard/verification_detail.html:12
+msgid "إدارة الحساب"
+msgstr "Gérer le compte"
+
+#: templates/dashboard/verification_detail.html:18
+msgid "آخر ملاحظة"
+msgstr "Dernière note"
+
+#: templates/dashboard/verification_detail.html:24
+msgid "بطاقة التعريف الوطنية"
+msgstr "Carte nationale d'identité"
+
+#: templates/dashboard/verification_detail.html:27
+msgid "بطاقة التعريف"
+msgstr "Carte d'identité"
+
+#: templates/dashboard/verification_detail.html:29
+msgid "فتح وثيقة التعريف"
+msgstr "Ouvrir la pièce d'identité"
+
+#: templates/dashboard/verification_detail.html:31
+msgid "لم يقم المزوّد برفع بطاقة التعريف بعد — لا يمكن اعتماد التوثيق بدونها."
+msgstr "Le prestataire n'a pas encore téléversé de carte d'identité — la vérification ne peut pas être validée sans elle."
+
+#: templates/dashboard/verification_detail.html:37
+msgid "الشهادة أو الدبلوم (إن وُجد)"
+msgstr "Certificat ou diplôme (le cas échéant)"
+
+#: templates/dashboard/verification_detail.html:40
+msgid "الشهادة"
+msgstr "Certificat"
+
+#: templates/dashboard/verification_detail.html:42
+msgid "فتح الشهادة"
+msgstr "Ouvrir le certificat"
+
+#: templates/dashboard/verification_detail.html:44
+msgid "لم تُرفق شهادة."
+msgstr "Aucun certificat joint."
+
+#: templates/dashboard/verification_detail.html:53
+msgid "اعتماد التوثيق"
+msgstr "Valider la vérification"
+
+#: templates/dashboard/verification_detail.html:58
+msgid "تأكيد اعتماد المزوّد"
+msgstr "Confirmer la validation du prestataire"
+
+#: templates/dashboard/verification_detail.html:64
+msgid "رفض طلب التوثيق"
+msgstr "Refuser la demande de vérification"
+
+#: templates/dashboard/verification_detail.html:69
+msgid "رفض الطلب مع إرسال السبب"
+msgstr "Refuser la demande en indiquant le motif"
+
+#: templates/dashboard/verification_list.html:3
+msgid "توثيق حسابات المزوّدين"
+msgstr "Vérification des prestataires"
+
+#: templates/dashboard/verification_list.html:37
+msgid "فحص الوثائق"
+msgstr "Contrôler les documents"
+
+#: templates/dashboard/verification_list.html:40
+msgid "لا توجد ملفات مطابقة لهذا الفلتر."
+msgstr "Aucun profil ne correspond à ce filtre."
+
+#: templates/home.html:4
+msgid "خدمتي — أي خدمة تحتاج اليوم؟"
+msgstr "خدمتي — Quel service recherchez-vous aujourd'hui ?"
+
+#: templates/home.html:29 templates/profiles/search.html:88
+#: templates/requests_offers/request_list.html:24 templates/style_guide.html:37
+#: templates/style_guide.html:81
+msgid "بحث"
+msgstr "Rechercher"
+
+#: templates/messaging/conversation_detail.html:8
+msgid "كل الرسائل"
+msgstr "Tous les messages"
+
+#: templates/messaging/conversation_detail.html:10
+msgid "صفحة المهمة"
+msgstr "Page de la mission"
+
+#: templates/messaging/conversation_detail.html:26
+msgid "تمت القراءة"
+msgstr "Lu"
+
+#: templates/messaging/conversation_detail.html:26
+msgid "أُرسلت"
+msgstr "Envoyé"
+
+#: templates/messaging/conversation_detail.html:32
+msgid "صورة في الرسالة"
+msgstr "Image du message"
+
+#: templates/messaging/conversation_detail.html:39
+msgid "ابدأ المحادثة بإرسال أول رسالة."
+msgstr "Commencez la conversation en envoyant le premier message."
+
+#: templates/messaging/conversation_detail.html:58
+msgid "إرسال"
+msgstr "Envoyer"
+
+#: templates/messaging/conversation_list.html:8
+msgid "تواصل مع الطرف الآخر نصياً أو بالصور. تتوفر المحادثة بعد قبول العرض."
+msgstr "Échangez avec l'autre partie par texte ou par images. La conversation est disponible après l'acceptation de l'offre."
+
+#: templates/messaging/conversation_list.html:25
+msgid "أنت:"
+msgstr "Vous :"
+
+#: templates/messaging/conversation_list.html:32
+msgid "لا توجد محادثات بعد. تبدأ المحادثة بعد قبول أحد العروض."
+msgstr "Aucune conversation pour le moment. Elle commence après l'acceptation d'une offre."
+
+#: templates/notifications/notification_list.html:12
+msgid "تعليم الكل كمقروء"
+msgstr "Tout marquer comme lu"
+
+#: templates/notifications/notification_list.html:22
+msgid "جديد"
+msgstr "Nouveau"
+
+#: templates/notifications/notification_list.html:34
+msgid "فتح"
+msgstr "Ouvrir"
+
+#: templates/notifications/notification_list.html:40
+msgid "لا توجد إشعارات حالياً."
+msgstr "Aucune notification pour le moment."
+
+#: templates/profiles/my_profile.html:10
+msgid "عرض الصفحة العامة"
+msgstr "Voir la page publique"
+
+#: templates/profiles/my_profile.html:17
+msgid "المعلومات العامة"
+msgstr "Informations générales"
+
+#: templates/profiles/my_profile.html:50
+msgid "إرسال طلب التوثيق"
+msgstr "Envoyer la demande de vérification"
+
+#: templates/profiles/my_profile.html:52
+msgid "وثائق الهوية لا تُعرض للعامة."
+msgstr "Les pièces d'identité ne sont pas publiques."
+
+#: templates/profiles/my_profile.html:56
+#: templates/profiles/provider_detail.html:33
+msgid "معرض الأعمال"
+msgstr "Galerie de réalisations"
+
+#: templates/profiles/my_profile.html:61
+msgid "إضافة صورة"
+msgstr "Ajouter une photo"
+
+#: templates/profiles/my_profile.html:68
+msgid "حذف"
+msgstr "Supprimer"
+
+#: templates/profiles/my_profile.html:71
+#: templates/profiles/provider_detail.html:38
+msgid "لا توجد صور بعد."
+msgstr "Aucune photo pour le moment."
+
+#: templates/profiles/provider_detail.html:8
+msgid "العودة للبحث"
+msgstr "Retour à la recherche"
+
+#: templates/profiles/provider_detail.html:10
+msgid "تعديل ملفي"
+msgstr "Modifier mon profil"
+
+#: templates/profiles/provider_detail.html:20
+msgid "الخبرة"
+msgstr "Expérience"
+
+#: templates/profiles/provider_detail.html:20
+msgid "سنوات"
+msgstr "ans"
+
+#: templates/profiles/provider_detail.html:21
+msgid "لا يوجد تقييم بعد"
+msgstr "Aucune évaluation pour le moment"
+
+#: templates/profiles/provider_detail.html:26
+#: templates/profiles/search.html:125
+msgid "ابتداءً من"
+msgstr "À partir de"
+
+#: templates/profiles/provider_detail.html:27
+msgid "بالساعة"
+msgstr "Par heure"
+
+#: templates/profiles/provider_detail.html:28
+msgid "باليوم"
+msgstr "Par jour"
+
+#: templates/profiles/provider_detail.html:44
+msgid "آراء الزبائن"
+msgstr "Avis des clients"
+
+#: templates/profiles/provider_detail.html:48
+msgid "لا توجد تقييمات منشورة بعد."
+msgstr "Aucune évaluation publiée pour le moment."
+
+#: templates/profiles/search.html:3
+msgid "البحث عن مزوّد"
+msgstr "Rechercher un prestataire"
+
+#: templates/profiles/search.html:7
+msgid "البحث عن مزوّد خدمة"
+msgstr "Rechercher un prestataire"
+
+#: templates/profiles/search.html:12
+msgid "كلمة البحث"
+msgstr "Mot-clé de recherche"
+
+#: templates/profiles/search.html:13
+msgid "مهنة، اسم، أو كلمة مفتاحية"
+msgstr "Métier, nom ou mot-clé"
+
+#: templates/profiles/search.html:18
+#: templates/requests_offers/request_list.html:14
+msgid "كل المهن"
+msgstr "Tous les métiers"
+
+#: templates/profiles/search.html:35
+msgid "كل المقاطعات"
+msgstr "Toutes les moughataas"
+
+#: templates/profiles/search.html:44
+msgid "كل الأحياء"
+msgstr "Tous les quartiers"
+
+#: templates/profiles/search.html:51
+msgid "أقل تقييم"
+msgstr "Note minimale"
+
+#: templates/profiles/search.html:53
+msgid "أي تقييم"
+msgstr "Toute note"
+
+#: templates/profiles/search.html:60
+msgid "أقصى سعر (أوقية)"
+msgstr "Prix max (MRU)"
+
+#: templates/profiles/search.html:75
 msgid "الأقرب"
 msgstr "Le plus proche"
 
+#: templates/profiles/search.html:76
 msgid "الأعلى تقييماً"
 msgstr "Mieux noté"
 
+#: templates/profiles/search.html:77
 msgid "الأكثر مهاماً"
 msgstr "Plus de missions"
 
+#: templates/profiles/search.html:78
 msgid "الأقدم خبرة"
 msgstr "Plus d'expérience"
 
+#: templates/profiles/search.html:84
 msgid "موثّق فقط"
 msgstr "Vérifiés uniquement"
 
+#: templates/profiles/search.html:89
 msgid "مسح"
 msgstr "Effacer"
 
+#: templates/profiles/search.html:96
 #, python-format
 msgid "لا توجد نتائج في مدينتك. عرض نتائج من %(city)s (%(distance)s كم)."
 msgstr "Aucun résultat dans votre ville. Résultats depuis %(city)s (%(distance)s km)."
 
+#: templates/profiles/search.html:100
+#, python-format
 msgid "%(count)s نتيجة"
 msgid_plural "%(count)s نتائج"
 msgstr[0] "%(count)s résultat"
 msgstr[1] "%(count)s résultats"
 
+#: templates/profiles/search.html:118
 msgid "كم"
 msgstr "km"
 
+#: templates/profiles/search.html:121
 msgid "مهام"
 msgstr "Missions"
 
-msgid "محفوظ"
-msgstr "Enregistré"
-
-msgid "لا توجد نتائج. جرّب تغيير المدينة أو المهنة أو الفلاتر."
-msgstr "Aucun résultat. Essayez de changer la ville, le métier ou les filtres."
-
-msgid "متابعة المهمة"
-msgstr "Suivi de la mission"
-
-msgid "المزوّد"
-msgstr "Prestataire"
-
-msgid "المبلغ المتفق عليه"
-msgstr "Montant convenu"
-
-msgid "واتساب"
-msgstr "WhatsApp"
-
-msgid "إجراءات"
-msgstr ""
-
-msgid "بدء التنفيذ"
-msgstr "Démarrer les travaux"
-
-msgid "تم التنفيذ"
-msgstr "Travaux terminés"
-
-#, fuzzy
-msgid "تأكيد الإتمام"
-msgstr "Date d'inscription"
-
-msgid "إلغاء"
-msgstr "Annuler"
-
-msgid "سبب النزاع"
-msgstr "Motif du litige"
-
-msgid "فتح نزاع"
-msgstr "Ouvrir un litige"
-
-#, fuzzy
-msgid "سجل الحالات"
-msgstr "État vide"
-
-msgid "لا يوجد سجل بعد."
-msgstr "Aucun historique pour le moment."
-
-msgid "طلب جديد"
-msgstr "Nouvelle demande"
-
-msgid "انشر طلب خدمة"
-msgstr "Publier une demande de service"
-
-msgid "الخطوة 1: التفاصيل — الخطوة 2: الموقع — الخطوة 3: الميزانية والصور"
-msgstr "Étape 1 : Détails — Étape 2 : Lieu — Étape 3 : Budget et photos"
-
-msgid "1. التفاصيل"
-msgstr "1. Détails"
-
-msgid "2. الموقع"
-msgstr "2. Lieu"
-
-msgid "3. الميزانية والموعد"
-msgstr "3. Budget et date"
-
-msgid "صور (اختياري)"
-msgstr "Photos (facultatif)"
-
-msgid "نشر الطلب"
-msgstr "Publier la demande"
-
-msgid "الميزانية"
-msgstr "Budget"
-
-msgid "يمكن تنفيذه عن بُعد"
-msgstr "Peut être réalisé à distance"
-
-msgid "إلغاء الطلب"
-msgstr "Annuler la demande"
-
-msgid "تم قبول عرض"
-msgstr "Offre acceptée"
-
-msgid "تواصل عبر واتساب"
-msgstr "Contacter via WhatsApp"
-
-msgid "تفاصيل المهمة"
-msgstr "Détails de la mission"
-
-msgid "يوم"
-msgstr "jour"
-
-msgid "قبول العرض"
-msgstr "Accepter l'offre"
-
-msgid "لا توجد عروض بعد."
-msgstr "Aucune offre pour le moment."
-
-msgid "تعديل عرضك"
-msgstr "Modifier votre offre"
-
-msgid "أرسل عرضاً"
-msgstr "Envoyer une offre"
-
-msgid "حفظ التعديل"
-msgstr "Enregistrer les modifications"
-
-msgid "إرسال العرض"
-msgstr "Envoyer l'offre"
-
-msgid "الطلبات"
-msgstr "Demandes"
-
-msgid "كل المدن"
-msgstr "Toutes les villes"
-
-msgid "لا توجد طلبات بعد."
-msgstr "Aucune demande pour le moment."
-
-msgid "الألوان والخطوط والمكوّنات المشتركة لواجهة خدمتي"
-msgstr "Couleurs, polices et composants communs de l'interface Khidmeti"
-
-msgid "الألوان"
-msgstr "Couleurs"
-
-msgid "الخطوط"
-msgstr "Typographie"
-
-msgid "النص الأساسي بخط IBM Plex Sans Arabic"
-msgstr "Texte principal en IBM Plex Sans Arabic"
-
-msgid "الأزرار"
-msgstr "Boutons"
-
-msgid "الشارات"
-msgstr "Badges"
-
-msgid "عاجل"
-msgstr "Urgent"
-
-msgid "التنبيهات"
-msgstr "Alertes"
-
-msgid "تم استلام طلبك بنجاح."
-msgstr "Votre demande a bien été enregistrée."
-
-msgid "تأكد من رقم الهاتف قبل المتابعة."
-msgstr "Vérifiez le numéro de téléphone avant de continuer."
-
-msgid "انتهت مهلة عرض السعر."
-msgstr "Le délai de proposition a expiré."
-
-msgid "ستصلك إشعارات على الموقع عند وصول عروض جديدة."
-msgstr "Vous recevrez des notifications sur le site dès l'arrivée de nouvelles offres.Vous recevrez des notifications sur le site dès l'arrivée de nouvelles offres."
-
-msgid "النماذج"
-msgstr "Formulaires"
-
-msgid "ابحث عن مهنة أو خدمة..."
-msgstr "Rechercher un métier ou un service..."
-
-msgid "البطاقات وبلاط المهن"
-msgstr "Cartes et tuiles de métiers"
-
-msgid "بطاقة مزوّد خدمة"
-msgstr "Carte de prestataire"
-
-msgid "مثال على بطاقة تعرض اسم المزوّد وصورته ومهنته."
-msgstr "Exemple de carte affichant le nom, la photo et le métier du prestataire.Exemple de carte affichant le nom, la photo et le métier du prestataire."
-
-msgid "الحالة الفارغة"
-msgstr "État vide"
-
-msgid "لا توجد نتائج"
-msgstr "Aucun résultat"
-
-msgid "جرّب تغيير كلمة البحث أو اختيار مهنة أخرى."
-msgstr "Essayez un autre mot-clé ou un autre métier."
-
-msgid "الأيقونات"
-msgstr "Icônes"
-
-msgid "يرجى رفع وثيقة الهوية."
-msgstr "Veuillez téléverser une pièce d'identité."
-
-msgid "تم حفظ الملف الشخصي."
-msgstr "Profil enregistré."
-
-msgid "تمت إضافة الصورة."
-msgstr "Photo ajoutée."
-
-msgid "تعذر إضافة الصورة."
-msgstr "Impossible d'ajouter la photo."
-
-msgid "تم حذف الصورة."
-msgstr "Photo supprimée."
-
-msgid "تعذر حذف الصورة."
-msgstr "Impossible de supprimer la photo."
-
-msgid "تم إرسال طلب التوثيق للمراجعة."
-msgstr "Demande de vérification envoyée."
-
-msgid "يرجى التحقق من الملفات المرفوعة."
-msgstr "Veuillez vérifier les fichiers envoyés."
-
-msgid "ملف المزوّد"
-msgstr "Profil prestataire"
-
-msgid "المعلومات العامة"
-msgstr "Informations générales"
-
-msgid "إرسال طلب التوثيق"
-msgstr "Envoyer la demande de vérification"
-
-msgid "وثائق الهوية لا تُعرض للعامة."
-msgstr "Les pièces d'identité ne sont pas publiques."
-
-msgid "معرض الأعمال"
-msgstr "Galerie de réalisations"
-
-msgid "إضافة صورة"
-msgstr "Ajouter une photo"
-
-msgid "حذف"
-msgstr "Supprimer"
-
-msgid "لا توجد صور بعد."
-msgstr "Aucune photo pour le moment."
-
-msgid "الخبرة"
-msgstr "Expérience"
-
-msgid "سنوات"
-msgstr "ans"
-
-msgid "بالساعة"
-msgstr "Par heure"
-
-msgid "باليوم"
-msgstr "Par jour"
-
-msgid "المزوّدون"
-msgstr "Prestataires"
-
+#: templates/profiles/search.html:129
 msgid "عرض الملف"
 msgstr "Voir le profil"
 
-msgid "العودة للبحث"
-msgstr "Retour à la recherche"
+#: templates/profiles/search.html:135
+msgid "محفوظ"
+msgstr "Enregistré"
 
-msgid "تعديل ملفي"
-msgstr "Modifier mon profil"
+#: templates/profiles/search.html:146
+msgid "لا توجد نتائج. جرّب تغيير المدينة أو المهنة أو الفلاتر."
+msgstr "Aucun résultat. Essayez de changer la ville, le métier ou les filtres."
 
-msgid "عرض الصفحة العامة"
-msgstr "Voir la page publique"
-
-msgid "رقم استلام الدفع"
-msgstr "Numéro de réception de paiement"
-
-msgid "رقم بنكيلي أو مصرفي أو سداد لاستلام المبالغ؛ يُستخدم رقم هاتفك إن تُرك فارغاً."
-msgstr "Numéro Bankily, Masrvi ou Sedad pour recevoir les paiements ; votre numéro de téléphone est utilisé s'il est vide."
-
-msgid "رقم الدفع للمزوّد"
-msgstr "Numéro de paiement du prestataire"
-
-msgid "خلاف بين الطرفين"
-msgstr "Désaccord entre les parties"
-
-msgid "انتهت مهلة 72 ساعة دون تأكيد إتمام العمل"
-msgstr "Le délai de 72 heures a expiré sans confirmation de fin du travail"
-
-msgid "انتهت مهلة الـ72 ساعة للتأكيد؛ تم فتح نزاع."
-msgstr "Le délai de 72 heures pour confirmer est écoulé ; un litige a été ouvert."
-
-msgid "طريقة الدفع غير صالحة."
-msgstr "Méthode de paiement invalide."
-
-msgid "لا يمكن تأكيد الدفع في هذه المرحلة."
-msgstr "Impossible de confirmer le paiement à cette étape."
-
-msgid "انتهت مهلة 24 ساعة لإرسال الدفع"
-msgstr "Le délai de 24 heures pour effectuer le paiement a expiré"
-
-msgid "لتطبيقات الدفع يجب إدخال رقم العملية وإرفاق صورة إثبات الدفع."
-msgstr "Pour les applications de paiement, le numéro de transaction et une capture d'écran de preuve sont obligatoires."
-
-msgid "انتهت مهلة 24 ساعة للدفع؛ تم فتح نزاع."
-msgstr "Le délai de 24 heures pour payer est écoulé ; un litige a été ouvert."
-
-msgid "أكّد الزبون الدفع"
-msgstr "Le client a confirmé le paiement"
-
-msgid "أنهى المزوّد العمل — لديك 72 ساعة للتأكيد"
-msgstr "Le prestataire a terminé le travail — vous avez 72 heures pour confirmer"
-
-msgid "أكّد الزبون إتمام العمل — بانتظار الدفع خلال 24 ساعة"
-msgstr "Le client a confirmé la fin du travail — paiement attendu sous 24 heures"
-
-msgid "أكّد الزبون أنه دفع — تحقّق من حسابك خلال 24 ساعة"
-msgstr "Le client indique avoir payé — vérifiez votre compte sous 24 heures"
-
-msgid "لا يمكن تأكيد استلام المبلغ قبل أن يؤكد الزبون الدفع."
-msgstr "Impossible de confirmer la réception avant que le client n'ait confirmé le paiement."
-
-msgid "انتهت مهلة 24 ساعة لتأكيد استلام المبلغ"
-msgstr "Le délai de 24 heures pour confirmer la réception a expiré"
-
-msgid "انتهت مهلة 24 ساعة لتأكيد الاستلام؛ تم فتح نزاع."
-msgstr "Le délai de 24 heures pour confirmer la réception est écoulé ; un litige a été ouvert."
-
-msgid "تأكيد استلام المبلغ من المزوّد"
-msgstr "Réception du paiement confirmée par le prestataire"
-
-msgid "أكّد المزوّد استلام المبلغ — اكتملت المهمة"
-msgstr "Le prestataire a confirmé la réception — mission terminée"
-
-msgid "انتهت مهلة الزبون دون تأكيد إتمام العمل أو الدفع"
-msgstr "Le délai du client a expiré sans confirmation du travail ni paiement"
-
-msgid "انتهت مهلة المزوّد (24 ساعة) دون تأكيد استلام المبلغ"
-msgstr "Le délai du prestataire (24 heures) a expiré sans confirmation de réception"
-
-msgid "صورة إثبات الدفع (لقطة الشاشة)"
-msgstr "Capture d'écran de preuve de paiement"
-
-msgid "تم تسجيل أنك دفعت — بانتظار تأكيد المزوّد استلام المبلغ."
-msgstr "Paiement enregistré — en attente de la confirmation de réception du prestataire."
-
-msgid "تم تأكيد استلام المبلغ — اكتملت المهمة."
-msgstr "Réception confirmée — mission terminée."
-
-msgid "تحقق من بيانات الدفع."
-msgstr "Vérifiez les informations de paiement."
-
+#: templates/requests_offers/_payment_card.html:3
 msgid "الدفع المباشر"
 msgstr "Paiement direct"
 
+#: templates/requests_offers/_payment_card.html:5
 msgid "الدفع يتم مباشرة بينك وبين المزوّد عبر تطبيق بنكي أو نقداً. خدمتي لا تستلم المال ولا تتعامل مع البنوك."
 msgstr "Le paiement se fait directement entre vous et le prestataire via une application bancaire ou en espèces. Khidmeti ne détient pas l'argent et ne traite pas avec les banques."
 
+#: templates/requests_offers/_payment_card.html:9
 msgid "المبلغ المستحق"
 msgstr "Montant dû"
 
+#: templates/requests_offers/_payment_card.html:18
 msgid "مهلة الزبون لتأكيد إتمام العمل (72 ساعة):"
 msgstr "Délai du client pour confirmer la fin du travail (72 heures) :"
 
+#: templates/requests_offers/_payment_card.html:19
+#: templates/requests_offers/_payment_card.html:57
 msgid "انتهت المهلة"
 msgstr "Délai expiré"
 
+#: templates/requests_offers/_payment_card.html:25
 msgid "تأكيد إتمام العمل"
 msgstr "Confirmer la fin du travail"
 
+#: templates/requests_offers/_payment_card.html:28
 msgid "لديك 72 ساعة لتأكيد إتمام العمل قبل انتهاء المهلة."
 msgstr "Vous avez 72 heures pour confirmer la fin du travail avant l'expiration du délai."
 
+#: templates/requests_offers/_payment_card.html:30
 msgid "بانتظار تأكيد الزبون إتمام العمل خلال 72 ساعة."
 msgstr "En attente de la confirmation du client sous 72 heures."
 
+#: templates/requests_offers/_payment_card.html:38
 msgid "رقم استلام المزوّد"
 msgstr "Numéro de réception du prestataire"
 
+#: templates/requests_offers/_payment_card.html:44
 msgid "المبلغ الدقيق المطلوب تحويله"
 msgstr "Montant exact à envoyer"
 
+#: templates/requests_offers/_payment_card.html:53
 msgid "مهلة الدفع (24 ساعة):"
 msgstr "Délai de paiement (24 heures) :"
 
+#: templates/requests_offers/_payment_card.html:55
 msgid "مهلة تأكيد استلام المزوّد (24 ساعة):"
 msgstr "Délai de confirmation de réception du prestataire (24 heures) :"
 
+#: templates/requests_offers/_payment_card.html:79
 msgid "عند الدفع نقداً يكفي الضغط على «لقد دفعت» دون رقم عملية أو صورة."
 msgstr "Pour un paiement en espèces, cliquez simplement sur «J'ai payé» sans numéro de transaction ni capture."
 
+#: templates/requests_offers/_payment_card.html:80
 msgid "لقد دفعت"
 msgstr "J'ai payé"
 
+#: templates/requests_offers/_payment_card.html:83
 msgid "بانتظار الزبون لإتمام الدفع خلال 24 ساعة."
 msgstr "En attente du paiement du client sous 24 heures."
 
+#: templates/requests_offers/_payment_card.html:94
 msgid "فتح صورة إثبات الدفع"
 msgstr "Ouvrir la preuve de paiement"
 
+#: templates/requests_offers/_payment_card.html:99
 msgid "وقت تأكيد الزبون"
 msgstr "Heure de confirmation du client"
 
+#: templates/requests_offers/_payment_card.html:105
 msgid "تنبيه مهم"
 msgstr "Avertissement important"
 
+#: templates/requests_offers/_payment_card.html:106
 msgid "تحقّق من حسابك البنكي أو تطبيق الدفع فعلياً قبل الضغط على «استلمت المبلغ». لا تعتمد على لقطة الشاشة وحدها فقد تكون غير صحيحة."
 msgstr "Vérifiez réellement votre compte bancaire ou application de paiement avant de cliquer sur «J'ai reçu l'argent». Ne vous fiez pas uniquement à la capture d'écran, elle peut être fausse."
 
+#: templates/requests_offers/_payment_card.html:110
 msgid "استلمت المبلغ"
 msgstr "J'ai reçu l'argent"
 
+#: templates/requests_offers/_payment_card.html:113
 msgid "سجّلت أنك دفعت. بانتظار تأكيد المزوّد استلام المبلغ في حسابه خلال 24 ساعة."
 msgstr "Vous avez indiqué avoir payé. En attente que le prestataire confirme la réception sur son compte sous 24 heures."
 
+#: templates/requests_offers/_payment_card.html:118
 msgid "تم تأكيد الدفع واستلام المبلغ من الطرفين. اكتملت المهمة."
 msgstr "Le paiement et la réception ont été confirmés par les deux parties. Mission terminée."
 
+#: templates/requests_offers/_payment_card.html:122
 msgid "تاريخ تأكيد الاستلام"
 msgstr "Date de confirmation de réception"
 
+#: templates/requests_offers/_payment_card.html:127
 msgid "هذا الدفع في حالة نزاع. لن يتم تأكيده تلقائياً، وسيقوم المسؤول بمراجعته."
 msgstr "Ce paiement est en litige. Il ne sera jamais confirmé automatiquement et sera examiné par un administrateur."
 
-msgid "إجراءات المهمة"
-msgstr "Actions de la mission"
+#: templates/requests_offers/mission_detail.html:7
+msgid "متابعة المهمة"
+msgstr "Suivi de la mission"
 
-msgid "الجدول الزمني للحالات"
-msgstr "Historique des états"
+#: templates/requests_offers/mission_detail.html:14
+msgid "واتساب"
+msgstr "WhatsApp"
 
-msgid "من"
-msgstr "de"
-
-msgid "فتح نزاع على المهمة"
-msgstr "Litige ouvert pour la mission"
-
-msgid "اكتب رسالتك هنا..."
-msgstr "Écrivez votre message ici..."
-
-msgid "صورة (اختياري)"
-msgstr "Photo (facultatif)"
-
-msgid "اكتب نص الرسالة أو أرفق صورة."
-msgstr "Écrivez le texte du message ou joignez une image."
-
-msgid "حجم الصورة كبير جداً (الحد الأقصى 5 ميجابايت)."
-msgstr "Image trop volumineuse (maximum 5 Mo)."
-
-msgid "تاريخ القراءة"
-msgstr "Date de lecture"
-
-msgid "المحادثة متاحة بعد قبول أحد العروض."
-msgstr "La conversation est disponible après l'acceptation d'une offre."
-
-msgid "المحادثة متاحة بعد قبول العرض."
-msgstr "La conversation est disponible après l'acceptation de l'offre."
-
-msgid "الرسالة طويلة جداً (الحد الأقصى 5000 حرف)."
-msgstr "Message trop long (5000 caractères maximum)."
-
-msgid "أرسل صورة"
-msgstr "Image envoyée"
-
-msgid "رسالة جديدة من %(name)s"
-msgstr "Nouveau message de %(name)s"
-
-msgid "تم إرسال الرسالة."
-msgstr "Message envoyé."
-
-msgid "تم تعليم جميع الإشعارات كمقروءة."
-msgstr "Toutes les notifications ont été marquées comme lues."
-
-msgid "التعليق (اختياري)"
-msgstr "Commentaire (facultatif)"
-
-msgid "ردك على التقييم"
-msgstr "Votre réponse à l'évaluation"
-
-msgid "سبب البلاغ"
-msgstr "Motif du signalement"
-
-msgid "مثال: كلام مسيء أو غير صحيح"
-msgstr "Exemple : propos injurieux ou faux"
-
-msgid "تفاصيل إضافية (اختياري)"
-msgstr "Détails supplémentaires (facultatif)"
-
-msgid "تاريخ الرد"
-msgstr "Date de réponse"
-
-msgid "سجّل الدخول للتقييم."
-msgstr "Connectez-vous pour évaluer."
-
-msgid "فقط طرفا المهمة يمكنهما التقييم."
-msgstr "Seules les deux parties de la mission peuvent évaluer."
-
-msgid "التقييم متاح فقط بعد اكتمال المهمة وتأكيد الدفع من الطرفين."
-msgstr "L'évaluation est disponible uniquement après l'achèvement de la mission et la confirmation du paiement par les deux parties."
-
-msgid "لقد قيّمت هذه المهمة مسبقاً."
-msgstr "Vous avez déjà évalué cette mission."
-
-msgid "التقييم يجب أن يكون رقماً بين 1 و5."
-msgstr "La note doit être un nombre entre 1 et 5."
-
-msgid "التقييم يجب أن يكون رقماً صحيحاً بين 1 و5."
-msgstr "La note doit être un entier entre 1 et 5."
-
-msgid "التقييم يجب أن يكون بين 1 و5 نجوم."
-msgstr "La note doit être comprise entre 1 et 5 étoiles."
-
-msgid "التعليق طويل جداً (الحد الأقصى 2000 حرف)."
-msgstr "Commentaire trop long (2000 caractères maximum)."
-
-msgid "إضافة تقييم للمهمة"
-msgstr "Ajout d'une évaluation à la mission"
-
-msgid "تلقّيت تقييماً جديداً: %(rating)s/5"
-msgstr "Vous avez reçu une nouvelle évaluation : %(rating)s/5"
-
-msgid "نص الرد مطلوب."
-msgstr "Le texte de la réponse est obligatoire."
-
-msgid "الرد طويل جداً (الحد الأقصى 2000 حرف)."
-msgstr "Réponse trop longue (2000 caractères maximum)."
-
-msgid "ردّ على تقييمك"
-msgstr "Réponse à votre évaluation"
-
-msgid "لا يمكنك الإبلاغ عن تقييمك بنفسك."
-msgstr "Vous ne pouvez pas signaler votre propre évaluation."
-
-msgid "سبب البلاغ مطلوب."
-msgstr "Le motif du signalement est obligatoire."
-
-msgid "سبب البلاغ طويل جداً."
-msgstr "Le motif du signalement est trop long."
-
-msgid "وصف البلاغ طويل جداً."
-msgstr "La description du signalement est trop longue."
-
-msgid "لقد أبلغت عن هذا التقييم بالفعل وهو قيد المراجعة."
-msgstr "Vous avez déjà signalé cette évaluation et elle est en cours d'examen."
-
-msgid "بلاغ جديد عن تقييم"
-msgstr "Nouveau signalement d'évaluation"
-
-msgid "يرجى اختيار تقييم من 1 إلى 5 نجوم."
-msgstr "Veuillez choisir une note de 1 à 5 étoiles."
-
-msgid "شكراً لك! تم نشر تقييمك."
-msgstr "Merci ! Votre évaluation a été publiée."
-
-msgid "تم نشر ردك على التقييم."
-msgstr "Votre réponse à l'évaluation a été publiée."
-
-msgid "شكراً لك، تم استلام بلاغك وسيقوم المسؤول بمراجعته."
-msgstr "Merci, votre signalement a été reçu et sera examiné par un administrateur."
-
-msgid "يرجى كتابة سبب البلاغ."
-msgstr "Veuillez indiquer le motif du signalement."
-
-msgid "كل الرسائل"
-msgstr "Tous les messages"
-
-msgid "صفحة المهمة"
-msgstr "Page de la mission"
-
-msgid "تمت القراءة"
-msgstr "Lu"
-
-msgid "أُرسلت"
-msgstr "Envoyé"
-
-msgid "صورة في الرسالة"
-msgstr "Image du message"
-
-msgid "ابدأ المحادثة بإرسال أول رسالة."
-msgstr "Commencez la conversation en envoyant le premier message."
-
-msgid "إرسال"
-msgstr "Envoyer"
-
-msgid "تواصل مع الطرف الآخر نصياً أو بالصور. تتوفر المحادثة بعد قبول العرض."
-msgstr "Échangez avec l'autre partie par texte ou par images. La conversation est disponible après l'acceptation de l'offre."
-
-msgid "أنت:"
-msgstr "Vous :"
-
-msgid "لا توجد محادثات بعد. تبدأ المحادثة بعد قبول أحد العروض."
-msgstr "Aucune conversation pour le moment. Elle commence après l'acceptation d'une offre."
-
-msgid "تعليم الكل كمقروء"
-msgstr "Tout marquer comme lu"
-
-msgid "جديد"
-msgstr "Nouveau"
-
-msgid "فتح"
-msgstr "Ouvrir"
-
-msgid "لا توجد إشعارات حالياً."
-msgstr "Aucune notification pour le moment."
-
-msgid "لا يوجد تقييم بعد"
-msgstr "Aucune évaluation pour le moment"
-
-msgid "آراء الزبائن"
-msgstr "Avis des clients"
-
-msgid "لا توجد تقييمات منشورة بعد."
-msgstr "Aucune évaluation publiée pour le moment."
-
+#: templates/requests_offers/mission_detail.html:16
+#: templates/requests_offers/request_detail.html:35
 msgid "مراسلة عبر الموقع"
 msgstr "Messagerie du site"
 
-msgid "النظام"
-msgstr "Système"
+#: templates/requests_offers/mission_detail.html:27
+msgid "إجراءات المهمة"
+msgstr "Actions de la mission"
 
+#: templates/requests_offers/mission_detail.html:30
+msgid "بدء التنفيذ"
+msgstr "Démarrer les travaux"
+
+#: templates/requests_offers/mission_detail.html:31
+#: templates/requests_offers/mission_detail.html:33
+msgid "تم التنفيذ"
+msgstr "Travaux terminés"
+
+#: templates/requests_offers/mission_detail.html:48
+msgid "فتح نزاع"
+msgstr "Ouvrir un litige"
+
+#: templates/requests_offers/request_create.html:3
+msgid "طلب جديد"
+msgstr "Nouvelle demande"
+
+#: templates/requests_offers/request_create.html:7
+msgid "انشر طلب خدمة"
+msgstr "Publier une demande de service"
+
+#: templates/requests_offers/request_create.html:8
+msgid "الخطوة 1: التفاصيل — الخطوة 2: الموقع — الخطوة 3: الميزانية والصور"
+msgstr "Étape 1 : Détails — Étape 2 : Lieu — Étape 3 : Budget et photos"
+
+#: templates/requests_offers/request_create.html:13
+msgid "1. التفاصيل"
+msgstr "1. Détails"
+
+#: templates/requests_offers/request_create.html:18
+msgid "2. الموقع"
+msgstr "2. Lieu"
+
+#: templates/requests_offers/request_create.html:25
+msgid "3. الميزانية والموعد"
+msgstr "3. Budget et date"
+
+#: templates/requests_offers/request_create.html:30
+msgid "صور (اختياري)"
+msgstr "Photos (facultatif)"
+
+#: templates/requests_offers/request_create.html:34
+msgid "نشر الطلب"
+msgstr "Publier la demande"
+
+#: templates/requests_offers/request_detail.html:15
+msgid "يمكن تنفيذه عن بُعد"
+msgstr "Peut être réalisé à distance"
+
+#: templates/requests_offers/request_detail.html:25
+msgid "إلغاء الطلب"
+msgstr "Annuler la demande"
+
+#: templates/requests_offers/request_detail.html:31
+msgid "تم قبول عرض"
+msgstr "Offre acceptée"
+
+#: templates/requests_offers/request_detail.html:34
+msgid "تواصل عبر واتساب"
+msgstr "Contacter via WhatsApp"
+
+#: templates/requests_offers/request_detail.html:36
+msgid "تفاصيل المهمة"
+msgstr "Détails de la mission"
+
+#: templates/requests_offers/request_detail.html:50
+msgid "يوم"
+msgstr "jour"
+
+#: templates/requests_offers/request_detail.html:56
+msgid "قبول العرض"
+msgstr "Accepter l'offre"
+
+#: templates/requests_offers/request_detail.html:60
+msgid "لا توجد عروض بعد."
+msgstr "Aucune offre pour le moment."
+
+#: templates/requests_offers/request_detail.html:68
+msgid "تعديل عرضك"
+msgstr "Modifier votre offre"
+
+#: templates/requests_offers/request_detail.html:68
+msgid "أرسل عرضاً"
+msgstr "Envoyer une offre"
+
+#: templates/requests_offers/request_detail.html:74
+msgid "حفظ التعديل"
+msgstr "Enregistrer les modifications"
+
+#: templates/requests_offers/request_detail.html:74
+msgid "إرسال العرض"
+msgstr "Envoyer l'offre"
+
+#: templates/requests_offers/request_list.html:20
+msgid "كل المدن"
+msgstr "Toutes les villes"
+
+#: templates/requests_offers/request_list.html:39
+msgid "لا توجد طلبات بعد."
+msgstr "Aucune demande pour le moment."
+
+#: templates/reviews/_mission_reviews.html:9
 msgid "لم يتم نشر تقييمات لهذه المهمة بعد."
 msgstr "Aucune évaluation publiée pour cette mission."
 
+#: templates/reviews/_mission_reviews.html:14
 msgid "قيّم الطرف الآخر (من 1 إلى 5)"
 msgstr "Évaluez l'autre partie (de 1 à 5)"
 
+#: templates/reviews/_mission_reviews.html:23
 msgid "إرسال التقييم"
 msgstr "Envoyer l'évaluation"
 
+#: templates/reviews/_review_card.html:14
 msgid "رد:"
 msgstr "Réponse :"
 
+#: templates/reviews/_review_card.html:22
 msgid "كتابة رد"
 msgstr "Écrire une réponse"
 
+#: templates/reviews/_review_card.html:27
 msgid "نشر الرد"
 msgstr "Publier la réponse"
 
+#: templates/reviews/_review_card.html:34
 msgid "الإبلاغ عن تقييم مسيء"
 msgstr "Signaler une évaluation abusive"
 
+#: templates/reviews/_review_card.html:40
 msgid "إرسال البلاغ"
 msgstr "Envoyer le signalement"
+
+#: templates/style_guide.html:9
+msgid "الألوان والخطوط والمكوّنات المشتركة لواجهة خدمتي"
+msgstr "Couleurs, polices et composants communs de l'interface Khidmeti"
+
+#: templates/style_guide.html:12
+msgid "الألوان"
+msgstr "Couleurs"
+
+#: templates/style_guide.html:25
+msgid "الخطوط"
+msgstr "Typographie"
+
+#: templates/style_guide.html:30
+msgid "النص الأساسي بخط IBM Plex Sans Arabic"
+msgstr "Texte principal en IBM Plex Sans Arabic"
+
+#: templates/style_guide.html:35
+msgid "الأزرار"
+msgstr "Boutons"
+
+#: templates/style_guide.html:49
+msgid "الشارات"
+msgstr "Badges"
+
+#: templates/style_guide.html:54
+msgid "عاجل"
+msgstr "Urgent"
+
+#: templates/style_guide.html:65
+msgid "التنبيهات"
+msgstr "Alertes"
+
+#: templates/style_guide.html:66
+msgid "تم استلام طلبك بنجاح."
+msgstr "Votre demande a bien été enregistrée."
+
+#: templates/style_guide.html:67
+msgid "تأكد من رقم الهاتف قبل المتابعة."
+msgstr "Vérifiez le numéro de téléphone avant de continuer."
+
+#: templates/style_guide.html:68
+msgid "انتهت مهلة عرض السعر."
+msgstr "Le délai de proposition a expiré."
+
+#: templates/style_guide.html:69
+msgid "ستصلك إشعارات على الموقع عند وصول عروض جديدة."
+msgstr "Vous recevrez des notifications sur le site dès l'arrivée de nouvelles offres.Vous recevrez des notifications sur le site dès l'arrivée de nouvelles offres."
+
+#: templates/style_guide.html:79
+msgid "النماذج"
+msgstr "Formulaires"
+
+#: templates/style_guide.html:80
+msgid "ابحث عن مهنة أو خدمة..."
+msgstr "Rechercher un métier ou un service..."
+
+#: templates/style_guide.html:86
+msgid "البطاقات وبلاط المهن"
+msgstr "Cartes et tuiles de métiers"
+
+#: templates/style_guide.html:87
+msgid "بطاقة مزوّد خدمة"
+msgstr "Carte de prestataire"
+
+#: templates/style_guide.html:88
+msgid "مثال على بطاقة تعرض اسم المزوّد وصورته ومهنته."
+msgstr "Exemple de carte affichant le nom, la photo et le métier du prestataire.Exemple de carte affichant le nom, la photo et le métier du prestataire."
+
+#: templates/style_guide.html:107
+msgid "الحالة الفارغة"
+msgstr "État vide"
+
+#: templates/style_guide.html:108
+msgid "لا توجد نتائج"
+msgstr "Aucun résultat"
+
+#: templates/style_guide.html:109
+msgid "جرّب تغيير كلمة البحث أو اختيار مهنة أخرى."
+msgstr "Essayez un autre mot-clé ou un autre métier."
+
+#: templates/style_guide.html:115
+msgid "الأيقونات"
+msgstr "Icônes"

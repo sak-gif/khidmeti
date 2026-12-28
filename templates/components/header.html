@@ -13,6 +13,9 @@
         <a href="{% url 'messaging:list' %}" {% if request.resolver_match.namespace == 'messaging' %}class="active"{% endif %}>{% trans "الرسائل" %}{% if unread_messages_count %} <span class="badge text-bg-danger rounded-pill">{{ unread_messages_count }}</span>{% endif %}</a>
         <a href="{% url 'notifications:list' %}" {% if request.resolver_match.namespace == 'notifications' %}class="active"{% endif %}>{% trans "الإشعارات" %}{% if unread_notifications_count %} <span class="badge text-bg-danger rounded-pill">{{ unread_notifications_count }}</span>{% endif %}</a>
         <a href="{% url 'accounts:profile' %}">{% trans "حسابي" %}</a>
+        {% if request.user.is_staff or request.user.is_superuser %}
+        <a href="{% url 'dashboard:index' %}" {% if request.resolver_match.namespace == 'dashboard' %}class="active"{% endif %}>{% trans "الإدارة" %}{% if admin_pending_count %} <span class="badge text-bg-danger rounded-pill">{{ admin_pending_count }}</span>{% endif %}</a>
+        {% endif %}
         {% else %}
         <a href="{% url 'accounts:login' %}">{% trans "تسجيل الدخول" %}</a>
         {% endif %}

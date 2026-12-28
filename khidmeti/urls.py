@@ -15,6 +15,7 @@ urlpatterns = [
     path("notifications/", include("notifications.urls")),
     path("reviews/", include("reviews.urls")),
     path("i18n/setlang/", set_language, name="set_language"),
+    path("dashboard/", include("dashboard.urls")),
     path("admin/", admin.site.urls),
     re_path(r"^media/(?P<path>.*)$", media_view),
 ]

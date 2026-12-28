@@ -1,0 +1,122 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load i18n %}
+{% block dashboard_heading %}{% trans "معالجة البلاغ" %} #{{ report.pk }}{% endblock %}
+{% block dashboard_content %}
+<p><a href="{% url 'dashboard:report_list' %}">&larr; {% trans "العودة لقائمة البلاغات" %}</a></p>
+
+<div class="card-khidmeti mb-3">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+    <h2 class="h5 mb-0">{% trans "تفاصيل البلاغ" %}</h2>
+    <span class="badge {% if can_handle %}text-bg-warning{% else %}text-bg-secondary{% endif %}">{{ report.get_status_display }}</span>
+  </div>
+  <p class="mb-1"><strong>{% trans "سبب البلاغ" %}:</strong> {{ report.reason }}</p>
+  {% if report.description %}<p class="mb-1"><strong>{% trans "الوصف" %}:</strong> {{ report.description }}</p>{% endif %}
+  <p class="mb-0 small text-muted">{% trans "تاريخ البلاغ" %}: {{ report.created_at|date:"Y-m-d H:i" }}</p>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-4">
+    <div class="card-khidmeti h-100">
+      <h3 class="h6">{% trans "المبلِّغ" %}</h3>
+      {% if report.reporter %}
+      <p class="mb-1">{{ report.reporter.name }}</p>
+      <p class="small text-muted mb-2" dir="ltr">{{ report.reporter.phone }}</p>
+      <a class="btn btn-sm btn-outline-secondary" href="{% url 'dashboard:user_detail' report.reporter_id %}">{% trans "ملف المستخدم" %}</a>
+      {% else %}
+      <p class="text-muted small mb-0">—</p>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card-khidmeti h-100">
+      <h3 class="h6">{% trans "الحساب المبلَّغ عنه" %}</h3>
+      {% if report.reported_user %}
+      <p class="mb-1">{{ report.reported_user.name }}</p>
+      <p class="small text-muted mb-2" dir="ltr">{{ report.reported_user.phone }}</p>
+      <a class="btn btn-sm btn-outline-primary" href="{% url 'dashboard:user_detail' report.reported_user_id %}">{% trans "ملف المستخدم" %}</a>
+      {% else %}
+      <p class="text-muted small mb-0">{% trans "تم حذف هذا الحساب." %}</p>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card-khidmeti h-100">
+      <h3 class="h6">{% trans "التقييم محل البلاغ" %}</h3>
+      {% if report.review %}
+        <p class="mb-1"><strong>{% trans "التقييم" %}:</strong> {{ report.review.rating }} / 5</p>
+        <p class="small mb-1">{{ report.review.comment }}</p>
+        {% if report.review.reply %}<p class="small text-muted mb-1">{% trans "الرد" %}: {{ report.review.reply }}</p>{% endif %}
+        {% if report.mission_id %}<a class="btn btn-sm btn-outline-secondary mt-1" href="{% url 'requests_offers:mission_detail' report.mission_id %}" target="_blank" rel="noopener">{% trans "عرض المهمة" %}</a>{% endif %}
+      {% else %}
+        <p class="text-muted small mb-0">{% if report.review_removed %}{% trans "تم حذف التقييم المخالف ضمن معالجة هذا البلاغ." %}{% else %}{% trans "التقييم غير متوفر." %}{% endif %}</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% if not can_handle %}
+<div class="card-khidmeti mb-3">
+  <h3 class="h6">{% trans "نتيجة المعالجة" %}</h3>
+  {% if report.sanction %}<p class="mb-1"><strong>{% trans "العقوبة المطبّقة" %}:</strong> {{ report.get_sanction_display }}</p>{% endif %}
+  {% if report.review_removed %}<p class="mb-1"><span class="badge text-bg-secondary">{% trans "حُذف التقييم المخالف" %}</span></p>{% endif %}
+  <p class="mb-1"><strong>{% trans "ملاحظة الإدارة" %}:</strong> {{ report.admin_note|default:"—" }}</p>
+  <p class="small text-muted mb-0">{% trans "عولج بواسطة" %}: {% if report.resolved_by %}{{ report.resolved_by.name }}{% else %}—{% endif %} · {% if report.resolved_at %}{{ report.resolved_at|date:"Y-m-d H:i" }}{% endif %}</p>
+</div>
+{% else %}
+<div class="card-khidmeti mb-3 border-primary">
+  <h3 class="h6 text-primary">{% trans "نموذج معالجة البلاغ" %}</h3>
+  <p class="small text-muted">{% trans "البلاغات المؤكّدة تؤدي إلى تحذير أو تعليق أو حذف الحساب بحسب خطورة المخالفة." %}</p>
+  <form method="post" action="{% url 'dashboard:report_handle' report.pk %}" class="d-grid gap-3">
+    {% csrf_token %}
+    <div>
+      <div class="form-label mb-1">{{ handle_form.decision.label }}</div>
+      {% for val, label in handle_form.fields.decision.choices %}
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="decision" value="{{ val }}" id="decision-{{ val }}" {% if handle_form.decision.value == val %}checked{% endif %}>
+        <label class="form-check-label" for="decision-{{ val }}">{{ label }}</label>
+      </div>
+      {% endfor %}
+    </div>
+    <div>
+      <div class="form-label mb-1">{{ handle_form.sanction.label }}</div>
+      {% for val, label in handle_form.fields.sanction.choices %}
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="sanction" value="{{ val }}" id="sanction-{{ val }}" {% if handle_form.sanction.value == val %}checked{% endif %}>
+        <label class="form-check-label" for="sanction-{{ val }}">{{ label }}</label>
+      </div>
+      {% endfor %}
+    </div>
+    <div>
+      <label class="form-label mb-1" for="id_duration_days">{{ handle_form.duration_days.label }}</label>
+      {{ handle_form.duration_days }}
+    </div>
+    <div class="form-check">
+      {{ handle_form.remove_review }}
+      <label class="form-check-label" for="{{ handle_form.remove_review.id_for_label }}">{{ handle_form.remove_review.label }}</label>
+    </div>
+    <div>
+      <label class="form-label mb-1" for="id_admin_note">{{ handle_form.admin_note.label }}</label>
+      {{ handle_form.admin_note }}
+    </div>
+    <div>
+      <button type="submit" class="btn btn-primary">{% trans "حفظ قرار المعالجة" %}</button>
+    </div>
+  </form>
+</div>
+{% endif %}
+
+{% if report.reported_user %}
+<div class="card-khidmeti">
+  <h3 class="h6 mb-2">{% trans "السجل الإداري السابق للحساب المبلَّغ عنه" %}</h3>
+  <ul class="list-unstyled mb-0">
+    {% for a in moderation_history %}
+    <li class="py-2 border-bottom small">
+      <strong>{{ a.get_action_display }}</strong> — {{ a.reason }} <span class="text-muted">({{ a.created_at|date:"Y-m-d" }})</span>
+    </li>
+    {% empty %}
+    <li class="text-muted small py-2">{% trans "لا توجد إجراءات سابقة." %}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,3 +1,5 @@
+from django.core.exceptions import ValidationError
+from django.db import transaction
 from django.utils.translation import gettext_lazy as _
 
 from .models import Category, City, Moughataa, Profession
@@ -80,7 +82,7 @@ CATEGORY_SEED = [
 
 def get_home_professions():
     active = list(
-        Profession.objects.filter(is_active=True).order_by("order", "name")[:9]
+        Profession.objects.filter(is_active=True, category__is_active=True).order_by("order", "name")[:9]
     )
     if active:
         return [
@@ -95,12 +97,19 @@ def get_how_it_works_text():
 
 
 def get_top_providers():
+    from accounts.models import User
+    from accounts.services import active_suspension_q
     from profiles.models import ProviderProfile
 
+    suspended_ids = User.objects.filter(active_suspension_q()).values("pk")
     return list(
         ProviderProfile.objects.select_related("user", "city")
         .prefetch_related("professions")
-        .filter(verification_status=ProviderProfile.VerificationStatus.VERIFIED)
+        .filter(
+            verification_status=ProviderProfile.VerificationStatus.VERIFIED,
+            user__is_active=True,
+        )
+        .exclude(user_id__in=suspended_ids)
         .order_by("-updated_at")[:6]
     )
 
@@ -149,3 +158,134 @@ def seed_catalog():
             slug=slug,
             defaults={"name": name},
         )
+
+
+def _unique_slug(model, name, *, exclude_pk=None):
+    from django.utils.text import slugify
+
+    base = slugify(name, allow_unicode=True)[:120] or "item"
+    candidate = base
+    i = 2
+    qs = model.objects.all()
+    if exclude_pk is not None:
+        qs = qs.exclude(pk=exclude_pk)
+    while qs.filter(slug=candidate).exists():
+        suffix = f"-{i}"
+        candidate = f"{base[:140 - len(suffix)]}{suffix}"
+        i += 1
+    return candidate
+
+
+def _clean_category_name(name):
+    text = (name or "").strip()
+    if not text:
+        raise ValidationError(_("اسم التصنيف مطلوب."))
+    if len(text) > 120:
+        raise ValidationError(_("اسم التصنيف طويل جداً (الحد الأقصى 120 حرف)."))
+    return text
+
+
+def _clean_order(order):
+    try:
+        value = int(order or 0)
+    except (TypeError, ValueError):
+        raise ValidationError(_("قيمة الترتيب غير صالحة."))
+    if value < 0:
+        raise ValidationError(_("قيمة الترتيب غير صالحة."))
+    return value
+
+
+def create_category(*, admin, name, icon="", order=0, is_active=True):
+    from accounts.services import ensure_staff_user
+
+    ensure_staff_user(admin)
+    clean_name = _clean_category_name(name)
+    if Category.objects.filter(name=clean_name).exists():
+        raise ValidationError(_("يوجد تصنيف بهذا الاسم بالفعل."))
+    return Category.objects.create(
+        name=clean_name,
+        slug=_unique_slug(Category, clean_name),
+        icon=(icon or "").strip()[:50],
+        order=_clean_order(order),
+        is_active=bool(is_active),
+    )
+
+
+@transaction.atomic
+def update_category(*, admin, category, name=None, icon=None, order=None, is_active=None):
+    from accounts.services import ensure_staff_user
+
+    ensure_staff_user(admin)
+    obj = Category.objects.select_for_update().get(pk=category.pk)
+    if name is not None:
+        clean_name = _clean_category_name(name)
+        if Category.objects.exclude(pk=obj.pk).filter(name=clean_name).exists():
+            raise ValidationError(_("يوجد تصنيف بهذا الاسم بالفعل."))
+        obj.name = clean_name
+    if icon is not None:
+        obj.icon = icon.strip()[:50]
+    if order is not None:
+        obj.order = _clean_order(order)
+    if is_active is not None:
+        obj.is_active = bool(is_active)
+    if not obj.slug:
+        obj.slug = _unique_slug(Category, obj.name, exclude_pk=obj.pk)
+    obj.save()
+    return obj
+
+
+def set_category_active(*, admin, category, is_active):
+    from accounts.services import ensure_staff_user
+
+    ensure_staff_user(admin)
+    return update_category(admin=admin, category=category, is_active=is_active)
+
+
+def create_profession(*, admin, category, name, icon="", order=0, is_active=True):
+    from accounts.services import ensure_staff_user
+
+    ensure_staff_user(admin)
+    clean_name = _clean_category_name(name)
+    if Profession.objects.filter(category=category, name=clean_name).exists():
+        raise ValidationError(_("توجد مهنة بهذا الاسم في هذا التصنيف بالفعل."))
+    return Profession.objects.create(
+        category=category,
+        name=clean_name,
+        slug=_unique_slug(Profession, clean_name),
+        icon=(icon or "").strip()[:50],
+        order=_clean_order(order),
+        is_active=bool(is_active),
+    )
+
+
+@transaction.atomic
+def update_profession(*, admin, profession, name=None, icon=None, order=None, is_active=None, category=None):
+    from accounts.services import ensure_staff_user
+
+    ensure_staff_user(admin)
+    obj = Profession.objects.select_for_update().get(pk=profession.pk)
+    cat = category if category is not None else obj.category
+    if name is not None:
+        clean_name = _clean_category_name(name)
+        if Profession.objects.exclude(pk=obj.pk).filter(category=cat, name=clean_name).exists():
+            raise ValidationError(_("توجد مهنة بهذا الاسم في هذا التصنيف بالفعل."))
+        obj.name = clean_name
+    if category is not None:
+        obj.category = category
+    if icon is not None:
+        obj.icon = icon.strip()[:50]
+    if order is not None:
+        obj.order = _clean_order(order)
+    if is_active is not None:
+        obj.is_active = bool(is_active)
+    if not obj.slug:
+        obj.slug = _unique_slug(Profession, obj.name, exclude_pk=obj.pk)
+    obj.save()
+    return obj
+
+
+def set_profession_active(*, admin, profession, is_active):
+    from accounts.services import ensure_staff_user
+
+    ensure_staff_user(admin)
+    return update_profession(admin=admin, profession=profession, is_active=is_active)

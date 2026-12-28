@@ -83,6 +83,10 @@ def get_provider_profile(user):
 
 
 def can_provider_offer(user, req):
+    from accounts.services import is_user_suspended
+
+    if is_user_suspended(user):
+        return False, _("حسابك معلّق ولا يمكنه إرسال العروض.")
     profile = get_provider_profile(user)
     if not profile:
         return False, _("يجب أن يكون لديك ملف مزوّد خدمة.")
@@ -220,6 +224,11 @@ def get_provider_payment_number(mission):
 
 def _open_dispute_locked(mission, payment, *, user=None, reason=""):
     note = (reason or "").strip() or str(_("خلاف بين الطرفين"))
+    mission.dispute_reason = note
+    mission.dispute_opened_at = timezone.now()
+    mission.dispute_resolved_at = None
+    mission.dispute_resolved_by = None
+    mission.dispute_resolution = ""
     _save_mission_status(mission, Mission.Status.DISPUTED, user=user, note=note)
     if payment and payment.status != Payment.Status.CONFIRMED and payment.status != Payment.Status.DISPUTED:
         payment.status = Payment.Status.DISPUTED
@@ -227,6 +236,110 @@ def _open_dispute_locked(mission, payment, *, user=None, reason=""):
     url = f"/requests/missions/{mission.pk}/"
     for target in {mission.client, mission.provider.user}:
         notify_user(user=target, kind=Notification.Kind.MISSION_STATUS, title=str(_("فتح نزاع على المهمة")), body=f"{mission.request.title} — {note}", url=url)
+    staff_qs = User.objects.filter(is_staff=True, is_active=True)
+    if user is not None:
+        staff_qs = staff_qs.exclude(pk=user.pk)
+    notify_many(
+        users=list(staff_qs),
+        kind=Notification.Kind.SYSTEM,
+        title=str(_("نزاع جديد يحتاج مراجعة")),
+        body=f"{mission.request.title} — {note}",
+        url=f"/dashboard/disputes/{mission.pk}/",
+    )
+
+
+def resolve_dispute(*, admin, mission, outcome, note):
+    from accounts.services import ensure_staff_user
+
+    ensure_staff_user(admin)
+    if outcome not in Mission.DisputeResolution.values:
+        raise ValidationError(_("قرار حل النزاع غير صالح."))
+    note_text = (note or "").strip()
+    if not note_text:
+        raise ValidationError(_("ملاحظة الحل مطلوبة."))
+    if len(note_text) > 1000:
+        raise ValidationError(_("ملاحظة الحل طويلة جداً (الحد الأقصى 1000 حرف)."))
+
+    with transaction.atomic():
+        locked = _lock_mission(mission.pk)
+        if locked.status != Mission.Status.DISPUTED:
+            raise ValidationError(_("لا يوجد نزاع مفتوح لهذه المهمة."))
+        now = timezone.now()
+        payment = Payment.objects.select_for_update().filter(mission=locked).first()
+
+        locked.dispute_resolved_at = now
+        locked.dispute_resolved_by = admin
+        locked.dispute_resolution = outcome
+
+        if outcome == Mission.DisputeResolution.CONFIRM_PAYMENT:
+            if payment:
+                payment.status = Payment.Status.CONFIRMED
+                if not payment.client_confirmed_at:
+                    payment.client_confirmed_at = now
+                payment.provider_confirmed_at = now
+                payment.client_deadline = None
+                payment.provider_deadline = None
+                payment.save(update_fields=[
+                    "status", "client_confirmed_at", "provider_confirmed_at",
+                    "client_deadline", "provider_deadline", "updated_at",
+                ])
+            if not locked.completed_at:
+                locked.completed_at = now
+            _save_mission_status(locked, Mission.Status.COMPLETED, user=admin, note=note_text)
+            notify_title = str(_("تم حل النزاع وتأكيد اكتمال المهمة"))
+        else:
+            if payment and payment.status != Payment.Status.CONFIRMED:
+                payment.status = Payment.Status.CANCELLED
+                payment.client_deadline = None
+                payment.provider_deadline = None
+                payment.save(update_fields=[
+                    "status", "client_deadline", "provider_deadline", "updated_at",
+                ])
+            locked.cancelled_at = now
+            locked.cancellation_reason = note_text
+            _save_mission_status(locked, Mission.Status.CANCELLED, user=admin, note=note_text)
+            locked.request.status = Request.Status.CANCELLED
+            locked.request.save(update_fields=["status", "updated_at"])
+            notify_title = str(_("تم حل النزاع بإلغاء المهمة"))
+
+        for participant in (locked.client, locked.provider.user):
+            notify_user(
+                user=participant,
+                kind=Notification.Kind.MISSION_STATUS,
+                title=notify_title,
+                body=f"{locked.request.title} — {note_text}",
+                url=f"/requests/missions/{locked.pk}/",
+            )
+
+    locked.refresh_from_db()
+    return locked
+
+
+def admin_cancel_request(*, admin, req, reason):
+    from accounts.services import ensure_staff_user
+
+    ensure_staff_user(admin)
+    reason_text = (reason or "").strip()
+    if not reason_text:
+        raise ValidationError(_("سبب الإلغاء مطلوب."))
+    with transaction.atomic():
+        locked = Request.objects.select_for_update().get(pk=req.pk)
+        if locked.status != Request.Status.OPEN:
+            raise ValidationError(_("لا يمكن إلغاء هذا الطلب."))
+        now = timezone.now()
+        locked.status = Request.Status.CANCELLED
+        locked.save(update_fields=["status", "updated_at"])
+        Offer.objects.filter(request=locked, status=Offer.Status.PENDING).update(
+            status=Offer.Status.CLOSED, updated_at=now
+        )
+        notify_user(
+            user=locked.client,
+            kind=Notification.Kind.SYSTEM,
+            title=str(_("أُلغي طلبك من طرف الإدارة")),
+            body=f"{locked.title} — {reason_text}",
+            url=f"/requests/{locked.pk}/",
+        )
+    return locked
 
 
 def mark_done(*, user, mission):

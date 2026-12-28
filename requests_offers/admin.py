@@ -42,6 +42,13 @@ class MissionAdmin(admin.ModelAdmin):
     list_filter = ("status",)
     search_fields = ("client__phone", "provider__user__phone", "request__title")
     inlines = [MissionStatusHistoryInline, PaymentInline]
+    readonly_fields = (
+        "dispute_reason",
+        "dispute_opened_at",
+        "dispute_resolved_at",
+        "dispute_resolved_by",
+        "dispute_resolution",
+    )
 
 
 @admin.register(Payment)

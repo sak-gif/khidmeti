@@ -1,6 +1,9 @@
 import math
 
+from django.db import transaction
 from django.db.models import Avg, Count, Q
+from django.utils import timezone
+from django.utils.translation import gettext as _
 
 from catalog.models import City, Moughataa, Neighborhood, Profession
 from .models import Favorite, ProviderProfile
@@ -35,8 +38,14 @@ def resolve_city(city_value, user=None):
 
 
 def _base_queryset():
+    from accounts.models import User
+    from accounts.services import active_suspension_q
+
+    suspended_ids = User.objects.filter(active_suspension_q()).values("pk")
     return (
         ProviderProfile.objects.select_related("user", "city", "moughataa", "neighborhood")
+        .filter(user__is_active=True)
+        .exclude(user_id__in=suspended_ids)
         .prefetch_related("professions")
         .annotate(
             avg_rating=Avg("user__reviews_received__rating"),
@@ -215,7 +224,71 @@ def submit_verification(*, user, id_document=None, diploma_document=None):
         profile.diploma_document = diploma_document
     if profile.verification_status != ProviderProfile.VerificationStatus.VERIFIED:
         profile.verification_status = ProviderProfile.VerificationStatus.PENDING
+        profile.verification_note = ""
     profile.save()
+    return profile
+
+
+def approve_verification(*, admin, provider_profile, note=""):
+    from accounts.services import ensure_staff_user
+    from django.core.exceptions import ValidationError
+    from django.urls import reverse
+    from notifications.models import Notification
+    from notifications.services import notify_user
+
+    ensure_staff_user(admin)
+    with transaction.atomic():
+        profile = ProviderProfile.objects.select_for_update().select_related("user").get(
+            pk=provider_profile.pk
+        )
+        if not profile.id_document:
+            raise ValidationError(_("لا توجد وثيقة هوية لمراجعتها."))
+        profile.verification_status = ProviderProfile.VerificationStatus.VERIFIED
+        profile.verified_at = timezone.now()
+        profile.verification_note = (note or "").strip()[:1000]
+        profile.save(update_fields=[
+            "verification_status", "verified_at", "verification_note", "updated_at",
+        ])
+        notify_user(
+            user=profile.user,
+            kind=Notification.Kind.SYSTEM,
+            title=str(_("تم توثيق حسابك")),
+            body=str(_("أصبح بإمكانك إرسال العروض الآن.")),
+            url=reverse("profiles:my_profile"),
+        )
+    return profile
+
+
+def reject_verification(*, admin, provider_profile, note):
+    from accounts.services import ensure_staff_user
+    from django.core.exceptions import ValidationError
+    from django.urls import reverse
+    from notifications.models import Notification
+    from notifications.services import notify_user
+
+    ensure_staff_user(admin)
+    reason_text = (note or "").strip()
+    if not reason_text:
+        raise ValidationError(_("سبب الرفض مطلوب."))
+    if len(reason_text) > 1000:
+        raise ValidationError(_("سبب الرفض طويل جداً (الحد الأقصى 1000 حرف)."))
+    with transaction.atomic():
+        profile = ProviderProfile.objects.select_for_update().select_related("user").get(
+            pk=provider_profile.pk
+        )
+        profile.verification_status = ProviderProfile.VerificationStatus.REJECTED
+        profile.verified_at = None
+        profile.verification_note = reason_text
+        profile.save(update_fields=[
+            "verification_status", "verified_at", "verification_note", "updated_at",
+        ])
+        notify_user(
+            user=profile.user,
+            kind=Notification.Kind.SYSTEM,
+            title=str(_("تم رفض طلب التوثيق")),
+            body=reason_text,
+            url=reverse("profiles:my_profile"),
+        )
     return profile
 
 
