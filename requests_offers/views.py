@@ -1,2 +1,176 @@
-from django.shortcuts import render
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.translation import gettext as _
+from django.views.decorators.http import require_POST
 
+from catalog.models import City, Profession
+from profiles.models import ProviderProfile
+from .forms import OfferForm, RequestForm
+from .models import Mission, Offer, Request
+from .services import (
+    accept_offer,
+    cancel_mission,
+    cancel_request,
+    can_provider_offer,
+    confirm_completion,
+    create_offer,
+    create_request,
+    dispute_mission,
+    edit_offer,
+    expire_old_requests,
+    get_provider_profile,
+    mark_done,
+    start_mission,
+)
+
+
+def request_list_view(request):
+    expire_old_requests()
+    qs = Request.objects.select_related("profession","city","client","target_provider").order_by("-created_at")
+    profession = request.GET.get("profession") or ""
+    city = request.GET.get("city") or ""
+    if profession:
+        qs = qs.filter(profession__slug=profession)
+    if city:
+        qs = qs.filter(city__slug=city)
+    return render(request, "requests_offers/request_list.html", {
+        "requests": qs[:50],
+        "professions": Profession.objects.filter(is_active=True).order_by("order","name"),
+        "cities": City.objects.filter(is_active=True).order_by("name"),
+        "selected": {"profession": profession, "city": city},
+    })
+
+
+@login_required
+def request_create_view(request):
+    initial = {}
+    if request.GET.get("provider"):
+        initial["target_provider"] = request.GET.get("provider")
+    if request.GET.get("profession"):
+        prof = Profession.objects.filter(slug=request.GET["profession"]).first()
+        if prof: initial["profession"] = prof
+    form = RequestForm(request.POST or None, request.FILES or None, initial=initial)
+    if request.method == "POST" and form.is_valid():
+        try:
+            req = create_request(client=request.user, data=form.cleaned_data, files=request.FILES.getlist("images"))
+        except ValidationError as e:
+            form.add_error(None, e.messages[0])
+        else:
+            messages.success(request, _("تم نشر طلبك."))
+            return redirect("requests_offers:detail", pk=req.pk)
+    return render(request, "requests_offers/request_create.html", {"form": form})
+
+
+def request_detail_view(request, pk):
+    expire_old_requests()
+    req = get_object_or_404(Request.objects.select_related("profession","city","moughataa","neighborhood","client","target_provider__user"), pk=pk)
+    offers = req.offers.select_related("provider__user","provider__city").order_by("-created_at")
+    my_profile = get_provider_profile(request.user) if request.user.is_authenticated else None
+    can_offer, offer_error = (False, None)
+    my_offer = None
+    if request.user.is_authenticated:
+        can_offer, offer_error = can_provider_offer(request.user, req)
+        if my_profile:
+            my_offer = offers.filter(provider=my_profile).first()
+    offer_form = OfferForm(instance=my_offer)
+    mission = Mission.objects.filter(request=req).select_related("provider__user","client").first()
+    contact_visible = bool(
+        mission and request.user.is_authenticated and (
+            request.user.id == mission.client_id or (my_profile and mission.provider_id == my_profile.id)
+        )
+    )
+    return render(request, "requests_offers/request_detail.html", {
+        "req": req, "offers": offers, "offer_form": offer_form, "can_offer": can_offer, "offer_error": offer_error,
+        "my_offer": my_offer, "mission": mission, "contact_visible": contact_visible, "my_profile": my_profile,
+    })
+
+
+@login_required
+@require_POST
+def offer_create_view(request, pk):
+    req = get_object_or_404(Request, pk=pk)
+    form = OfferForm(request.POST)
+    if form.is_valid():
+        try:
+            create_offer(user=request.user, req=req, **form.cleaned_data)
+            messages.success(request, _("تم إرسال العرض."))
+        except (ValidationError, PermissionDenied) as e:
+            messages.error(request, getattr(e, "messages", [str(e)])[0])
+    else:
+        messages.error(request, _("تحقق من بيانات العرض."))
+    return redirect("requests_offers:detail", pk=pk)
+
+
+@login_required
+@require_POST
+def offer_edit_view(request, offer_id):
+    offer = get_object_or_404(Offer.objects.select_related("request"), pk=offer_id)
+    form = OfferForm(request.POST, instance=offer)
+    if form.is_valid():
+        try:
+            edit_offer(user=request.user, offer=offer, **form.cleaned_data)
+            messages.success(request, _("تم تعديل العرض."))
+        except (ValidationError, PermissionDenied) as e:
+            messages.error(request, getattr(e, "messages", [str(e)])[0])
+    return redirect("requests_offers:detail", pk=offer.request_id)
+
+
+@login_required
+@require_POST
+def offer_accept_view(request, offer_id):
+    offer = get_object_or_404(Offer.objects.select_related("request","provider__user"), pk=offer_id)
+    try:
+        mission = accept_offer(client=request.user, offer=offer)
+        messages.success(request, _("تم قبول العرض وإنشاء المهمة."))
+        return redirect("requests_offers:mission_detail", pk=mission.pk)
+    except (ValidationError, PermissionDenied) as e:
+        messages.error(request, getattr(e, "messages", [str(e)])[0])
+        return redirect("requests_offers:detail", pk=offer.request_id)
+
+
+@login_required
+def mission_detail_view(request, pk):
+    mission = get_object_or_404(Mission.objects.select_related("request","offer","client","provider__user","provider__city"), pk=pk)
+    my_profile = get_provider_profile(request.user)
+    if request.user.id != mission.client_id and not (my_profile and mission.provider_id == my_profile.id) and not request.user.is_staff:
+        raise PermissionDenied
+    history = mission.status_history.select_related("changed_by").all()
+    contact_visible = mission.status != Mission.Status.CANCELLED
+    return render(request, "requests_offers/mission_detail.html", {"mission": mission, "history": history, "contact_visible": contact_visible, "my_profile": my_profile})
+
+
+@login_required
+@require_POST
+def mission_action_view(request, pk, action):
+    mission = get_object_or_404(Mission, pk=pk)
+    try:
+        if action == "start":
+            start_mission(user=request.user, mission=mission)
+        elif action == "done":
+            mark_done(user=request.user, mission=mission)
+        elif action == "confirm":
+            confirm_completion(user=request.user, mission=mission)
+        elif action == "cancel":
+            cancel_mission(user=request.user, mission=mission, reason=request.POST.get("reason",""))
+        elif action == "dispute":
+            dispute_mission(user=request.user, mission=mission, reason=request.POST.get("reason",""))
+        else:
+            raise ValidationError(_("إجراء غير صالح."))
+        messages.success(request, _("تم تحديث حالة المهمة."))
+    except (ValidationError, PermissionDenied) as e:
+        messages.error(request, getattr(e, "messages", [str(e)])[0])
+    return redirect("requests_offers:mission_detail", pk=pk)
+
+
+@login_required
+@require_POST
+def request_cancel_view(request, pk):
+    req = get_object_or_404(Request, pk=pk)
+    try:
+        cancel_request(client=request.user, req=req)
+        messages.success(request, _("تم إلغاء الطلب."))
+    except (ValidationError, PermissionDenied) as e:
+        messages.error(request, getattr(e, "messages", [str(e)])[0])
+    return redirect("requests_offers:detail", pk=pk)

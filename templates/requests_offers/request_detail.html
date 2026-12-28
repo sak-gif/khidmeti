@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ req.title }} | Khidmeti{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container-khidmeti">
+    <div class="card-khidmeti mb-3">
+      <div class="d-flex justify-content-between gap-2">
+        <div>
+          <h1 class="h4 mb-1">{{ req.title }}</h1>
+          <p class="text-muted mb-1">{{ req.profession.name }}{% if req.city %} — {{ req.city.name }}{% endif %}{% if req.moughataa %} / {{ req.moughataa.name }}{% endif %}</p>
+          <p class="mb-2">{{ req.description }}</p>
+          {% if req.budget %}<p class="small mb-1">{% trans "الميزانية" %}: {{ req.budget }} {% trans "أوقية" %}</p>{% endif %}
+          {% if req.location_text %}<p class="small mb-1">{% trans "الموقع" %}: {{ req.location_text }}</p>{% endif %}
+          {% if req.is_remote %}<p class="small mb-1">{% trans "يمكن تنفيذه عن بُعد" %}</p>{% endif %}
+        </div>
+        <span class="badge text-bg-secondary align-self-start">{{ req.get_status_display }}</span>
+      </div>
+      {% if req.images.all %}
+      <div class="d-flex flex-wrap gap-2 mt-2">
+        {% for img in req.images.all %}<img src="{{ img.image.url }}" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:8px;">{% endfor %}
+      </div>
+      {% endif %}
+      {% if request.user == req.client and req.status == 'open' %}
+      <form method="post" action="{% url 'requests_offers:cancel' req.pk %}" class="mt-3">{% csrf_token %}<button class="btn btn-outline-danger btn-sm" type="submit">{% trans "إلغاء الطلب" %}</button></form>
+      {% endif %}
+    </div>
+
+    {% if mission and contact_visible %}
+    <div class="card-khidmeti mb-3">
+      <h2 class="h6">{% trans "تم قبول عرض" %}</h2>
+      <p class="mb-1">{% trans "المزوّد" %}: {{ mission.provider.user.name }} — {{ mission.provider.user.phone }}</p>
+      <p class="mb-2">{% trans "الزبون" %}: {{ mission.client.name }} — {{ mission.client.phone }}</p>
+      <a class="btn btn-success btn-sm" target="_blank" rel="noopener" href="https://wa.me/{{ mission.provider.user.phone|cut:'+' }}">{% trans "تواصل عبر واتساب" %}</a>
+      <a class="btn btn-outline-primary btn-sm" href="{% url 'requests_offers:mission_detail' mission.pk %}">{% trans "تفاصيل المهمة" %}</a>
+    </div>
+    {% endif %}
+
+    <div class="row g-3">
+      <div class="col-lg-7">
+        <h2 class="h5">{% trans "العروض" %}</h2>
+        <div class="d-grid gap-3">
+          {% for offer in offers %}
+          <div class="card-khidmeti">
+            <div class="d-flex justify-content-between gap-2">
+              <div>
+                <strong>{{ offer.provider.user.name }}</strong>
+                <div class="small text-muted">{{ offer.provider.city.name }}</div>
+                <div class="mt-1">{{ offer.price }} {% trans "أوقية" %}{% if offer.duration_days %} — {{ offer.duration_days }} {% trans "يوم" %}{% endif %}</div>
+                {% if offer.message %}<p class="small mt-2 mb-0">{{ offer.message }}</p>{% endif %}
+              </div>
+              <span class="badge text-bg-light">{{ offer.get_status_display }}</span>
+            </div>
+            {% if request.user == req.client and req.status == 'open' and offer.status == 'pending' %}
+            <form method="post" action="{% url 'requests_offers:offer_accept' offer.pk %}" class="mt-2">{% csrf_token %}<button class="btn btn-sm btn-primary" type="submit">{% trans "قبول العرض" %}</button></form>
+            {% endif %}
+          </div>
+          {% empty %}
+          <div class="empty-state"><p class="mb-0">{% trans "لا توجد عروض بعد." %}</p></div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        {% if request.user.is_authenticated and can_offer %}
+        <div class="card-khidmeti">
+          <h2 class="h6">{% if my_offer %}{% trans "تعديل عرضك" %}{% else %}{% trans "أرسل عرضاً" %}{% endif %}</h2>
+          <form method="post" action="{% if my_offer %}{% url 'requests_offers:offer_edit' my_offer.pk %}{% else %}{% url 'requests_offers:offer_create' req.pk %}{% endif %}">
+            {% csrf_token %}
+            <div class="mb-2"><label class="form-label">{{ offer_form.price.label }}</label>{{ offer_form.price }}</div>
+            <div class="mb-2"><label class="form-label">{{ offer_form.duration_days.label }}</label>{{ offer_form.duration_days }}</div>
+            <div class="mb-2"><label class="form-label">{{ offer_form.message.label }}</label>{{ offer_form.message }}</div>
+            <button class="btn btn-primary" type="submit">{% if my_offer %}{% trans "حفظ التعديل" %}{% else %}{% trans "إرسال العرض" %}{% endif %}</button>
+          </form>
+        </div>
+        {% elif request.user.is_authenticated and offer_error %}
+        <div class="alert alert-info">{{ offer_error }}</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

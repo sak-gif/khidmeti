@@ -34,7 +34,7 @@
 
 <section id="post-request" class="section">
   <div class="container-khidmeti">
-    {% include "components/buttons.html" with button_label=copy.post_request button_url="#requests" button_variant="main" button_aria_label=copy.post_request %}
+    <a class="btn btn-main" href="{% url 'requests_offers:create' %}" aria-label="{{ copy.post_request }}">{{ copy.post_request }}</a>
   </div>
 </section>
 

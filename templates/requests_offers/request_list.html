@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "الطلبات" %} | Khidmeti{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container-khidmeti">
+    <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+      <h1 class="section-title mb-0">{% trans "طلبات الخدمات" %}</h1>
+      <a class="btn btn-primary" href="{% url 'requests_offers:create' %}">{% trans "انشر طلبك" %}</a>
+    </div>
+    <form method="get" class="card-khidmeti mb-3 row g-2">
+      <div class="col-md-5">
+        <select name="profession" class="form-select">
+          <option value="">{% trans "كل المهن" %}</option>
+          {% for p in professions %}<option value="{{ p.slug }}" {% if selected.profession == p.slug %}selected{% endif %}>{{ p.name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-md-5">
+        <select name="city" class="form-select">
+          <option value="">{% trans "كل المدن" %}</option>
+          {% for c in cities %}<option value="{{ c.slug }}" {% if selected.city == c.slug %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2"><button class="btn btn-outline-primary w-100" type="submit">{% trans "بحث" %}</button></div>
+    </form>
+    <div class="d-grid gap-3">
+      {% for r in requests %}
+      <a class="card-khidmeti text-decoration-none text-reset" href="{% url 'requests_offers:detail' r.pk %}">
+        <div class="d-flex justify-content-between gap-2">
+          <div>
+            <h2 class="h6 mb-1">{{ r.title }}</h2>
+            <p class="small text-muted mb-1">{{ r.profession.name }}{% if r.city %} — {{ r.city.name }}{% endif %}</p>
+            <p class="small mb-0">{{ r.description|truncatechars:120 }}</p>
+          </div>
+          <span class="badge text-bg-secondary align-self-start">{{ r.get_status_display }}</span>
+        </div>
+      </a>
+      {% empty %}
+      <div class="empty-state"><p class="mb-0">{% trans "لا توجد طلبات بعد." %}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

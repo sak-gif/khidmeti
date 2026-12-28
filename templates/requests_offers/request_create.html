@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "طلب جديد" %} | Khidmeti{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container-khidmeti" style="max-width:760px;">
+    <h1 class="section-title">{% trans "انشر طلب خدمة" %}</h1>
+    <p class="text-muted">{% trans "الخطوة 1: التفاصيل — الخطوة 2: الموقع — الخطوة 3: الميزانية والصور" %}</p>
+    <form method="post" enctype="multipart/form-data" class="card-khidmeti">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <div class="row g-3">
+        <div class="col-12"><h2 class="h6">{% trans "1. التفاصيل" %}</h2></div>
+        <div class="col-md-8"><label class="form-label">{{ form.title.label }}</label>{{ form.title }}{{ form.title.errors }}</div>
+        <div class="col-md-4"><label class="form-label">{{ form.profession.label }}</label>{{ form.profession }}{{ form.profession.errors }}</div>
+        <div class="col-12"><label class="form-label">{{ form.description.label }}</label>{{ form.description }}{{ form.description.errors }}</div>
+
+        <div class="col-12 pt-2"><h2 class="h6">{% trans "2. الموقع" %}</h2></div>
+        <div class="col-md-4"><label class="form-label">{{ form.city.label }}</label>{{ form.city }}</div>
+        <div class="col-md-4"><label class="form-label">{{ form.moughataa.label }}</label>{{ form.moughataa }}</div>
+        <div class="col-md-4"><label class="form-label">{{ form.neighborhood.label }}</label>{{ form.neighborhood }}</div>
+        <div class="col-md-8"><label class="form-label">{{ form.location_text.label }}</label>{{ form.location_text }}</div>
+        <div class="col-md-4 d-flex align-items-end"><label class="form-check">{{ form.is_remote }} <span class="form-check-label">{{ form.is_remote.label }}</span></label></div>
+
+        <div class="col-12 pt-2"><h2 class="h6">{% trans "3. الميزانية والموعد" %}</h2></div>
+        <div class="col-md-4"><label class="form-label">{{ form.preferred_date.label }}</label>{{ form.preferred_date }}</div>
+        <div class="col-md-4"><label class="form-label">{{ form.budget.label }}</label>{{ form.budget }}</div>
+        <div class="col-md-4"><label class="form-label">{{ form.target_provider.label }}</label>{{ form.target_provider }}</div>
+        <div class="col-12">
+          <label class="form-label" for="id_images">{% trans "صور (اختياري)" %}</label>
+          <input id="id_images" class="form-control" type="file" name="images" multiple accept="image/*">
+        </div>
+      </div>
+      <div class="mt-4"><button class="btn btn-primary" type="submit">{% trans "نشر الطلب" %}</button></div>
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -123,7 +123,7 @@ def search_providers(*, user=None, city=None, profession="", q="", moughataa="",
                 for p in results:
                     p.distance_km = nearest_distance
             else:
-                results = [p for p in all_items if p.city_id is None]
+                results = []
     else:
         results = all_items
 

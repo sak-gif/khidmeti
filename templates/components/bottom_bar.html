@@ -1,7 +1,7 @@
 {% load i18n %}
 <nav class="bottom-bar" aria-label="{% trans 'شريط التنقل السفلي' %}">
   <a href="{% url 'home' %}" class="active">{% trans "الرئيسية" %}</a>
-  <a href="#requests">{% trans "طلباتي" %}</a>
+  <a href="{% url 'requests_offers:list' %}">{% trans "طلباتي" %}</a>
   <a href="#messages">{% trans "الرسائل" %}</a>
   <a href="{% url 'accounts:profile' %}">{% trans "حسابي" %}</a>
 </nav>
