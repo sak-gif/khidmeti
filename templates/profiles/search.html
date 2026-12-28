@@ -104,7 +104,11 @@
       <div class="col-12 col-md-6 col-lg-4">
         <article class="card-khidmeti provider-card h-100">
           <div class="d-flex align-items-start gap-3">
+            {% if provider.photo %}
+            <img src="{{ provider.photo.url }}" alt="{{ provider.user.name }}" class="provider-avatar" style="object-fit:cover;">
+            {% else %}
             <div class="provider-avatar"><svg class="icon"><use href="#icon-user"></use></svg></div>
+            {% endif %}
             <div class="flex-grow-1">
               <h2 class="h6 mb-1"><a class="text-decoration-none" href="{% url 'profiles:detail' provider.pk %}">{{ provider.user.name }}</a></h2>
               <p class="small text-muted mb-1">
@@ -122,6 +126,7 @@
             </div>
           </div>
           <div class="mt-3 d-flex gap-2">
+            <a class="btn btn-sm btn-outline-secondary" href="{% url 'profiles:detail' provider.pk %}">{% trans "عرض الملف" %}</a>
             {% if request.user.is_authenticated %}
             <form method="post" action="{% url 'profiles:toggle_favorite' provider.id %}">
               {% csrf_token %}

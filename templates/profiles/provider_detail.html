@@ -4,6 +4,12 @@
 {% block content %}
 <section class="section">
   <div class="container-khidmeti" style="max-width:980px;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <a class="btn btn-sm btn-outline-secondary" href="{% url 'profiles:search' %}">{% trans "العودة للبحث" %}</a>
+      {% if request.user.is_authenticated and request.user == provider.user %}
+      <a class="btn btn-sm btn-primary" href="{% url 'profiles:my_profile' %}">{% trans "تعديل ملفي" %}</a>
+      {% endif %}
+    </div>
     <div class="card-khidmeti mb-3">
       <div class="d-flex gap-3 align-items-start">
         {% if provider.photo %}<img src="{{ provider.photo.url }}" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:16px;">{% else %}<div class="provider-avatar"><svg class="icon"><use href="#icon-user"></use></svg></div>{% endif %}

@@ -616,40 +616,6 @@ msgstr "Favori"
 msgid "المفضلات"
 msgstr "Favoris"
 
-#: profiles/services.py:201
-#, fuzzy
-#| msgid "وثيقة الهوية"
-msgid "يرجى رفع وثيقة الهوية."
-msgstr "Pièce d'identité"
-
-#: profiles/views.py:61
-#, fuzzy
-#| msgid "المعلومات الشخصية"
-msgid "تم حفظ الملف الشخصي."
-msgstr "Informations personnelles"
-
-#: profiles/views.py:82
-#, fuzzy
-#| msgid "الحالة الفارغة"
-msgid "تمت إضافة الصورة."
-msgstr "État vide"
-
-#: profiles/views.py:84
-msgid "تعذر إضافة الصورة."
-msgstr "Impossible d'ajouter la photo."
-
-#: profiles/views.py:92
-msgid "تم حذف الصورة."
-msgstr "Photo supprimée."
-
-#: profiles/views.py:108
-msgid "تم إرسال طلب التوثيق للمراجعة."
-msgstr "Demande de vérification envoyée."
-
-#: profiles/views.py:112
-msgid "يرجى التحقق من الملفات المرفوعة."
-msgstr "Veuillez vérifier les fichiers envoyés."
-
 #: requests_offers/forms.py:27
 #, fuzzy
 #| msgid "طلباتي"
@@ -1267,13 +1233,6 @@ msgstr "Mode"
 msgid "تغيير الوضع"
 msgstr "Mode"
 
-#: templates/accounts/profile.html:19 templates/profiles/my_profile.html:3
-#: templates/profiles/my_profile.html:7
-#, fuzzy
-#| msgid "أفضل المزوّدين"
-msgid "ملف المزوّد"
-msgstr "Meilleurs prestataires"
-
 #: templates/accounts/profile.html:22
 #, fuzzy
 #| msgid "تاريخ التسجيل"
@@ -1352,61 +1311,9 @@ msgstr "خدمتي — Quel service recherchez-vous aujourd'hui ?"
 msgid "بحث"
 msgstr "Rechercher"
 
-#: templates/profiles/my_profile.html:12
-#, fuzzy
-#| msgid "المعلومات الشخصية"
-msgid "المعلومات العامة"
-msgstr "Informations personnelles"
-
 #: templates/profiles/my_profile.html:28 templates/profiles/search.html:130
 msgid "حفظ"
 msgstr "Enregistrer"
-
-#: templates/profiles/my_profile.html:41
-#, fuzzy
-#| msgid "تاريخ التسجيل"
-msgid "إرسال طلب التوثيق"
-msgstr "Date d'inscription"
-
-#: templates/profiles/my_profile.html:43
-msgid "وثائق الهوية لا تُعرض للعامة."
-msgstr "Les pièces d'identité ne sont pas publiques."
-
-#: templates/profiles/my_profile.html:47
-#: templates/profiles/provider_detail.html:26
-#, fuzzy
-#| msgid "عرض كل المهن"
-msgid "معرض الأعمال"
-msgstr "Voir tous les métiers"
-
-#: templates/profiles/my_profile.html:52
-msgid "إضافة صورة"
-msgstr "Ajouter une photo"
-
-#: templates/profiles/my_profile.html:59
-#, fuzzy
-#| msgid "حفظ"
-msgid "حذف"
-msgstr "Enregistrer"
-
-#: templates/profiles/my_profile.html:62
-#: templates/profiles/provider_detail.html:31
-#, fuzzy
-#| msgid "لا توجد نتائج"
-msgid "لا توجد صور بعد."
-msgstr "Aucun résultat"
-
-#: templates/profiles/provider_detail.html:14
-#, fuzzy
-#| msgid "الأقدم خبرة"
-msgid "الخبرة"
-msgstr "Plus d'expérience"
-
-#: templates/profiles/provider_detail.html:14
-#, fuzzy
-#| msgid "المعلومات الشخصية"
-msgid "سنوات"
-msgstr "Informations personnelles"
 
 #: templates/profiles/provider_detail.html:19
 #: templates/profiles/search.html:121
@@ -1422,14 +1329,6 @@ msgstr "À partir de"
 #: templates/requests_offers/request_detail.html:49
 msgid "أوقية"
 msgstr "MRU"
-
-#: templates/profiles/provider_detail.html:20
-msgid "بالساعة"
-msgstr "Par heure"
-
-#: templates/profiles/provider_detail.html:21
-msgid "باليوم"
-msgstr "Par jour"
 
 #: templates/profiles/search.html:3
 #, fuzzy
@@ -1834,3 +1733,78 @@ msgstr "Essayez un autre mot-clé ou un autre métier."
 #: templates/style_guide.html:115
 msgid "الأيقونات"
 msgstr "Icônes"
+
+msgid "يرجى رفع وثيقة الهوية."
+msgstr "Veuillez téléverser une pièce d'identité."
+
+msgid "تم حفظ الملف الشخصي."
+msgstr "Profil enregistré."
+
+msgid "تمت إضافة الصورة."
+msgstr "Photo ajoutée."
+
+msgid "تعذر إضافة الصورة."
+msgstr "Impossible d'ajouter la photo."
+
+msgid "تم حذف الصورة."
+msgstr "Photo supprimée."
+
+msgid "تعذر حذف الصورة."
+msgstr "Impossible de supprimer la photo."
+
+msgid "تم إرسال طلب التوثيق للمراجعة."
+msgstr "Demande de vérification envoyée."
+
+msgid "يرجى التحقق من الملفات المرفوعة."
+msgstr "Veuillez vérifier les fichiers envoyés."
+
+msgid "ملف المزوّد"
+msgstr "Profil prestataire"
+
+msgid "المعلومات العامة"
+msgstr "Informations générales"
+
+msgid "إرسال طلب التوثيق"
+msgstr "Envoyer la demande de vérification"
+
+msgid "وثائق الهوية لا تُعرض للعامة."
+msgstr "Les pièces d'identité ne sont pas publiques."
+
+msgid "معرض الأعمال"
+msgstr "Galerie de réalisations"
+
+msgid "إضافة صورة"
+msgstr "Ajouter une photo"
+
+msgid "حذف"
+msgstr "Supprimer"
+
+msgid "لا توجد صور بعد."
+msgstr "Aucune photo pour le moment."
+
+msgid "الخبرة"
+msgstr "Expérience"
+
+msgid "سنوات"
+msgstr "ans"
+
+msgid "بالساعة"
+msgstr "Par heure"
+
+msgid "باليوم"
+msgstr "Par jour"
+
+msgid "المزوّدون"
+msgstr "Prestataires"
+
+msgid "عرض الملف"
+msgstr "Voir le profil"
+
+msgid "العودة للبحث"
+msgstr "Retour à la recherche"
+
+msgid "تعديل ملفي"
+msgstr "Modifier mon profil"
+
+msgid "عرض الصفحة العامة"
+msgstr "Voir la page publique"

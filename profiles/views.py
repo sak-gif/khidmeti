@@ -1,11 +1,14 @@
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
+from django.core.files.storage import default_storage
 from django.http import FileResponse, Http404
-from django.shortcuts import get_object_or_404, redirect, render
+from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
+from django.views.static import serve as static_serve
 
 from catalog.models import City, Profession
 from .forms import GalleryItemForm, ProviderProfileForm, VerificationForm
@@ -13,6 +16,9 @@ from .models import ProviderProfile
 from .services import (
     add_gallery_item,
     get_or_create_profile,
+    get_public_profile,
+    is_verification_path,
+    normalize_media_path,
     remove_gallery_item,
     search_providers,
     submit_verification,
@@ -44,10 +50,10 @@ def search_providers_view(request):
 
 
 def provider_detail_view(request, pk):
-    provider = get_object_or_404(
-        ProviderProfile.objects.select_related("user", "city", "moughataa", "neighborhood").prefetch_related("professions", "gallery_items"),
-        pk=pk,
-    )
+    try:
+        provider = get_public_profile(pk)
+    except ProviderProfile.DoesNotExist:
+        raise Http404()
     return render(request, "profiles/provider_detail.html", {"provider": provider})
 
 
@@ -88,8 +94,10 @@ def gallery_add_view(request):
 @login_required
 @require_POST
 def gallery_delete_view(request, item_id):
-    remove_gallery_item(user=request.user, item_id=item_id)
-    messages.success(request, _("تم حذف الصورة."))
+    if remove_gallery_item(user=request.user, item_id=item_id):
+        messages.success(request, _("تم حذف الصورة."))
+    else:
+        messages.error(request, _("تعذر حذف الصورة."))
     return redirect("profiles:my_profile")
 
 
@@ -123,14 +131,18 @@ def toggle_favorite_view(request, provider_id):
 
 @login_required
 def protected_verification_file_view(request, path):
-    if not user_can_view_private_file(request.user, path):
+    normalized = normalize_media_path(path)
+    if not user_can_view_private_file(request.user, normalized):
         raise Http404()
-    from django.conf import settings
-    from pathlib import Path
-    media_root = Path(settings.MEDIA_ROOT).resolve()
-    full = (media_root / path).resolve()
-    if media_root not in full.parents and full != media_root:
+    if not default_storage.exists(normalized):
         raise Http404()
-    if not full.exists() or not full.is_file():
+    return FileResponse(default_storage.open(normalized, "rb"))
+
+
+def media_view(request, path):
+    normalized = normalize_media_path(path)
+    if is_verification_path(normalized):
+        return protected_verification_file_view(request, normalized)
+    if not settings.DEBUG:
         raise Http404()
-    return FileResponse(full.open("rb"))
+    return static_serve(request, normalized, document_root=settings.MEDIA_ROOT)

@@ -175,7 +175,11 @@ def update_profile(*, user, data, photo=None):
     for field in fields:
         if field in data:
             setattr(profile, field, data[field])
-    if photo:
+    if photo is False:
+        if profile.photo:
+            profile.photo.delete(save=False)
+        profile.photo = None
+    elif photo:
         profile.photo = photo
     profile.save()
     if "professions" in data:
@@ -185,12 +189,18 @@ def update_profile(*, user, data, photo=None):
 
 def add_gallery_item(*, user, image, description=""):
     profile = get_or_create_profile(user)
-    return profile.gallery_items.create(image=image, description=description.strip())
+    return profile.gallery_items.create(image=image, description=(description or "").strip())
 
 
 def remove_gallery_item(*, user, item_id):
     profile = get_or_create_profile(user)
-    return profile.gallery_items.filter(pk=item_id).delete()
+    item = profile.gallery_items.filter(pk=item_id).first()
+    if not item:
+        return False
+    if item.image:
+        item.image.delete(save=False)
+    item.delete()
+    return True
 
 
 def submit_verification(*, user, id_document=None, diploma_document=None):
@@ -209,16 +219,30 @@ def submit_verification(*, user, id_document=None, diploma_document=None):
     return profile
 
 
+def normalize_media_path(path):
+    import posixpath
+    return posixpath.normpath("/" + str(path).replace("\\", "/")).lstrip("/")
+
+
+def is_verification_path(path):
+    normalized = normalize_media_path(path)
+    return normalized == "profiles/verification" or normalized.startswith("profiles/verification/")
+
+
 def user_can_view_private_file(user, path):
     if not getattr(user, "is_authenticated", False):
         return False
-    if user.is_staff:
-        return True
+    if user.is_staff or user.is_superuser:
+        return is_verification_path(path)
     profile = getattr(user, "provider_profile", None)
     if not profile:
         return False
-    normalized = str(path).lstrip("/")
+    normalized = normalize_media_path(path)
     if not normalized.startswith("profiles/verification/"):
         return False
-    owned = {str(profile.id_document).lstrip("/"), str(profile.diploma_document).lstrip("/")}
+    owned = {
+        normalize_media_path(name)
+        for name in (profile.id_document.name, profile.diploma_document.name)
+        if name
+    }
     return normalized in owned
