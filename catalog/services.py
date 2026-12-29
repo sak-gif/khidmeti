@@ -17,6 +17,7 @@ HOME_PROFESSIONS = (
 )
 
 ICON_BY_SLUG = {key: icon for key, _, icon in HOME_PROFESSIONS}
+ICON_BY_SLUG["design"] = "design"
 
 HOW_IT_WORKS_TEXT = _(
     "انشر طلبك، ثم قارن العروض، ثم اختر مقدم الخدمة وقيّمه بعد انتهاء العمل."
@@ -86,7 +87,7 @@ def get_home_professions():
     )
     if active:
         return [
-            {"key": p.slug, "label": p.display_name, "icon": p.icon or ICON_BY_SLUG.get(p.slug, "list")}
+            {"key": p.slug, "label": p.display_name, "icon": ICON_BY_SLUG[p.slug] if p.slug == "design" else (p.icon or ICON_BY_SLUG.get(p.slug, "list"))}
             for p in active
         ]
     from django.utils.translation import get_language

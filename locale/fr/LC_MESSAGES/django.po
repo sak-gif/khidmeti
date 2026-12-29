@@ -3731,3 +3731,87 @@ msgstr "Essayez un autre mot-clé ou un autre métier."
 #: templates/style_guide.html:115
 msgid "الأيقونات"
 msgstr "Icônes"
+
+msgid "تصفح الطلبات المنشورة أو انشر طلبك للحصول على عروض."
+msgstr "Parcourez les demandes publiées ou publiez la vôtre pour recevoir des offres."
+
+msgid "خدمات موثوقة، قريبة منك."
+msgstr "Des services fiables, près de chez vous."
+
+msgid "تواصل مع مزوّدي خدمات قريبين منك"
+msgstr "Contactez des prestataires proches de vous"
+
+msgid "انشر طلبك واستقبل العروض بسهولة"
+msgstr "Publiez votre demande et recevez des offres facilement"
+
+msgid "حساب واحد للزبون والمزوّد"
+msgstr "Un seul compte pour client et prestataire"
+
+msgid "أدخل رقم هاتفك وكلمة المرور للمتابعة."
+msgstr "Entrez votre numéro de téléphone et votre mot de passe pour continuer."
+
+msgid "انضم إلى خدمتي وابدأ الآن."
+msgstr "Rejoignez Khidmeti et commencez maintenant."
+
+msgid "اعرض خدماتك واحصل على طلبات"
+msgstr "Proposez vos services et recevez des demandes"
+
+msgid "أنشئ حسابك في دقيقة وابدأ باستخدام خدمتي."
+msgstr "Créez votre compte en une minute et commencez à utiliser Khidmeti."
+
+msgid "إظهار كلمة المرور"
+msgstr "Afficher le mot de passe"
+
+msgid "إخفاء كلمة المرور"
+msgstr "Masquer le mot de passe"
+
+msgid "أبحث عن خدمة"
+msgstr "Je cherche un service"
+
+msgid "أقدّم خدمة"
+msgstr "Je propose un service"
+
+msgid "الاثنان معاً"
+msgstr "Les deux"
+
+msgid "فلاتر"
+msgstr "Filtres"
+
+msgid "إغلاق"
+msgstr "Fermer"
+
+msgid "عرض النتائج"
+msgstr "Voir les résultats"
+
+msgid "مسح الفلاتر"
+msgstr "Effacer les filtres"
+
+msgid "لا توجد نتائج مطابقة"
+msgstr "Aucun résultat correspondant"
+
+msgid "جرّب تغيير الفلاتر أو مسحها لرؤية مزوّدين أكثر."
+msgstr "Essayez de modifier ou d'effacer les filtres pour voir plus de prestataires."
+
+msgid "اطلب هذه الخدمة"
+msgstr "Demander ce service"
+
+msgid "المهام المنجزة"
+msgstr "Missions terminées"
+
+msgid "حول"
+msgstr "À propos"
+
+msgid "المعرض"
+msgstr "Galerie"
+
+msgid "لا توجد تقييمات بعد."
+msgstr "Aucun avis pour le moment."
+
+msgid "لا يوجد وصف بعد."
+msgstr "Aucune description pour le moment."
+
+msgid "السعر"
+msgstr "Prix"
+
+msgid "الفلاتر"
+msgstr "Filtres"

@@ -21,6 +21,7 @@
       <a class="btn btn-outline-green" href="{% url 'notifications:list' %}">{% trans "الإشعارات" %}{% if unread_notifications_count %} ({{ unread_notifications_count }}){% endif %}</a>
       <a class="btn btn-outline-green" href="{% url 'requests_offers:list' %}">{% trans "طلباتي" %}</a>
       <a class="btn btn-outline-green" href="{% url 'accounts:privacy_center' %}">{% trans "بياناتي وخصوصيتي" %}</a>
+      <a class="btn btn-outline-green" href="{% url 'privacy_policy' %}">{% trans "سياسة الخصوصية" %}</a>
       {% if request.user.is_staff or request.user.is_superuser %}
       <a class="btn btn-primary" href="{% url 'dashboard:index' %}">{% trans "لوحة الإدارة" %}{% if admin_pending_count %} ({{ admin_pending_count }}){% endif %}</a>
       {% endif %}

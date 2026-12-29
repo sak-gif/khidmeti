@@ -1,40 +1,128 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n static %}
 {% block title %}{% trans "إنشاء حساب" %} | Khidmeti{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+{% block bottom_nav %}{% endblock %}
+{% block site_footer %}{% endblock %}
 {% block content %}
-<section class="section">
-  <div class="container-khidmeti">
-    <div class="form-narrow">
-      <h1 class="section-title">{% trans "إنشاء حساب" %}</h1>
-      <form method="post" class="card card-body gap-3">
-        {% csrf_token %}
-        {{ form.non_field_errors }}
-        {% for field in form %}
-        {% if field.name == "consent" %}
-        <div class="form-check">
-          {{ field }}
-          <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
-          <div class="form-text"><a href="{% url 'privacy_policy' %}" target="_blank" rel="noopener">{% trans "قراءة سياسة الخصوصية" %}</a></div>
-          {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors }}</div>{% endif %}
-        </div>
-        {% elif field.name == "mode" %}
-        <div>
-          <span class="form-label d-block">{{ field.label }}</span>
-          {{ field }}
-          {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors }}</div>{% endif %}
-        </div>
-        {% else %}
-        <div>
-          <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
-          {{ field }}
-          {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors }}</div>{% endif %}
-        </div>
-        {% endif %}
-        {% endfor %}
-        <button class="btn btn-main" type="submit">{% trans "إنشاء الحساب" %}</button>
-        <p class="mb-0 small">{% trans "لديك حساب؟" %} <a href="{% url 'accounts:login' %}">{% trans "تسجيل الدخول" %}</a></p>
-      </form>
+<section class="auth-shell">
+  <div class="auth-card">
+    <div class="auth-panel" aria-hidden="true">
+      <div class="auth-panel-inner">
+        <div class="auth-panel-brand">Khidmeti</div>
+        <p class="auth-panel-title">{% trans "انضم إلى خدمتي وابدأ الآن." %}</p>
+        <ul class="auth-benefits">
+          <li><span class="auth-benefit-dot"></span><span>{% trans "تواصل مع مزوّدي خدمات قريبين منك" %}</span></li>
+          <li><span class="auth-benefit-dot"></span><span>{% trans "اعرض خدماتك واحصل على طلبات" %}</span></li>
+          <li><span class="auth-benefit-dot"></span><span>{% trans "حساب واحد للزبون والمزوّد" %}</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="auth-form-wrap">
+      <div class="auth-form-inner">
+        <p class="auth-eyebrow">Khidmeti</p>
+        <h1 class="auth-title">{% trans "إنشاء حساب" %}</h1>
+        <p class="auth-subtitle">{% trans "أنشئ حسابك في دقيقة وابدأ باستخدام خدمتي." %}</p>
+
+        <form method="post" class="auth-form" novalidate>
+          {% csrf_token %}
+          {% if form.non_field_errors %}<div class="auth-alert" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+
+          <div class="field">
+            <label class="form-label" for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+            {{ form.name }}
+            {% if form.name.errors %}<div class="field-error">{{ form.name.errors }}</div>{% endif %}
+          </div>
+
+          <div class="field">
+            <label class="form-label" for="id_phone_local">{{ form.phone.label }}</label>
+            <div class="phone-input" dir="ltr">
+              <span class="phone-prefix">+222</span>
+              <input id="id_phone_local" class="form-control phone-local" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[0-9]{8}" maxlength="8" placeholder="12345678" value="{{ form.phone.value|default:''|cut:'+222' }}" aria-describedby="{% if form.phone.errors %}err_phone{% endif %}">
+              <input type="hidden" name="phone" id="id_phone_full" value="{{ form.phone.value|default:'' }}">
+            </div>
+            {% if form.phone.errors %}<div class="field-error" id="err_phone">{{ form.phone.errors }}</div>{% endif %}
+          </div>
+
+          <fieldset class="field mode-fieldset">
+            <legend class="form-label">{% trans "أنا" %}</legend>
+            <div class="mode-cards">
+              {% for radio in form.mode %}
+              <label class="mode-card" for="{{ radio.id_for_label }}">
+                {{ radio.tag }}
+                <span class="mode-card-body">
+                  <span class="mode-card-icon" aria-hidden="true">
+                    {% if radio.choice_label == "زبون" or radio.data.value == "client" %}<svg class="icon"><use href="#icon-user"></use></svg>
+                    {% elif radio.choice_label == "مزوّد خدمة" or radio.data.value == "provider" %}<svg class="icon"><use href="#icon-wrench"></use></svg>
+                    {% else %}<svg class="icon"><use href="#icon-bolt"></use></svg>{% endif %}
+                  </span>
+                  <span class="mode-card-title">{{ radio.choice_label }}</span>
+                  <span class="mode-card-desc">
+                    {% if radio.data.value == "client" %}{% trans "أبحث عن خدمة" %}
+                    {% elif radio.data.value == "provider" %}{% trans "أقدّم خدمة" %}
+                    {% else %}{% trans "الاثنان معاً" %}{% endif %}
+                  </span>
+                </span>
+              </label>
+              {% endfor %}
+            </div>
+            {% if form.mode.errors %}<div class="field-error">{{ form.mode.errors }}</div>{% endif %}
+          </fieldset>
+
+          <div class="field">
+            <label class="form-label" for="{{ form.password1.id_for_label }}">{{ form.password1.label }}</label>
+            <div class="password-wrap">
+              {{ form.password1 }}
+              <button type="button" class="password-toggle" data-target="{{ form.password1.id_for_label }}" aria-label="{% trans 'إظهار كلمة المرور' %}" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#icon-eye"></use></svg>
+              </button>
+            </div>
+            {% if form.password1.errors %}<div class="field-error">{{ form.password1.errors }}</div>{% endif %}
+          </div>
+
+          <div class="field">
+            <label class="form-label" for="{{ form.password2.id_for_label }}">{{ form.password2.label }}</label>
+            <div class="password-wrap">
+              {{ form.password2 }}
+              <button type="button" class="password-toggle" data-target="{{ form.password2.id_for_label }}" aria-label="{% trans 'إظهار كلمة المرور' %}" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#icon-eye"></use></svg>
+              </button>
+            </div>
+            {% if form.password2.errors %}<div class="field-error">{{ form.password2.errors }}</div>{% endif %}
+          </div>
+
+          <div class="field consent-field">
+            <label class="consent-label" for="{{ form.consent.id_for_label }}">
+              {{ form.consent }}
+              <span>{{ form.consent.label }} <a href="{% url 'privacy_policy' %}" target="_blank" rel="noopener">{% trans "قراءة سياسة الخصوصية" %}</a></span>
+            </label>
+            {% if form.consent.errors %}<div class="field-error">{{ form.consent.errors }}</div>{% endif %}
+          </div>
+
+          <button class="btn btn-main auth-submit" type="submit">{% trans "إنشاء الحساب" %}</button>
+          <p class="auth-alt">{% trans "لديك حساب؟" %} <a href="{% url 'accounts:login' %}">{% trans "تسجيل الدخول" %}</a></p>
+        </form>
+      </div>
     </div>
   </div>
 </section>
+{% endblock %}
+{% block extra_js %}
+<script nonce="{{ request.csp_nonce }}">
+(function(){
+  var local=document.getElementById('id_phone_local');
+  var full=document.getElementById('id_phone_full');
+  function sync(){ if(!local||!full) return; var d=(local.value||'').replace(/\D/g,'').slice(0,8); local.value=d; full.value=d?('+222'+d):''; }
+  if(local){ local.addEventListener('input',sync); sync(); var f=local.form; if(f) f.addEventListener('submit',sync); }
+  document.querySelectorAll('.password-toggle').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var inp=document.getElementById(btn.getAttribute('data-target')); if(!inp) return;
+      var show=inp.type==='password'; inp.type=show?'text':'password';
+      btn.setAttribute('aria-pressed', show?'true':'false');
+      btn.setAttribute('aria-label', show ? '{% trans "إخفاء كلمة المرور" %}' : '{% trans "إظهار كلمة المرور" %}');
+      var use=btn.querySelector('use'); if(use) use.setAttribute('href', show ? '#icon-eye-off' : '#icon-eye');
+    });
+  });
+})();
+</script>
 {% endblock %}

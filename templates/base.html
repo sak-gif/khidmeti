@@ -18,7 +18,7 @@
   {% endif %}
   <link href="{% static 'css/khidmeti.css' %}" rel="stylesheet">
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
   <a class="skip-link" href="#main-content">{% trans "تخطَّ إلى المحتوى" %}</a>
   {% include "components/icons.html" %}
   {% include "components/header.html" %}
@@ -32,7 +32,8 @@
     {% endif %}
     {% block content %}{% endblock %}
   </main>
-  {% include "components/bottom_bar.html" %}
+  {% block bottom_nav %}{% include "components/bottom_bar.html" %}{% endblock %}
+  {% block site_footer %}
   <footer class="site-footer">
     <div class="container-khidmeti d-flex flex-wrap justify-content-between align-items-center gap-2">
       <span>{% trans "خدمتي — خدمات قريبة منك" %}</span>
@@ -41,6 +42,8 @@
       </div>
     </div>
   </footer>
+  {% endblock %}
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  {% block extra_js %}{% endblock %}
 </body>
 </html>

@@ -53,9 +53,9 @@ def test_home_page_arabic_layout_and_order(client):
     assert get_top_providers() == []
 
     positions = [
-        html.index('id="professions"'),
         html.index('id="search"'),
         html.index('id="post-request"'),
+        html.index('id="professions"'),
         html.index('id="how-it-works"'),
         html.index('id="top-providers"'),
     ]

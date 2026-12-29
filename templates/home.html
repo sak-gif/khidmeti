@@ -4,14 +4,32 @@
 {% block title %}{% trans "خدمتي — أي خدمة تحتاج اليوم؟" %}{% endblock %}
 
 {% block content %}
+<section id="search" class="section home-search-section">
+  <div class="container-khidmeti">
+    <form action="{% url 'profiles:search' %}" method="get" class="search-panel" id="home-search-form">
+      <label class="visually-hidden" for="home-search">{{ copy.search_placeholder }}</label>
+      <div class="home-search-row">
+        <input id="home-search" class="form-control-khidmeti" type="search" name="q" value="" placeholder="{{ copy.search_placeholder }}">
+        <button type="submit" class="btn btn-primary home-search-btn">{% trans "بحث" %}</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="post-request" class="section">
+  <div class="container-khidmeti">
+    <a class="btn btn-main home-publish-btn" href="{% url 'requests_offers:create' %}" aria-label="{{ copy.post_request }}">{{ copy.post_request }}</a>
+  </div>
+</section>
+
 <section id="professions" class="section">
   <div class="container-khidmeti">
     <h2 class="section-title">{{ copy.choose_profession }}</h2>
     <div class="profession-grid">
       {% for profession in professions %}
       <a class="profession-tile" href="{% url 'profiles:search' %}?profession={{ profession.key }}">
-        <svg class="icon"><use href="#icon-{{ profession.icon }}"></use></svg>
-        <span>{{ profession.label }}</span>
+        <svg class="icon" aria-hidden="true"><use href="#icon-{{ profession.icon }}"></use></svg>
+        <span class="profession-tile-label">{{ profession.label }}</span>
       </a>
       {% endfor %}
     </div>
@@ -21,28 +39,11 @@
   </div>
 </section>
 
-<section id="search" class="section">
-  <div class="container-khidmeti">
-    <form action="{% url 'profiles:search' %}" method="get" class="search-panel" id="home-search-form">
-      <div class="d-flex flex-column flex-sm-row gap-2">
-        <input id="home-search" class="form-control-khidmeti" type="search" name="q" value="" placeholder="{{ copy.search_placeholder }}" aria-label="{{ copy.search_placeholder }}">
-        <button type="submit" class="btn btn-primary">{% trans "بحث" %}</button>
-      </div>
-    </form>
-  </div>
-</section>
-
-<section id="post-request" class="section">
-  <div class="container-khidmeti">
-    <a class="btn btn-main" href="{% url 'requests_offers:create' %}" aria-label="{{ copy.post_request }}">{{ copy.post_request }}</a>
-  </div>
-</section>
-
 <section id="how-it-works" class="section">
   <div class="container-khidmeti">
     <div class="sand-panel">
       <h2 class="section-title">{{ copy.how_it_works }}</h2>
-      <p>{{ how_it_works_text }}</p>
+      <p class="mb-0">{{ how_it_works_text }}</p>
     </div>
   </div>
 </section>
@@ -59,12 +60,12 @@
             {% if provider.photo %}
             <img src="{{ provider.photo.url }}" alt="{{ provider.user.name }}" class="provider-avatar" loading="lazy" decoding="async" style="object-fit:cover;">
             {% else %}
-            <div class="provider-avatar"><svg class="icon"><use href="#icon-user"></use></svg></div>
+            <div class="provider-avatar"><svg class="icon" aria-hidden="true"><use href="#icon-user"></use></svg></div>
             {% endif %}
-            <div>
+            <div class="min-w-0">
               <h3 class="h6 mb-1">{{ provider.user.name }}</h3>
               <p class="text-muted small mb-0">
-                {% for prof in provider.professions.all %}{{ prof.display_name }}{% if not forloop.last %}، {% endif %}{% empty %}{% trans "مزوّد خدمة" %}{% endfor %}
+                {% for prof in provider.professions.all %}{{ prof.display_name }}{% if not forloop.last %}{% if LANGUAGE_CODE|slice:":2" == "fr" %}, {% else %}، {% endif %}{% endif %}{% empty %}{% trans "مزوّد خدمة" %}{% endfor %}
               </p>
             </div>
           </div>
